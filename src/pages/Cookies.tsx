@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { openPreferences } from "@/lib/consent";
 import "./BrandifyCreative.css";
 
 export default function Cookies() {
@@ -10,39 +11,52 @@ export default function Cookies() {
       </header>
       <main className="bcv3-legal-main" id="conteudo">
         <div className="bcv3-container">
-          <p className="bcv3-legal-kicker">CONTROLE E TRANSPARÊNCIA</p>
+          <p className="bcv3-legal-kicker">COOKIES</p>
           <h1>COOKIES<br /><em>E PREFERÊNCIAS.</em></h1>
-          <p className="bcv3-legal-updated">Informações sobre cookies e medição publicitária — 7 de novembro de 2026.</p>
+          <p className="bcv3-legal-updated">Política de cookies — versão 2, atualizada em 20 de dezembro de 2026.</p>
           <div className="bcv3-legal-grid">
-            <aside>VOCÊ ESCOLHE COMO USAMOS COOKIES OPCIONAIS</aside>
+            <aside>VOCÊ ESCOLHE O QUE FICA LIGADO</aside>
             <div>
               <section id="preferencias">
-                <h2>Gerencie sua escolha</h2>
-                <p>Você pode recusar ou autorizar cookies de publicidade. A navegação no site continua disponível mesmo se recusar. A escolha será lembrada no seu navegador por até 180 dias.</p>
-                <button
-                  type="button"
-                  className="bcv3-cookie-settings-button"
-                  onClick={() => window.dispatchEvent(new Event("brandify:cookie-preferences"))}
-                >
-                  ALTERAR PREFERÊNCIAS <ArrowUpRight size={18} aria-hidden="true" />
+                <h2>Sua escolha</h2>
+                <p>Os cookies opcionais começam desligados. Você liga se quiser, e recusar não muda nada na navegação. Sua escolha vale por 180 dias.</p>
+                <button type="button" className="bcv3-cookie-settings-button" onClick={openPreferences}>
+                  PREFERÊNCIAS DE COOKIES <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
               </section>
               <section>
-                <h2>Armazenamento necessário</h2>
-                <p>Utilizamos armazenamento local para registrar sua preferência de privacidade. Ele é necessário para lembrar se você aceitou ou recusou os cookies opcionais. Alguns provedores de infraestrutura também podem usar mecanismos técnicos essenciais à segurança e ao funcionamento do site.</p>
+                <h2>O que são</h2>
+                <p>São pequenos arquivos ou registros que o navegador guarda para o site lembrar de algo ou para medir uma visita.</p>
               </section>
               <section>
-                <h2>Publicidade e medição — opcionais</h2>
-                <p>O Meta Pixel é uma ferramenta de mensuração publicitária usada para compreender visitas e avaliar campanhas. Ele pode definir identificadores como <code>_fbp</code> e <code>_fbc</code> e compartilhar dados técnicos de navegação com a Meta. O Pixel é carregado somente depois de sua escolha positiva.</p>
-                <p>Se você revogar a autorização, novas inicializações são bloqueadas; o site limpa identificadores acessíveis e recarrega a página para interromper a biblioteca já aberta. Cookies de terceiros ou informações já enviadas à Meta podem exigir solicitações diretamente à plataforma.</p>
+                <h2>O que usamos</h2>
+                <div className="bcv3-legal-items">
+                  <div>
+                    <h3>Necessários — Brandify</h3>
+                    <dl><dt>Nome</dt><dd><code>brandify-consent</code> (armazenamento local do navegador)</dd><dt>Para quê</dt><dd>Lembrar a sua escolha de cookies.</dd><dt>Duração</dt><dd>180 dias.</dd><dt>Aceite</dt><dd>Não precisa — sem ele o site não lembra a sua escolha.</dd></dl>
+                  </div>
+                  <div>
+                    <h3>Necessários — Supabase</h3>
+                    <dl><dt>Nome</dt><dd><code>sb-…-auth-token</code> (armazenamento local do navegador)</dd><dt>Para quê</dt><dd>Manter o login do painel interno da Brandify. Só aparece para quem faz login.</dd><dt>Duração</dt><dd>Até sair da conta.</dd><dt>Aceite</dt><dd>Não precisa.</dd></dl>
+                  </div>
+                  <div>
+                    <h3>Marketing — Meta Pixel</h3>
+                    <dl><dt>Nome</dt><dd><code>_fbp</code> e <code>_fbc</code> (cookies)</dd><dt>Para quê</dt><dd>Medir se nossos anúncios no Instagram e no Facebook trazem visitas. Pode compartilhar dados de navegação com a Meta.</dd><dt>Duração</dt><dd>Definida pela Meta (em geral, alguns meses).</dd><dt>Aceite</dt><dd><strong>Sim.</strong> O Pixel só é carregado depois que você liga a categoria Marketing.</dd></dl>
+                  </div>
+                </div>
+                <p>Hoje não usamos ferramentas de análise (como o Google Analytics). Se passarmos a usar, elas entram nesta lista e pedimos a sua escolha de novo. As fontes do site são servidas pelo próprio site, sem cookies de terceiros.</p>
               </section>
               <section>
-                <h2>Como mudar as preferências novamente</h2>
-                <p>Use o botão acima a qualquer momento. Também é possível limpar dados do site ou cookies nas configurações do navegador. Se limpar as preferências, apresentaremos as opções novamente.</p>
+                <h2>Como desligar depois de aceitar</h2>
+                <p>Abra as <a href="#preferencias-cookies">Preferências de cookies</a> — o link também fica no rodapé de todas as páginas. Quando você desliga, apagamos os identificadores da Meta que estão ao nosso alcance e recarregamos a página. Dados que já foram enviados à Meta podem ser geridos direto com ela, nas configurações de anúncios da sua conta.</p>
               </section>
               <section>
-                <h2>Outros serviços e contato</h2>
-                <p>Links para WhatsApp ou Instagram levam a plataformas externas, sujeitas às políticas próprias. Para dúvidas, escreva para <a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a> ou consulte nossa <a href="/privacidade">Política de Privacidade</a>.</p>
+                <h2>Pelo navegador</h2>
+                <p>Também dá para bloquear ou apagar cookies nas configurações do Chrome, do Safari, do Firefox ou do Edge. Se você apagar tudo, mostramos o banner de novo. Os itens necessários não podem ser desligados por este painel; se forem bloqueados no navegador, o site pode esquecer a sua escolha.</p>
+              </section>
+              <section>
+                <h2>Dúvidas</h2>
+                <p>Escreva para <a href="mailto:brandifycoo@gmail.com?subject=Privacidade">brandifycoo@gmail.com</a> ou leia a nossa <a href="/privacidade">Política de Privacidade</a>.</p>
               </section>
             </div>
           </div>

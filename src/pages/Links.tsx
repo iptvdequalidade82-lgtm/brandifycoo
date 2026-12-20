@@ -43,7 +43,13 @@ export default function Links() {
           ))}
         </nav>
 
-        <footer className="blk-foot">Jacarezinho · Paraná</footer>
+        <footer className="blk-foot">
+          <span>Jacarezinho · Paraná</span>
+          <nav className="blk-legal" aria-label="Privacidade">
+            <a href="/privacidade">Privacidade</a>
+            <a href="#preferencias-cookies">Preferências de cookies</a>
+          </nav>
+        </footer>
       </div>
     </main>
   );

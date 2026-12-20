@@ -30,7 +30,8 @@ export const brandifyFooterColumns: FooterColumn[] = [
     links: [
       { label: "Privacidade", href: "/privacidade" },
       { label: "Termos de uso", href: "/termos" },
-      { label: "Cookies e preferências", href: "/cookies" },
+      { label: "Política de cookies", href: "/cookies" },
+      { label: "Preferências de cookies", href: "#preferencias-cookies" },
     ],
   },
 ];

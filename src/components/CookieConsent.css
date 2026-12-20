@@ -1,36 +1,56 @@
+/* Banner e gestor de cookies — Brandify. Recusar e Aceitar com o mesmo destaque. */
 .bck-panel{
   position:fixed;left:20px;bottom:20px;z-index:99999;
-  width:min(480px,calc(100vw - 40px));max-height:min(78vh,620px);overflow-y:auto;
-  background:#f7f7f4;color:#17191c;border:1px solid #d5d8de;
-  border-radius:13px;padding:24px;box-shadow:0 22px 75px #0006;
+  width:min(500px,calc(100vw - 40px));max-height:min(82vh,680px);overflow-y:auto;overscroll-behavior:contain;
+  background:#F3F2EF;color:#101010;border:1px solid #101010;
+  border-radius:4px;padding:24px;box-shadow:0 22px 70px #0005;
   font-family:"DM Sans",Arial,sans-serif;
 }
-.bck-heading h2{font:700 21px/1.15 "DM Sans",Arial,sans-serif;letter-spacing:-.035em;margin:0 0 11px;}
-.bck-heading p{font:400 12px/1.65 "DM Sans",Arial,sans-serif;margin:0 0 21px;color:#4b515a;}
-.bck-actions{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;}
-.bck-actions button{appearance:none;min-height:43px;flex:1;cursor:pointer;padding:10px 13px;border-radius:7px;
-  font:700 11px/1.2 "DM Sans",Arial,sans-serif;letter-spacing:.005em;transition:background .2s;}
-.bck-actions button:focus-visible,.bck-panel a:focus-visible,.bck-panel input:focus-visible{outline:3px solid #155dfc;outline-offset:3px;}
-.bck-reject{background:#e8e9ec;color:#20242b;border:1px solid #aab0bb;}
-.bck-reject:hover{background:#dce0e7;}
-.bck-settings{background:transparent;color:#252a33;border:1px solid #c6cad2;}
-.bck-settings:hover{background:#e9ebed;}
-.bck-accept{background:#12151b;color:#fff;border:1px solid #12151b;}
-.bck-accept:hover{background:#28354c;}
-.bck-legal{display:flex;gap:20px;margin-top:14px;font:600 11px/1.5 "DM Sans",Arial,sans-serif;}
-.bck-legal a{text-decoration:underline;text-underline-offset:3px;color:#4b5260;}
-.bck-categories{display:grid;gap:0;margin:0 0 20px;border-top:1px solid #d5d8dc;border-bottom:1px solid #d5d8dc;}
-.bck-category{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px;padding:13px 1px;}
-.bck-category+.bck-category{border-top:1px solid #dfe0e2;}
-.bck-category>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:300px;}
-.bck-category strong{font:700 12px/1.2 "DM Sans",Arial,sans-serif;}
-.bck-category span{font:400 11px/1.45 "DM Sans",Arial,sans-serif;color:#656b75;}
-.bck-category .bck-fixed{font-size:10px;white-space:nowrap;color:#4c586d;font-weight:700;}
-.bck-toggle-row{cursor:pointer;position:relative;}
-.bck-toggle-row input{position:absolute;opacity:0;width:44px;height:27px;right:0;cursor:pointer;}
-.bck-toggle-row .bck-switch{position:relative;flex:0 0 auto;width:44px;height:27px;border-radius:20px;background:#cbd0d8;transition:background .2s;}
-.bck-toggle-row .bck-switch:after{content:"";position:absolute;width:19px;height:19px;top:4px;left:4px;border-radius:50%;background:white;transition:transform .2s;box-shadow:0 1px 4px #0003;}
-.bck-toggle-row input:checked+.bck-switch{background:#155dfc;}
-.bck-toggle-row input:checked+.bck-switch:after{transform:translateX(17px);}
-@media(max-width:560px){.bck-panel{left:12px;bottom:12px;width:calc(100vw - 24px);padding:18px;border-radius:11px;}.bck-actions button{font-size:10px;}}
-@media(prefers-reduced-motion:reduce){.bck-panel *, .bck-panel *::after{transition:none!important;}}
+.bck-heading h2{font:700 22px/1.2 "DM Sans",Arial,sans-serif;letter-spacing:-.03em;margin:0 0 10px;padding-top:2px;color:#000;}
+.bck-heading h2:focus{outline:none;}
+.bck-heading h2:focus-visible{outline:3px solid #155DFC;outline-offset:4px;}
+.bck-heading p{font:400 14px/1.6 "DM Sans",Arial,sans-serif;margin:0 0 20px;color:#3b3f45;}
+
+.bck-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.bck-btn{
+  appearance:none;min-height:48px;cursor:pointer;padding:12px 14px;border-radius:2px;
+  background:#000;color:#F3F2EF;border:1px solid #000;
+  font:700 15px/1.2 "DM Sans",Arial,sans-serif;letter-spacing:-.005em;transition:background .2s,color .2s;
+}
+.bck-btn:hover{background:#2a2a2a;}
+
+.bck-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:12px;font:500 14px/1.4 "DM Sans",Arial,sans-serif;}
+.bck-legal a,.bck-link{
+  display:inline-flex;align-items:center;min-height:44px;padding:0;
+  color:#101010;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
+}
+.bck-link{appearance:none;background:none;border:0;cursor:pointer;font:700 14px/1.4 "DM Sans",Arial,sans-serif;}
+.bck-legal a:hover,.bck-link:hover{color:#155DFC;}
+
+.bck-panel button:focus-visible,.bck-panel a:focus-visible{outline:3px solid #155DFC;outline-offset:3px;}
+
+.bck-categories{display:grid;margin:0 0 20px;border-top:1px solid #c9c7c1;border-bottom:1px solid #c9c7c1;}
+.bck-category{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;}
+.bck-category+.bck-category{border-top:1px solid #dcdad4;}
+.bck-category>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.bck-category strong{font:700 15px/1.25 "DM Sans",Arial,sans-serif;color:#000;}
+.bck-category span{font:400 14px/1.5 "DM Sans",Arial,sans-serif;color:#4a4e55;}
+.bck-category .bck-fixed{font:700 14px/1.2 "DM Sans",Arial,sans-serif;white-space:nowrap;color:#101010;}
+
+.bck-switch{
+  appearance:none;position:relative;flex:0 0 auto;width:56px;height:44px;padding:0;border:0;background:none;cursor:pointer;
+}
+.bck-switch::before{content:"";position:absolute;left:4px;top:8px;width:48px;height:28px;border-radius:14px;background:#6b6e74;transition:background .2s;}
+.bck-switch::after{content:"";position:absolute;left:8px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0004;}
+.bck-switch[aria-checked="true"]::before{background:#155DFC;}
+.bck-switch[aria-checked="true"]::after{transform:translateX(20px);}
+.bck-switch-state{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+@media(max-width:560px){
+  .bck-panel{left:0;right:0;bottom:0;width:100%;max-height:72svh;padding:20px 18px calc(16px + env(safe-area-inset-bottom));border-radius:0;border-width:1px 0 0;}
+  .bck-actions{grid-template-columns:1fr;}
+  .bck-heading h2{font-size:20px;}
+  /* Enquanto o banner está aberto, o botão flutuante não fica por baixo dele. */
+  body.bck-open .bcv3-floating-contact{display:none;}
+}
+@media(prefers-reduced-motion:reduce){.bck-panel *,.bck-panel *::before,.bck-panel *::after{transition:none!important;}}
