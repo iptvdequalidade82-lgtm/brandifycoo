@@ -1,71 +1,47 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { Fragment, useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 interface ScrollRevealTextProps {
-  text: string;
+  /** Cada item é uma linha do título (aceita elementos, ex.: palavra vazada ou ponto azul). */
+  lines: ReactNode[];
+  as?: "h2" | "h3" | "p";
   className?: string;
-  highlightWords?: string[];
-  highlightClassName?: string;
 }
 
-export default function ScrollRevealText({
-  text,
-  className = "",
-  highlightWords = [],
-  highlightClassName = "italic bg-clip-text text-transparent bg-gradient-to-r from-brand-accent to-brand-accent-deep",
-}: ScrollRevealTextProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.9", "start 0.3"],
-  });
-
-  const words = text.split(" ");
+/**
+ * Título que acende linha por linha conforme a rolagem.
+ * Altura natural, sem sticky: a página segue rolando e o texto muda junto.
+ * Com prefers-reduced-motion, tudo aparece opaco e parado.
+ */
+export default function ScrollRevealText({ lines, as = "h2", className = "" }: ScrollRevealTextProps) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.6"] });
+  const Tag = as;
 
   return (
-    <div ref={ref} className={className}>
-      <span className="flex flex-wrap justify-center gap-x-[0.3em] gap-y-1">
-        {words.map((word, i) => {
-          const start = i / words.length;
-          const end = start + 1 / words.length;
-          return (
-            <Word
-              key={`${word}-${i}`}
-              word={word}
-              range={[start, end]}
-              progress={scrollYProgress}
-              isHighlight={highlightWords.includes(word)}
-              highlightClassName={highlightClassName}
-            />
-          );
-        })}
-      </span>
-    </div>
+    <Tag ref={ref} className={"bcv3-reveal-text " + className}>
+      {lines.map((line, i) => (
+        <Fragment key={i}>
+          {reduceMotion ? (
+            <span className="bcv3-reveal-line">{line}</span>
+          ) : (
+            <Line progress={scrollYProgress} range={[i / lines.length, (i + 1) / lines.length]}>
+              {line}
+            </Line>
+          )}
+          {i < lines.length - 1 && <br />}
+        </Fragment>
+      ))}
+    </Tag>
   );
 }
 
-function Word({
-  word,
-  range,
-  progress,
-  isHighlight,
-  highlightClassName,
-}: {
-  word: string;
-  range: [number, number];
-  progress: any;
-  isHighlight: boolean;
-  highlightClassName: string;
-}) {
-  const opacity = useTransform(progress, range, [0.4, 1]);
-  const y = useTransform(progress, range, [8, 0]);
-
+function Line({ children, progress, range }: { children: ReactNode; progress: MotionValue<number>; range: [number, number] }) {
+  const opacity = useTransform(progress, range, [0.5, 1]);
   return (
-    <motion.span
-      style={{ opacity, y }}
-      className={isHighlight ? highlightClassName : ""}
-    >
-      {word}
+    <motion.span className="bcv3-reveal-line" style={{ opacity }}>
+      {children}
     </motion.span>
   );
 }
