@@ -1,9 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import bgDesktop from "@/assets/portfolio/brunagomes-desktop.webp";
 import markPoster from "@/assets/fx/brandmark3d-poster.webp";
 import { BrandMark3D, PillArrowButton } from "@/components/fx";
 import { generalContact } from "./homeContact";
 import "./BrandifyV14.css";
+import "./BrandifyV15.css";
 
 const marqueeMessages = [
   "Presença com personalidade",
@@ -71,40 +73,43 @@ export default function BrandifyCreative() {
 
   return (
     <div className="v14">
-      <header className="v14-header">
-        <a href="#conteudo" className="v14-skip">Ir para o conteúdo</a>
-        <div className="v14-wrap v14-header-row">
-          <a href="/#inicio" aria-label="Brandify — início" className="v14-logo">
-            <img src="/brandify-mark-black.svg" alt="" width={22} height={28} />
-            <span>brandify<span className="v14-dot">.</span></span>
-          </a>
-          <nav id="v14-menu" aria-label="Menu principal" className={open ? "v14-nav is-open" : "v14-nav"}>
-            <a href="#sobre" onClick={close}>Estúdio</a>
-            <a href="#servicos" onClick={close}>Serviços</a>
-            <a href="#trabalhos" onClick={close}>Trabalhos</a>
-            <a href="#pacotes" onClick={close}>Pacotes</a>
-            <a className="v14-nav-contact" href={generalContact} target="_blank" rel="noopener noreferrer" onClick={close}>Vamos conversar</a>
-          </nav>
-          <a className="v14-header-cta" href={generalContact} target="_blank" rel="noopener noreferrer">Vamos conversar</a>
-          <button ref={toggleRef} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="v14-menu" type="button" className="v14-toggle" onClick={() => setOpen(!open)}>
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </header>
-
       <main id="conteudo">
-        <section id="inicio" className="v14-hero" aria-labelledby="v14-h1">
-          <div className="v14-wrap">
-            <div className="v14-hero-brand">
-              <p className="v14-hero-word" aria-hidden="true">BRANDIFY<span>.</span></p>
-              <BrandMark3D poster={markPoster} className="v14-hero-mark" />
+        <a href="#sobre" className="v14-skip">Ir para o conteúdo</a>
+        <section id="inicio" className="v15-hero" aria-labelledby="v14-h1">
+          <div className="v15-stage">
+            <header className="v15-header">
+              <a href="/#inicio" aria-label="Brandify — início" className="v15-logo">
+                <img src="/brandify-mark-white.svg" alt="" width={20} height={26} />
+                <span>brandify.</span>
+              </a>
+              <nav id="v14-menu" aria-label="Menu principal" className={open ? "v15-nav is-open" : "v15-nav"}>
+                <a href="#sobre" onClick={close}>Estúdio</a>
+                <a href="#servicos" onClick={close}>Serviços</a>
+                <a href="#trabalhos" onClick={close}>Trabalhos</a>
+                <a href="#pacotes" onClick={close}>Pacotes</a>
+                <a className="v15-nav-contact" href={generalContact} target="_blank" rel="noopener noreferrer" onClick={close}>Vamos conversar</a>
+              </nav>
+              <PillArrowButton href={generalContact} variant="light" size="sm" target="_blank" rel="noopener noreferrer" className="v15-header-cta">Vamos conversar</PillArrowButton>
+              <button ref={toggleRef} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="v14-menu" type="button" className="v15-toggle" onClick={() => setOpen(!open)}>
+                {open ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </header>
+
+            <div className="v15-brand">
+              <p className="v15-word" aria-hidden="true">BRANDIFY</p>
+              <BrandMark3D poster={markPoster} className="v15-mark" />
             </div>
-            <div className="v14-hero-row">
-              <h1 id="v14-h1">Sua marca não nasceu pra ser comum.</h1>
-              <div className="v14-hero-side">
-                <p>Criamos sites, landing pages e lojas virtuais com design de verdade, para negócios que querem ser percebidos.</p>
-                <PillArrowButton ref={heroCtaRef} href={generalContact} variant="blue" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
+
+            <div className="v15-foot">
+              <div className="v15-copy">
+                <h1 id="v14-h1">Sua marca não nasceu pra ser comum.</h1>
+                <p>Criamos sites, landing pages e lojas virtuais com design de verdade.</p>
+                <PillArrowButton ref={heroCtaRef} href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
               </div>
+              <a className="v15-case" href="#trabalhos">
+                <img src={bgDesktop} width={1280} height={800} alt="Página inicial da loja virtual BG Store" decoding="async" />
+                <span>BG Store · Projeto em parceria</span>
+              </a>
             </div>
           </div>
         </section>

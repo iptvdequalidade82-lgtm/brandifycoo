@@ -70,18 +70,19 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
   useEffect(() => { onReady?.(); }, [onReady]);
   return (
     <>
-      <section id="sobre" className="v14-section">
-        <div className="v14-wrap v14-studio">
-          <div className="v14-studio-copy">
-            <SectionHead title={<>O primeiro contato importa.</>} text="Uma boa presença digital não é sobre estar em todos os lugares. É sobre causar a impressão certa onde seu cliente encontra você." />
-            <p className="v14-studio-note">Seu site não deveria apenas existir. <strong>Ele deveria dizer alguma coisa sobre você.</strong></p>
-          </div>
-          <Reveal className="v14-studio-media">
+      <section id="sobre" className="v14-section v14-white">
+        <div className="v14-wrap v15-about">
+          <Reveal className="v15-about-media">
             <figure className="v14-shot">
               <img src={ericDesktop} width={1280} height={800} alt="Página inicial do site do Dr. Eric Pimentel no computador" loading="lazy" decoding="async" />
               <figcaption>Dr. Eric Pimentel. Projeto em parceria.</figcaption>
             </figure>
           </Reveal>
+          <div className="v15-about-copy">
+            <p className="v15-pill">Estúdio</p>
+            <h2>O primeiro contato importa. Uma boa presença digital causa a impressão certa onde seu cliente encontra você.</h2>
+            <p>Seu site não deveria apenas existir. Ele deveria dizer alguma coisa sobre você.</p>
+          </div>
         </div>
       </section>
 
