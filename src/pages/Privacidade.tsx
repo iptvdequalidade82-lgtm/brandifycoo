@@ -64,7 +64,7 @@ export default function Privacidade() {
                 <ul>
                   <li><strong>Lovable</strong> — hospedagem do site.</li>
                   <li><strong>Supabase</strong> — banco de dados e login do painel interno da Brandify.</li>
-                  <li><strong>Meta</strong> — WhatsApp e Instagram, quando você fala com a gente por lá, e o Meta Pixel, apenas com o seu aceite.</li>
+                  <li><strong>Meta</strong> — WhatsApp e Instagram, quando você fala conosco por lá, e o Meta Pixel, apenas com o seu aceite.</li>
                   <li><strong>Google</strong> — e-mail (Gmail), quando você nos escreve.</li>
                   <li><strong>Contabilidade e autoridades</strong> — quando a lei exigir.</li>
                 </ul>

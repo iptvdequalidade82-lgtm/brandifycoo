@@ -173,7 +173,7 @@ export default function BrandifyCreative() {
                 <p>Criamos sites, landing pages e lojas virtuais com design de verdade — para negócios que querem ser percebidos.</p>
               </div>
               <a ref={heroCtaRef} className="bcv3-hero-cta" href={generalContact} target="_blank" rel="noopener noreferrer">
-                <span>TIRAR MEU PROJETO DO PAPEL</span><span className="bcv3-cta-icon"><ArrowUpRight size={20} /></span>
+                <span>COMEÇAR UM PROJETO</span><span className="bcv3-cta-icon"><ArrowUpRight size={20} /></span>
               </a>
             </motion.div>
           </div>
@@ -253,7 +253,7 @@ export default function BrandifyCreative() {
           <div className="bcv3-container">
 
             <Reveal><h2>UM BOM SITE<br />NÃO É SÓ<br /><span>BONITO.</span><br />ELE TEM<br />PROPÓSITO<span className="bcv3-period">.</span></h2></Reveal>
-            <div className="bcv3-statement-bottom"><p>A gente une direção visual, estrutura e desenvolvimento para transformar a presença da sua empresa em algo que faz sentido para quem visita.</p></div>
+            <div className="bcv3-statement-bottom"><p>Unimos direção visual, estrutura e desenvolvimento para transformar a presença da sua empresa em algo que faz sentido para quem visita.</p></div>
           </div>
         </section>
 
@@ -280,7 +280,7 @@ export default function BrandifyCreative() {
               {plans.map((plan, index) => <Reveal className={"bcv3-plan-row " + (index === 1 ? "bcv3-plan-featured" : "")} key={plan.name}>
                 <div className="bcv3-plan-identity"><h3 className={"bcv3-plan-name" + (plan.name === "BUSINESS" ? " is-long" : "")}><span className="bcv3-plan-word">{plan.name}</span><span className="bcv3-plan-dot" aria-hidden="true" /></h3><p>{plan.audience}</p></div>
                 <div className="bcv3-plan-features"><p>{plan.intro}</p><ul>{plan.features.map((f) => <li key={f}><Check size={15} /> {f}</li>)}</ul></div>
-                <a href={wa("Olá! Quero receber uma proposta para o pacote Brandify " + plan.name + ".")} target="_blank" rel="noopener noreferrer" className="bcv3-plan-cta"><span>PEDIR PROPOSTA</span><ArrowUpRight size={21} aria-hidden="true" /></a>
+                <a href={wa("Olá! Quero receber uma proposta para o pacote Brandify " + plan.name.charAt(0) + plan.name.slice(1).toLowerCase() + ".")} target="_blank" rel="noopener noreferrer" className="bcv3-plan-cta"><span>PEDIR PROPOSTA</span><ArrowUpRight size={21} aria-hidden="true" /></a>
               </Reveal>)}
             </div>
             <p className="bcv3-plan-disclaimer">O escopo detalhado e os custos de domínio, hospedagem, plataformas e eventuais serviços adicionais serão informados na proposta. No plano Store, o que entra na construção da loja, como catálogo, pagamento e frete, é definido no escopo de cada projeto.</p>

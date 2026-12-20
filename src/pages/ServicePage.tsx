@@ -34,7 +34,7 @@ const services: Record<ServiceKey, ServiceContent> = {
       "Seções para apresentar serviços, informações e contato.",
     ],
     scopeTitle: "O QUE DEFINIMOS ANTES DE COMEÇAR",
-    scope: "O número de páginas, os materiais necessários, formulários, integrações e revisões são definidos na proposta. Domínio, hospedagem e plataformas são custos à parte, quando aplicáveis. Não prometemos posicionamento ou quantidade de clientes sem dados para isso.",
+    scope: "O número de páginas, os materiais necessários, formulários, integrações e revisões são definidos na proposta. Domínio, hospedagem e plataformas são custos à parte, quando aplicáveis. Não prometemos posição no Google nem número de clientes.",
     steps: [
       ["Conversa", "Entendemos o negócio, o público e a finalidade do site."],
       ["Organização", "Definimos as páginas, o conteúdo e os caminhos de navegação."],
@@ -185,7 +185,7 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
 
         <section className="bseo-contact">
           <div className="bseo-inner">
-            <h2>VAMOS CONVERSAR SOBRE SEU SITE?</h2>
+            <h2>VAMOS CONVERSAR SOBRE O SEU PROJETO?</h2>
             <a href={contact} target="_blank" rel="noopener noreferrer" className="bseo-button">PEDIR UMA PROPOSTA <ArrowUpRight size={20} aria-hidden="true" /></a>
             <nav className="bseo-other" aria-label="Conheça outros serviços">
               {crossLinks.filter(link => link.key !== service).map(link => <a key={link.key} href={link.href}>{link.label} <ArrowUpRight size={15} aria-hidden="true" /></a>)}

@@ -251,7 +251,7 @@ export default function InteractiveSites() {
           <div className="bi-wrap">
             <h2>O PRÓXIMO SITE<br />QUE SURPREENDE<br /><em>PODE SER O SEU.</em></h2>
             <div className="bi-end-bottom">
-              <p>Conte o que você imagina. A gente avalia a melhor maneira de tornar a ideia possível.</p>
+              <p>Conte o que você imagina. Avaliamos a melhor maneira de tornar a ideia possível.</p>
               <a className="bi-button bi-button-dark" href={contact("design 2D, elementos 3D e motion design")} target="_blank" rel="noopener noreferrer">
                 CONVERSAR SOBRE MEU PROJETO <ArrowUpRight size={20} aria-hidden="true" />
               </a>
