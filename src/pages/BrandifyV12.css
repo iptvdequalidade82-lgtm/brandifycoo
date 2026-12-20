@@ -576,7 +576,7 @@
   padding: 14px 20px;
   font: 700 12px/1 var(--fx-sans);
   letter-spacing: 0.06em;
-  box-shadow: 0 18px 40px -16px rgba(21, 93, 252, 0.7);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.55);
 }
 @media (hover: hover) and (pointer: fine) {
   .bcv3.v12 .bcv3-floating-contact.is-visible:hover { background: var(--fx-blue-deep); }
@@ -585,3 +585,128 @@
 /* Reserva enquanto o chunk abaixo da dobra chega (fica fora da 1ª tela) */
 .v12-below-placeholder { min-height: 100vh; }
 .v12-gallery li:nth-child(2) .fx-card img { object-position: left top; }
+
+/* ======================================================================
+   v13 — HERO DA MARCA: "BRANDIFY." limpo e protagonista + símbolo 3D
+   (sem prints de cliente, sem chips flutuantes, sem brilhos espalhados)
+   ====================================================================== */
+.v13-hero { overflow: hidden; padding-bottom: clamp(44px, 4.4vw, 68px); }
+/* lockup: palavra + símbolo 3D, como o logo (símbolo + nome) em escala de cartaz */
+.v13-hero-top {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 28px);
+}
+.v13-hero-word {
+  position: relative;
+  z-index: 1;
+  font-family: var(--fx-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 0.8;
+  letter-spacing: -0.012em;
+  font-size: min(18.6vw, 300px);
+  padding-top: 0.06em; /* acento/topo não encosta */
+  margin-left: -0.04em;
+  color: #fff;
+}
+.v13-hero-word span { color: var(--fx-ink, #101010); }
+.v13-hero-mark { width: 100%; max-width: 330px; justify-self: center; margin: -4% 0 -8%; }
+.v13-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  align-items: end;
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(26px, 3vw, 48px);
+}
+.bcv3.v12 .v13-hero-grid h1 {
+  font-family: var(--fx-display);
+  font-weight: 800;
+  font-size: clamp(42px, 6vw, 100px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  padding-top: 0.06em;
+  white-space: nowrap;
+  margin: 0;
+}
+.bcv3.v12 .v13-hero-grid h1 em { font-size: 0.92em; }
+.v13-hero-side { justify-self: end; margin: 0 0 6px; }
+
+@media (max-width: 900px) {
+  .v13-hero-grid { grid-template-columns: 1fr; gap: 22px; }
+  .v13-hero-side { justify-self: start; }
+}
+@media (max-width: 639px) {
+  .v13-hero { padding: 26px 18px 44px; }
+  .v13-hero-top { grid-template-columns: 1fr; }
+  .v13-hero-word { font-size: 23.2vw; }
+  .v13-hero-mark { width: 58%; margin: 6px auto -4px; }
+  .v13-hero-grid { gap: 16px; margin-top: 8px; }
+  .bcv3.v12 .v13-hero-grid h1 { font-size: clamp(40px, 11.5vw, 54px); white-space: normal; }
+  .v13-hero-side .fx-pill { width: 100%; justify-content: space-between; }
+}
+
+/* faixa do hero: rola sempre, devagar, sem pausar no mouse; parada só com reduced-motion */
+.v12-marquee .bcv3-marquee-track { animation-duration: 70s; animation-play-state: running !important; }
+.v12-marquee { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .v12-marquee .bcv3-marquee-track { animation: none !important; } }
+
+/* SERVIÇOS: painel institucional sem canto vazio — rótulo no topo, título embaixo */
+.bcv3.v12 .v12-panel-inst .v12-panel-copy .v12-panel-kicker { align-self: flex-start; margin-bottom: auto; }
+.v12-panel-inst .v12-panel-copy h3 { margin-top: 40px; }
+
+/* C · TRABALHOS v13 — BG Store em destaque (case principal), Eric secundário */
+.v13-work-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.v13-case { min-width: 0; }
+.v13-case-main { grid-column: span 8; }
+.v13-case-side { grid-column: span 4; }
+.v13-case-link { display: flex; flex-direction: column; height: 100%; border-radius: var(--v12-r-l); overflow: hidden; text-decoration: none; color: inherit; }
+.v13-case-link:focus-visible { outline: 3px solid var(--fx-blue); outline-offset: 4px; }
+.v13-case-main .v13-case-link { background: var(--fx-ink); color: #fff; }
+.v13-case-side .v13-case-link { background: var(--fx-paper); color: var(--fx-ink); }
+.v13-case-media { position: relative; }
+.v13-case-desktop { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+.v13-case-side .v13-case-desktop { object-position: center top; }
+.v13-case-phone {
+  position: absolute; right: 4%; bottom: -14%; width: 19%; margin: 0;
+  border-radius: 22px; overflow: hidden; border: 5px solid #0d0d0d; background: #0d0d0d;
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.7);
+  transform: rotate(4deg);
+}
+.v13-case-phone img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; }
+.v13-case-info { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(22px, 2.4vw, 34px); flex: 1; }
+.v13-case-main .v13-case-info { padding-right: 28%; }
+.v13-case-kicker { font: 700 12px/1.3 var(--fx-sans); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.78; }
+.bcv3.v12 .v13-case h3 { font: 800 clamp(40px, 5vw, 80px)/0.9 var(--fx-display); letter-spacing: -0.02em; padding-top: 0.06em; margin: 0; }
+.bcv3.v12 .v13-case-side h3 { font-size: clamp(32px, 3vw, 46px); }
+.v13-case-text { font: 400 15px/1.55 var(--fx-sans); max-width: 440px; color: rgba(255, 255, 255, 0.82); }
+.v13-case-cta { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 14px; font: 600 15px/1 var(--fx-sans); }
+.v13-case-main .v13-case-cta .v12-round-arrow { background: var(--fx-blue); color: #fff; }
+.v13-case-side .v13-case-cta .v12-round-arrow { background: var(--fx-ink); color: #fff; }
+@media (hover: hover) {
+  .v13-case-desktop { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .v13-case-media { overflow: hidden; }
+  .v13-case-main .v13-case-media { overflow: visible; }
+  .v13-case-link:hover .v13-case-cta .v12-round-arrow { transform: rotate(45deg); }
+  .v13-case-cta .v12-round-arrow { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (max-width: 900px) {
+  .v13-case-main, .v13-case-side { grid-column: 1 / -1; }
+  .v13-case-main .v13-case-info { padding-right: clamp(22px, 2.4vw, 34px); padding-top: 18%; }
+  .v13-case-phone { width: 26%; bottom: -16%; }
+}
+
+/* v13: acabamento limpo — vidro sem brilho que segue o cursor e sem fio de luz */
+.bcv3.v12 .fx-glass::before,
+.bcv3.v12 .fx-glass::after { display: none; }
+@media (min-width: 901px) {
+  .v13-case-side .v13-case-media { flex: 1 1 auto; min-height: 0; }
+  .v13-case-side .v13-case-desktop { height: 100%; aspect-ratio: auto; object-position: center top; }
+  .v13-case-side .v13-case-info { flex: 0 0 auto; }
+}

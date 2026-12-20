@@ -29,6 +29,7 @@ import bgDesktop from "@/assets/portfolio/brunagomes-desktop.webp";
 import phonePoster from "@/assets/fx/phone3d-poster.webp";
 
 const PosterScene = lazy(() => import("@/components/fx/Phone3DScene"));
+const MarkPosterScene = lazy(() => import("@/components/fx/BrandMark3DScene"));
 
 const parceria = "Projeto em parceria";
 const sans = { fontFamily: "var(--fx-sans)" };
@@ -54,6 +55,16 @@ export default function FxDemo() {
     document.title = "Kit FX — demo interna";
     return () => m.remove();
   }, []);
+
+  if (posterMode && new URLSearchParams(window.location.search).get("poster") === "mark") {
+    return (
+      <div id="poster" style={{ width: 800, height: 800, position: "relative", background: "transparent" }}>
+        <Suspense fallback={null}>
+          <MarkPosterScene frozen interactive={false} onReady={() => document.body.setAttribute("data-poster-ready", "1")} />
+        </Suspense>
+      </div>
+    );
+  }
 
   if (posterMode) {
     return (

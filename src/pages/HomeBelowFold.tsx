@@ -1,6 +1,6 @@
 /**
  * Home v12 — tudo abaixo da dobra (Estúdio → Contato + rodapé), em chunk separado.
- * Carrega logo depois do 1º paint: CardGallery/embla, DeviceStage3D, Tilt3D e o rodapé
+ * Carrega logo depois do 1º paint: DeviceStage3D, Tilt3D e o rodapé
  * saem do JS inicial. A home reserva a altura enquanto o chunk chega (sem layout shift na 1ª tela).
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -8,7 +8,7 @@ import { ArrowUpRight, Check, Plus } from "lucide-react";
 import ericMobile from "@/assets/portfolio/ericpimentel-mobile.webp";
 import ericDesktop from "@/assets/portfolio/ericpimentel-desktop.webp";
 import bgMobile from "@/assets/portfolio/brunagomes-mobile.webp";
-import { DeviceStage3D, FloatItem, FloatingField, GlassChip, GlassPanel, PillArrowButton, Tilt3D, TornEdge } from "@/components/fx";
+import { DeviceStage3D, FloatingField, GlassChip, GlassPanel, PillArrowButton, Tilt3D, TornEdge } from "@/components/fx";
 import WorkList from "@/components/WorkList";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import { generalContact, wa } from "./homeContact";
@@ -97,7 +97,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                 <p>Uma boa presença digital não é sobre estar em todos os lugares. É sobre causar a impressão certa onde seu cliente encontra você.</p>
               </Reveal>
               <Reveal className="v12-studio-media" delay={0.12}>
-                <Tilt3D max={6} radius={22}>
+                <Tilt3D max={6} radius={22} glare={false}>
                   <figure className="v12-print-card">
                     <img src={ericDesktop} width={1280} height={800} alt="Página inicial do site do Dr. Eric Pimentel no computador" loading="lazy" decoding="async" />
                     <GlassChip tone="ink" className="v12-print-chip">Saúde · Projeto em parceria</GlassChip>
@@ -132,7 +132,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                   <h3>PARA SER<br />LEVADO A<br /><em>SÉRIO.</em></h3>
                   <p>Sites que apresentam sua empresa, seus serviços e sua história de forma clara e memorável.</p>
                 </div>
-                <Tilt3D max={7} radius={18} className="v12-panel-shot">
+                <Tilt3D max={7} radius={18} glare={false} className="v12-panel-shot">
                   <figure className="v12-phone-shot">
                     <img src={ericMobile} width={600} height={1200} alt="Site do Dr. Eric Pimentel no celular" loading="lazy" decoding="async" />
                   </figure>
@@ -158,10 +158,6 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                   <GlassChip tone="ink" className="v12-print-chip">BG Store · Projeto em parceria</GlassChip>
                 </div>
               </Reveal>
-              <a className="v12-panel v12-panel-interactive" href="/sites-interativos">
-                <span><small>UMA NOVA FORMA DE APRESENTAR</small><strong>SITES INTERATIVOS <em>2D&nbsp;·&nbsp;3D&nbsp;·&nbsp;MOTION</em></strong></span>
-                <span className="v12-round-arrow" aria-hidden="true"><ArrowUpRight size={24} /></span>
-              </a>
             </div>
           </div>
         </section>
@@ -248,9 +244,6 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
               <DeviceStage3D layout="phone" mobileSrc={bgMobile} mobileAlt="Loja virtual BG Store no celular" frame="dark" maxTilt={10} />
               <GlassChip tone="ink" className="v12-print-chip">BG Store · Projeto em parceria</GlassChip>
             </div>
-            <FloatItem depth={1.4} bob={11} bobDuration={6.5} rotate={-2} className="v12-float v12-c1"><GlassChip>Sites</GlassChip></FloatItem>
-            <FloatItem depth={0.9} bob={9} bobDuration={8} rotate={2} className="v12-float v12-c2"><GlassChip>Lojas virtuais</GlassChip></FloatItem>
-            <FloatItem depth={1.8} bob={12} bobDuration={7} className="v12-float v12-c3"><GlassChip>Landing pages</GlassChip></FloatItem>
           </FloatingField>
         </section>
 

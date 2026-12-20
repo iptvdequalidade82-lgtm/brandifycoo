@@ -80,14 +80,14 @@ function generate(path, meta) {
       : "";
     html = html.replace(/<script id="brandify-structured-data"[^>]*>[\s\S]*?<\/script>/, jsonLd);
   }
-  // Home: o pôster do celular 3D é a maior imagem da 1ª tela → baixa junto com o JS (não depois dele).
+  // Home: o pôster do símbolo 3D é a maior imagem da 1ª tela → baixa junto com o JS (não depois dele).
   if (path === "/" && heroPoster) {
     html = html.replace("</head>", '  <link rel="preload" as="image" type="image/webp" href="/assets/' + heroPoster + '" fetchpriority="high" />\n  </head>');
   }
   return html;
 }
 
-const heroPoster = readdirSync("dist/assets").find((f) => /^phone3d-poster-.*\.webp$/.test(f));
+const heroPoster = readdirSync("dist/assets").find((f) => /^brandmark3d-poster-.*\.webp$/.test(f));
 
 const routes = Object.entries(pages);
 for (const [path, meta] of routes) {

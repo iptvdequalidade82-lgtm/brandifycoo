@@ -1,10 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import ericMobile from "@/assets/portfolio/ericpimentel-mobile.webp";
-import bgDesktop from "@/assets/portfolio/brunagomes-desktop.webp";
-import phonePoster from "@/assets/fx/phone3d-poster.webp";
-import { BigTypeCutout, BorderBeam, FloatItem, FloatingField, GlassChip, GlassPanel, Phone3D, PillArrowButton } from "@/components/fx";
+import markPoster from "@/assets/fx/brandmark3d-poster.webp";
+import { BrandMark3D, PillArrowButton } from "@/components/fx";
 import { generalContact } from "./homeContact";
 import "./BrandifyCreative.css";
 import "./BrandifyRefinements.css";
@@ -87,7 +85,6 @@ export default function BrandifyCreative() {
           <a href="#sobre" onClick={() => setOpen(false)}>Estúdio</a>
           <a href="#servicos" onClick={() => setOpen(false)}>Serviços</a>
           <a href="#trabalhos" onClick={() => setOpen(false)}>Trabalhos</a>
-          <a href="/sites-interativos" onClick={() => setOpen(false)}>Interativos</a>
           <a href="#pacotes" onClick={() => setOpen(false)}>Pacotes</a>
           <a className="bcv3-nav-contact" href={generalContact} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Vamos conversar <ArrowUpRight size={16} aria-hidden="true" /></a>
         </nav>
@@ -98,51 +95,23 @@ export default function BrandifyCreative() {
       </header>
 
       <main id="conteudo" className="v12-main">
-        {/* HERO — bloco azul, "BRANDIFY." gigante (decorativo) e celular 3D com o print real na frente */}
-        <section id="inicio" className="v12-hero" aria-labelledby="v12-h1">
-          <FloatingField trackWindow className="v12-hero-field">
-            <BigTypeCutout
-              word="BRANDIFY."
-              color="#fff"
-              fit={142}
-              objectWidth={25}
-              objectWidthMobile={54}
-              objectOffset="-6%"
-              objectOffsetMobile="-4%"
-              className="v12-hero-type"
-              object={
-                <Phone3D screenSrc={ericMobile} poster={phonePoster} alt="Site do Dr. Eric Pimentel aberto no celular">
-                  <GlassChip tone="ink" className="v12-phone-badge">Projeto em parceria</GlassChip>
-                </Phone3D>
-              }
-            />
-
-            <div className="v12-hero-copy">
-              <motion.h1 id="v12-h1" initial={reduceMotion ? false : { y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}>
-                SUA MARCA<br />
-                NÃO NASCEU<br />
-                PRA SER <em>COMUM.</em>
-              </motion.h1>
-              <div className="v12-hero-side">
-                <p>Criamos sites, landing pages e lojas virtuais com design de verdade — para negócios que querem ser percebidos.</p>
-                <PillArrowButton ref={heroCtaRef} href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
-              </div>
+        {/* HERO — a marca primeiro: "BRANDIFY." gigante e limpo, símbolo da Brandify em 3D, H1 e CTA */}
+        <section id="inicio" className="v12-hero v13-hero" aria-labelledby="v12-h1">
+          <div className="v13-hero-top">
+            <div className="v13-hero-word" aria-hidden="true">BRANDIFY<span>.</span></div>
+            <BrandMark3D poster={markPoster} className="v13-hero-mark" />
+          </div>
+          <div className="v13-hero-grid">
+            <motion.h1 id="v12-h1" initial={reduceMotion ? false : { y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}>
+              SUA MARCA<br />
+              NÃO NASCEU<br />
+              PRA SER <em>COMUM.</em>
+            </motion.h1>
+            <div className="v12-hero-side v13-hero-side">
+              <p>Criamos sites, landing pages e lojas virtuais com design de verdade — para negócios que querem ser percebidos.</p>
+              <PillArrowButton ref={heroCtaRef} href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
             </div>
-
-            {/* flutuantes: 4 + cartão no desktop, 2 + cartão no celular (posição no CSS) */}
-            <FloatItem depth={1.6} bob={12} bobDuration={6} rotate={-2} className="v12-float v12-f-sites"><GlassChip>Sites</GlassChip></FloatItem>
-            <FloatItem depth={0.8} bob={9} bobDuration={7.5} rotate={2} className="v12-float v12-f-lojas"><GlassChip>Lojas virtuais</GlassChip></FloatItem>
-            <FloatItem depth={1.2} bob={10} bobDuration={8} className="v12-float v12-f-landing"><GlassChip>Landing pages</GlassChip></FloatItem>
-            <FloatItem depth={2} bob={14} bobDuration={6.8} rotate={-3} className="v12-float v12-f-card" decorative={false}>
-              <a href="#trabalhos" className="v12-mini-card-link" aria-label="BG Store, projeto em parceria: ver na seção de trabalhos">
-                <GlassPanel tone="dark" blur={14} radius={20} className="v12-mini-card">
-                  <img src={bgDesktop} alt="" width={1280} height={800} loading="lazy" decoding="async" />
-                  <span>BG Store · Projeto em parceria</span>
-                  <BorderBeam />
-                </GlassPanel>
-              </a>
-            </FloatItem>
-          </FloatingField>
+          </div>
         </section>
 
         <div className="v12-marquee">
