@@ -581,3 +581,7 @@
 @media (hover: hover) and (pointer: fine) {
   .bcv3.v12 .bcv3-floating-contact.is-visible:hover { background: var(--fx-blue-deep); }
 }
+
+/* Reserva enquanto o chunk abaixo da dobra chega (fica fora da 1ª tela) */
+.v12-below-placeholder { min-height: 100vh; }
+.v12-gallery li:nth-child(2) .fx-card img { object-position: left top; }

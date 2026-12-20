@@ -1,5 +1,9 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode } from "react";
+
+// O cliente do Supabase (~150 KB gz) só é baixado quando a área administrativa precisa dele.
+// O site público não carrega nada de autenticação no bundle inicial.
+const loadSupabase = () => import("@/integrations/supabase/client").then((m) => m.supabase);
+const needsAuthNow = () => typeof window !== "undefined" && /^\/admin/.test(window.location.pathname);
 import type { User, Session } from "@supabase/supabase-js";
 
 interface AuthContextType {
@@ -21,6 +25,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const checkAdminRole = async (userId: string) => {
     try {
+      const supabase = await loadSupabase();
       const roleCheck = supabase
         .from("user_roles")
         .select("role")
@@ -41,37 +46,36 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  useEffect(() => {
-    // Initial session check
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
+  const started = useRef(false);
+  const start = useCallback(async () => {
+    if (started.current) return;
+    started.current = true;
+    const supabase = await loadSupabase();
+    const { data: { session } } = await supabase.auth.getSession();
+    setSession(session);
+    setUser(session?.user ?? null);
+    if (session?.user) await checkAdminRole(session.user.id);
+    setIsLoading(false);
+    supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        await checkAdminRole(session.user.id);
+        // Use setTimeout to avoid Supabase deadlock
+        setTimeout(() => { checkAdminRole(session.user.id); }, 0);
+      } else {
+        setIsAdmin(false);
       }
-      setIsLoading(false);
     });
-
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        if (session?.user) {
-          // Use setTimeout to avoid Supabase deadlock
-          setTimeout(() => {
-            checkAdminRole(session.user.id);
-          }, 0);
-        } else {
-          setIsAdmin(false);
-        }
-      }
-    );
-
-    return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (needsAuthNow()) start();
+    else setIsLoading(false);
+  }, [start]);
+
   const signIn = async (email: string, password: string) => {
+    const supabase = await loadSupabase();
+    start();
     const { error, data } = await supabase.auth.signInWithPassword({ email, password });
     if (error) return { error: error as Error | null };
     
@@ -83,6 +87,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const signOut = async () => {
+    const supabase = await loadSupabase();
     await supabase.auth.signOut();
     setIsAdmin(false);
   };
