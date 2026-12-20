@@ -7,6 +7,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
 const NotFound = lazy(() => import("./pages/NotFound"));
+// Demo interna do Kit FX: só existe em desenvolvimento (some do build de produção).
+const FxDemo = import.meta.env.DEV ? lazy(() => import("./pages/FxDemo")) : null;
 
 
 const Privacidade = lazy(() => import("./pages/Privacidade"));
@@ -44,6 +46,7 @@ const App = () => (
           <Suspense fallback={<div role="status" aria-live="polite" className="sr-only">Carregando página…</div>}>
           <Routes>
             <Route path="/" element={<Index />} />
+            {FxDemo && <Route path="/fx-demo" element={<FxDemo />} />}
             <Route path="/login" element={<Navigate to="/" replace />} />
             <Route path="/cadastro" element={<Navigate to="/" replace />} />
             <Route path="/ias" element={<Navigate to="/" replace />} />

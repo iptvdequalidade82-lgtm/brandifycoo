@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Kit FX da Brandify — estilos compartilhados (glass, pílula, rasgado, tipo).
+   Cores da marca: preto #000/#101010, off-white #F3F2EF, azul #155DFC (detalhe).
+   ========================================================================== */
+
+:root {
+  /* Fonte única de cor do site v12 (paleta da direção de design, aprovada pelo supervisor) */
+  --fx-black: #000000;
+  --fx-ink: #101010;          /* noite */
+  --fx-paper: #f3f2ef;        /* off-white */
+  --fx-white: #ffffff;
+  --fx-stone: #e6e2da;        /* pedra */
+  --fx-stone-ink: #5e5b55;    /* texto secundário sobre claro */
+  --fx-stone-mid: #a8a49c;    /* texto secundário sobre escuro / filetes */
+  --fx-blue: #155dfc;         /* azul da marca */
+  --fx-blue-deep: #0a3fc2;
+  --fx-blue-bright: #2f6bff;
+  --fx-blue-night: #0b1b3f;
+  --fx-blue-mist: #dce6fe;
+  --fx-blue-soft: #9db8ff;
+  --fx-link-on-dark: #5b8cff;
+  --fx-blue-gradient: linear-gradient(135deg, #2f6bff 0%, #155dfc 50%, #0a3fc2 100%);
+  --fx-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fx-sans: "DM Sans", system-ui, sans-serif;
+  --fx-serif: "Instrument Serif", Georgia, serif;
+}
+
+/* ---------- GLASS ------------------------------------------------------- */
+.fx-glass {
+  --fx-glass-bg: rgba(255, 255, 255, 0.09);
+  --fx-glass-border: rgba(255, 255, 255, 0.22);
+  --fx-glass-text: #fff;
+  --fx-glass-blur: 18px;
+  --mx: 50%;
+  --my: 0%;
+  isolation: isolate;
+  color: var(--fx-glass-text);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 45%),
+    var(--fx-glass-bg);
+  border: 1px solid var(--fx-glass-border);
+  -webkit-backdrop-filter: blur(var(--fx-glass-blur)) saturate(165%);
+  backdrop-filter: blur(var(--fx-glass-blur)) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+/* position com especificidade zero: classes "absolute"/"fixed" do Tailwind vencem */
+:where(.fx-glass) {
+  position: relative;
+}
+/* Brilho que segue o cursor (só com mouse; ver GlassPanel) */
+.fx-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.16),
+    transparent 60%
+  );
+  opacity: var(--fx-sheen, 0.7);
+  transition: opacity 0.3s ease;
+}
+/* Fio de luz no topo, como vidro de verdade */
+.fx-glass::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+}
+.fx-glass[data-tone="light"] {
+  --fx-glass-bg: rgba(243, 242, 239, 0.55);
+  --fx-glass-border: rgba(16, 16, 16, 0.1);
+  --fx-glass-text: #101010;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 40px -22px rgba(16, 16, 16, 0.35);
+}
+.fx-glass[data-tone="light"]::before {
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.7), transparent 60%);
+}
+.fx-glass[data-tone="ink"] {
+  --fx-glass-bg: rgba(16, 16, 16, 0.42);
+  --fx-glass-border: rgba(255, 255, 255, 0.16);
+}
+/* Fallback: navegador sem backdrop-filter → fundo sólido legível */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .fx-glass {
+    background: rgba(16, 16, 16, 0.88);
+  }
+  .fx-glass[data-tone="light"] {
+    background: rgba(243, 242, 239, 0.95);
+  }
+}
+/* Pedido de alto contraste / transparência reduzida → sólido */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .fx-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(16, 16, 16, 0.94);
+  }
+  .fx-glass[data-tone="light"] {
+    background: #f3f2ef;
+  }
+}
+
+/* ---------- PÍLULA COM SETA -------------------------------------------- */
+.fx-pill {
+  --fx-pill-bg: #fff;
+  --fx-pill-fg: #101010;
+  --fx-pill-dot: var(--fx-blue);
+  --fx-pill-dot-fg: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 48px;
+  padding: 0.35rem 0.4rem 0.35rem 1.35rem;
+  border-radius: 999px;
+  font-family: var(--fx-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--fx-pill-fg);
+  background: var(--fx-pill-bg);
+  border: 1px solid transparent;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.35s ease, transform 0.2s ease, box-shadow 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.fx-pill__label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+.fx-pill__dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--fx-pill-dot);
+  color: var(--fx-pill-dot-fg);
+  overflow: hidden;
+}
+.fx-pill__dot svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-pill__dot svg + svg {
+  position: absolute;
+  transform: translate(-150%, 150%);
+}
+/* O círculo cresce e pinta a pílula inteira */
+.fx-pill::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 0.4rem;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--fx-pill-dot);
+  transform: translateY(-50%) scale(1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .fx-pill:hover {
+    color: var(--fx-pill-dot-fg);
+  }
+  .fx-pill:hover::before {
+    transform: translateY(-50%) scale(14);
+  }
+  .fx-pill:hover .fx-pill__dot svg:first-child {
+    transform: translate(150%, -150%);
+  }
+  .fx-pill:hover .fx-pill__dot svg + svg {
+    transform: translate(0, 0);
+  }
+}
+.fx-pill:active {
+  transform: scale(0.97);
+}
+.fx-pill:focus-visible {
+  outline: 2px solid var(--fx-blue);
+  outline-offset: 3px;
+}
+.fx-pill[data-variant="dark"] {
+  --fx-pill-bg: #101010;
+  --fx-pill-fg: #fff;
+}
+.fx-pill[data-variant="blue"] {
+  --fx-pill-bg: var(--fx-blue);
+  --fx-pill-fg: #fff;
+  --fx-pill-dot: #fff;
+  --fx-pill-dot-fg: var(--fx-blue);
+}
+.fx-pill[data-variant="glass"] {
+  --fx-pill-bg: rgba(255, 255, 255, 0.1);
+  --fx-pill-fg: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.fx-pill[data-size="sm"] {
+  min-height: 40px;
+  font-size: 0.85rem;
+  padding-left: 1rem;
+}
+.fx-pill[data-size="sm"] .fx-pill__dot,
+.fx-pill[data-size="sm"]::before {
+  width: 30px;
+  height: 30px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-pill,
+  .fx-pill::before,
+  .fx-pill__dot svg {
+    transition: none !important;
+  }
+}
+
+/* ---------- TÍTULO GIGANTE COM OBJETO ---------------------------------- */
+.fx-bigtype {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip; /* corta só na horizontal: o objeto pode vazar para cima/baixo */
+  overflow-y: visible;
+}
+.fx-bigtype__word {
+  position: relative;
+  margin: 0;
+  font-family: var(--fx-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-align: center;
+  /* Ajusta sozinho pela largura: N letras cabem na tela */
+  font-size: clamp(3.5rem, calc(var(--fx-fit, 150) * 1vw / var(--fx-chars, 6)), 18rem);
+  padding-top: 0.08em; /* acento não encosta na linha de cima */
+  user-select: none;
+}
+.fx-bigtype__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fx-bigtype__object {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  width: var(--fx-obj-w, 34%);
+  translate: -50% var(--fx-obj-y, 0%);
+}
+@media (max-width: 639px) {
+  .fx-bigtype__object {
+    width: var(--fx-obj-w-sm, 52%);
+    translate: -50% var(--fx-obj-y-sm, 0%);
+  }
+}
+.fx-bigtype__front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- PAPEL RASGADO ---------------------------------------------- */
+.fx-torn {
+  display: block;
+  width: 100%;
+  height: var(--fx-torn-h, 48px);
+  line-height: 0;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .fx-torn {
+    height: calc(var(--fx-torn-h, 48px) * 0.6);
+  }
+}
+.fx-torn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- CARROSSEL DE CARTÕES --------------------------------------- */
+.fx-carousel__viewport {
+  overflow: hidden;
+  border-radius: 28px;
+}
+.fx-carousel__track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--fx-gap, 16px) * -1);
+}
+.fx-carousel__slide {
+  flex: 0 0 var(--fx-slide, 82%);
+  min-width: 0;
+  padding-left: var(--fx-gap, 16px);
+}
+@media (min-width: 768px) {
+  .fx-carousel__slide {
+    flex-basis: var(--fx-slide-md, 46%);
+  }
+}
+@media (min-width: 1200px) {
+  .fx-carousel__slide {
+    flex-basis: var(--fx-slide-lg, 34%);
+  }
+}
+.fx-card {
+  position: relative;
+  display: block;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #101010;
+  color: #fff;
+  text-decoration: none;
+  aspect-ratio: var(--fx-card-ratio, 4 / 5);
+  outline: none;
+}
+.fx-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .fx-card:hover img {
+    transform: scale(1.04);
+  }
+}
+.fx-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--fx-blue);
+}
+.fx-card__caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border-radius: 20px;
+  padding: 14px 16px;
+  font-family: var(--fx-sans);
+}
+.fx-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+.fx-iconbtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.fx-iconbtn:focus-visible {
+  outline: 2px solid var(--fx-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- PALCO 3D (CSS) --------------------------------------------- */
+.fx-stage3d {
+  position: relative;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+.fx-stage3d__rig {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.fx-stage3d__shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -6%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+  filter: blur(8px);
+  transform: translateZ(-80px);
+  pointer-events: none;
+}
+
+/* Utilitário de tela-leitor */
+.fx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
