@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Instagram, Mail, Menu, MoveUpRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import editorialPhoto from "@/assets/reference/ref-32-designers-website.jpg";
-import creativePhoto from "@/assets/reference/ref-12-agency-grid.jpg";
+import ericMobile from "@/assets/portfolio/ericpimentel-mobile.webp";
+import forgeDesktop from "@/assets/portfolio/forgefit-desktop.webp";
 import BrandifyHalftoneFooter from "@/components/BrandifyHalftoneFooter";
+import WorkList from "@/components/WorkList";
+import ScrollRevealText from "@/components/ScrollRevealText";
 import "./BrandifyCreative.css";
 import "./BrandifyRefinements.css";
 import "./BrandifyAlternatingSections.css";
@@ -144,12 +146,14 @@ export default function BrandifyCreative() {
         <nav id="bcv3-menu" aria-label="Menu principal" className={open ? "bcv3-nav active" : "bcv3-nav"}>
           <a href="#sobre" onClick={() => setOpen(false)}>Estúdio</a>
           <a href="#servicos" onClick={() => setOpen(false)}>Serviços</a>
+          <a href="#trabalhos" onClick={() => setOpen(false)}>Trabalhos</a>
           <a href="/sites-interativos" onClick={() => setOpen(false)}>Interativos</a>
 
           <a href="#pacotes" onClick={() => setOpen(false)}>Pacotes</a>
+          <a className="bcv3-nav-contact" href={generalContact} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Vamos conversar <ArrowUpRight size={16} aria-hidden="true" /></a>
         </nav>
         <a href={generalContact} className="bcv3-header-cta" target="_blank" rel="noopener noreferrer">
-          VAMOS CONVERSAR <ArrowUpRight size={17} strokeWidth={1.8} />
+          <span>Vamos conversar</span> <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
         </a>
         <button ref={toggleRef} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="bcv3-menu" type="button" className="bcv3-mobile-toggle" onClick={() => setOpen(!open)}>
           {open ? <X size={25} /> : <Menu size={25} />}
@@ -173,7 +177,7 @@ export default function BrandifyCreative() {
                 <p>Criamos sites, landing pages e lojas virtuais com design de verdade — para negócios que querem ser percebidos.</p>
               </div>
               <a ref={heroCtaRef} className="bcv3-hero-cta" href={generalContact} target="_blank" rel="noopener noreferrer">
-                <span>COMEÇAR UM PROJETO</span><span className="bcv3-cta-icon"><ArrowUpRight size={20} /></span>
+                <span className="bcv3-roll"><span>COMEÇAR UM PROJETO</span><span aria-hidden="true">COMEÇAR UM PROJETO</span></span><span className="bcv3-cta-icon"><ArrowUpRight size={20} /></span>
               </a>
             </motion.div>
           </div>
@@ -200,12 +204,14 @@ export default function BrandifyCreative() {
 
             <div className="bcv3-intro-grid">
               <Reveal className="bcv3-intro-heading">
-                <h2>O PRIMEIRO<br />CONTATO <span className="bcv3-intro-blue">IMPORTA.</span></h2>
+                <h2>O PRIMEIRO<br />CONTATO <em>IMPORTA.</em></h2>
                 <p>Uma boa presença digital não é sobre estar em todos os lugares. É sobre causar a impressão certa onde seu cliente encontra você.</p>
               </Reveal>
               <Reveal className="bcv3-intro-editorial" delay={0.12}>
-                <div className="bcv3-intro-image"><img src={editorialPhoto} alt="Referência visual editorial de design digital" loading="lazy" /></div>
-                
+                <a className="bcv3-intro-image" href="#trabalhos" aria-label="Ver o projeto Dr. Eric Pimentel na seção de trabalhos">
+                  <img src={ericMobile} width={600} height={1200} alt="Tela inicial do site do Dr. Eric Pimentel no celular" loading="lazy" decoding="async" />
+                </a>
+                <p className="bcv3-intro-editorial-footer"><span>DR. ERIC PIMENTEL</span><span>SAÚDE · PROJETO EM PARCERIA</span></p>
               </Reveal>
             </div>
             <Reveal className="bcv3-intro-manifesto">
@@ -224,7 +230,7 @@ export default function BrandifyCreative() {
             </Reveal>
             <div className="bcv3-service-grid">
               <Reveal className="bcv3-service-item bcv3-service-one">
-                <div className="bcv3-service-photo" style={{ backgroundImage: "url(" + creativePhoto + ")" }} />
+                <img className="bcv3-service-photo" src={forgeDesktop} width={1280} height={800} alt="" loading="lazy" decoding="async" />
                 
                 <div className="bcv3-service-copy"><a href="/sites-institucionais" aria-label="Saiba mais sobre sites institucionais">SITES INSTITUCIONAIS</a><h3>PARA SER<br />LEVADO A<br /><em>SÉRIO.</em></h3><p>Sites que apresentam sua empresa, seus serviços e sua história de forma clara e memorável.</p></div>
               </Reveal>
@@ -249,10 +255,12 @@ export default function BrandifyCreative() {
           </div>
         </section>
 
+        <WorkList />
+
         <section className="bcv3-statement">
           <div className="bcv3-container">
 
-            <Reveal><h2>UM BOM SITE<br />NÃO É SÓ<br /><span>BONITO.</span><br />ELE TEM<br />PROPÓSITO<span className="bcv3-period">.</span></h2></Reveal>
+            <ScrollRevealText as="h2" lines={["UM BOM SITE", "NÃO É SÓ", <span className="bcv3-outline" key="b">BONITO.</span>, "ELE TEM", <>PROPÓSITO<span className="bcv3-period">.</span></>]} />
             <div className="bcv3-statement-bottom"><p>Unimos direção visual, estrutura e desenvolvimento para transformar a presença da sua empresa em algo que faz sentido para quem visita.</p></div>
           </div>
         </section>
@@ -305,7 +313,7 @@ export default function BrandifyCreative() {
           <div className="bcv3-container">
 
             <Reveal><h2>PRONTO PARA<br /><em>SAIR DO</em><br />COMUM<span>?</span></h2></Reveal>
-            <div className="bcv3-close-bottom"><p>A sua próxima grande impressão pode começar com uma conversa.</p><a href={generalContact} target="_blank" rel="noopener noreferrer">COMEÇAR MEU PROJETO <ArrowUpRight size={25}/></a></div>
+            <div className="bcv3-close-bottom"><p>A sua próxima grande impressão pode começar com uma conversa.</p><a href={generalContact} target="_blank" rel="noopener noreferrer"><span className="bcv3-roll"><span>COMEÇAR MEU PROJETO</span><span aria-hidden="true">COMEÇAR MEU PROJETO</span></span> <ArrowUpRight size={25} aria-hidden="true" /></a></div>
           </div>
         </section>
       </main>
