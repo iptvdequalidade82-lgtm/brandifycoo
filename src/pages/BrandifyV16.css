@@ -1,0 +1,54 @@
+/* Home v16 — modelo clean. Mesma identidade da v15 (bloco azul, BRANDIFY, símbolo 3D, menu fixo),
+   com menos elementos: uma ideia por seção, rótulo → título → texto → ação, um cartão, um botão. */
+.v14 { --t-body: 18px; --t-small: 15px; --muted: #55554f; --section-y: clamp(96px, 11vw, 160px); }
+
+/* Hero: só marca, frase, apoio e um botão */
+.v15-foot { margin-top: clamp(64px, 6vw, 96px); }
+.v15-copy { grid-column: 1 / span 6; gap: 20px; }
+.v15-copy h1 { font-size: clamp(30px, 2.8vw, 42px); max-width: 16ch; }
+.v15-copy p { font-size: 18px; max-width: 36ch; opacity: .92; }
+
+/* Faixa: contínua, nunca pausa (hover, foco, toque). Só para com reduced-motion. */
+.v14-marquee { padding: 20px 0; }
+.v14-marquee-track { animation: v14-marquee 70s linear infinite; animation-play-state: running !important; will-change: transform; }
+.v14-marquee:hover .v14-marquee-track, .v14-marquee:focus-within .v14-marquee-track, .v14-marquee:active .v14-marquee-track { animation-play-state: running !important; }
+@media (prefers-reduced-motion: reduce) { .v14-marquee-track { animation: none !important; } }
+
+/* Rótulo pequeno de seção */
+.v16-label { font-size: var(--t-small); font-weight: 600; color: var(--muted); margin-bottom: 16px !important; }
+.v14-dark .v16-label { color: rgba(255, 255, 255, .7); }
+.v14 .v14-contact .v16-label { color: #fff; font-size: var(--t-small); margin-bottom: 0 !important; }
+
+/* Cabeçalho de seção empilhado, alinhado à coluna 1 */
+.v14-head { display: block; max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
+.v14-head p:not(.v16-label) { margin-top: 20px; max-width: 52ch; color: var(--muted); }
+.v14-faq > .v14-head { grid-column: 1 / span 4; }
+#sobre .v14-head { margin-bottom: 0; }
+#sobre .v14-head p:not(.v16-label) { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.5; color: var(--ink); }
+
+/* Cartão único: mesmo raio, borda e padding em todo lugar; sem sombra */
+.v14-card { border: 1px solid var(--line); background: var(--white); }
+.v14-white .v14-card { background: var(--paper); border-color: transparent; }
+.v14-dark .v14-card { background: var(--ink); border-color: rgba(255, 255, 255, .12); }
+.v14-card-label { color: var(--muted) !important; }
+.v14-dark .v14-card-label { color: rgba(255, 255, 255, .7) !important; }
+.v14-service { min-height: 0; }
+.v14 .v14-plan ul { font-size: 16px; }
+.v14-plan li svg { color: var(--ink); }
+.v14-shot img { box-shadow: none; }
+.v14-case-phone { box-shadow: none; }
+.v14 .v14-note { max-width: 60ch; }
+
+/* Contato: o bloco azul do fim, uma coluna */
+.v14-contact { display: block; }
+.v14-contact-copy { max-width: 640px; }
+
+/* Sem animação de entrada genérica */
+.v14-reveal[data-reveal="pending"] { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .v14 { --t-body: 16px; --t-small: 14px; }
+  .v15-copy p { font-size: 16px; }
+  .v15-foot { margin-top: 24vw !important; }
+}
+.v14-dark .v14-head p:not(.v16-label) { color: rgba(255, 255, 255, .72); }

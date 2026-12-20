@@ -4,9 +4,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
-import ericDesktop from "@/assets/portfolio/ericpimentel-desktop.webp";
-import bgMobile from "@/assets/portfolio/brunagomes-mobile.webp";
-import { DeviceStage3D, PillArrowButton } from "@/components/fx";
+import { PillArrowButton } from "@/components/fx";
 import WorkList from "@/components/WorkList";
 import { generalContact, wa } from "./homeContact";
 
@@ -58,8 +56,9 @@ const Reveal = ({ children, className = "", as: Tag = "div" }: { children: React
   return <Tag ref={ref as never} className={"v14-reveal " + className}>{children}</Tag>;
 };
 
-const SectionHead = ({ title, text, id }: { title: ReactNode; text?: string; id?: string }) => (
+const SectionHead = ({ label, title, text, id }: { label?: string; title: ReactNode; text?: string; id?: string }) => (
   <Reveal className="v14-head">
+    {label && <p className="v16-label">{label}</p>}
     <h2 id={id}>{title}</h2>
     {text && <p>{text}</p>}
   </Reveal>
@@ -71,24 +70,14 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
   return (
     <>
       <section id="sobre" className="v14-section v14-white">
-        <div className="v14-wrap v15-about">
-          <Reveal className="v15-about-media">
-            <figure className="v14-shot">
-              <img src={ericDesktop} width={1280} height={800} alt="Página inicial do site do Dr. Eric Pimentel no computador" loading="lazy" decoding="async" />
-              <figcaption>Dr. Eric Pimentel. Projeto em parceria.</figcaption>
-            </figure>
-          </Reveal>
-          <div className="v15-about-copy">
-            <p className="v15-pill">Estúdio</p>
-            <h2>O primeiro contato importa. Uma boa presença digital causa a impressão certa onde seu cliente encontra você.</h2>
-            <p>Seu site não deveria apenas existir. Ele deveria dizer alguma coisa sobre você.</p>
-          </div>
+        <div className="v14-wrap">
+          <SectionHead label="Estúdio" title="O primeiro contato importa." text="Uma boa presença digital causa a impressão certa onde seu cliente encontra você. Seu site não deveria apenas existir." />
         </div>
       </section>
 
       <section id="servicos" className="v14-section v14-dark">
         <div className="v14-wrap">
-          <SectionHead title="Do primeiro clique à última impressão." text="Cada negócio tem uma necessidade. Nenhum merece uma presença digital genérica." />
+          <SectionHead label="Serviços" title="Do primeiro clique à última impressão." text="Cada negócio tem uma necessidade. Nenhum merece uma presença digital genérica." />
           <ul className="v14-cards v14-cards-3">
             {services.map((s) => (
               <Reveal as="li" className="v14-card v14-service" key={s.href}>
@@ -106,7 +95,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
 
       <section id="processo" className="v14-section">
         <div className="v14-wrap">
-          <SectionHead title="Boas ideias pedem método." text="Um processo objetivo, com decisões claras e acompanhamento em cada fase." />
+          <SectionHead label="Processo" title="Boas ideias pedem método." text="Um processo objetivo, com decisões claras em cada fase." />
           <ol className="v14-steps">
             {steps.map(([t, d], i) => (
               <li key={t}>
@@ -121,25 +110,24 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
 
       <section id="pacotes" className="v14-section v14-white">
         <div className="v14-wrap">
-          <SectionHead title="Qual é o seu próximo passo?" text="Três formatos de projeto. O escopo e o investimento finais são definidos com você antes do início." />
+          <SectionHead label="Pacotes" title="Qual é o seu próximo passo?" text="Três formatos de projeto. O escopo final é definido com você antes do início." />
           <ul className="v14-cards v14-cards-3">
-            {plans.map((plan, index) => (
-              <Reveal as="li" className={"v14-card v14-plan" + (index === 1 ? " is-featured" : "")} key={plan.name}>
+            {plans.map((plan) => (
+              <Reveal as="li" className="v14-card v14-plan" key={plan.name}>
                 <h3>Brandify {plan.name}</h3>
                 <p className="v14-plan-audience">{plan.audience}</p>
-                <p>{plan.intro}</p>
                 <ul>{plan.features.map((f) => <li key={f}><Check size={16} aria-hidden="true" /> {f}</li>)}</ul>
-                <PillArrowButton href={wa("Olá! Quero receber uma proposta para o pacote Brandify " + plan.name + ".")} variant={index === 1 ? "light" : "dark"} size="sm" target="_blank" rel="noopener noreferrer" aria-label={"Pedir proposta do pacote Brandify " + plan.name} className="v14-plan-cta">Pedir proposta</PillArrowButton>
+                <PillArrowButton href={wa("Olá! Quero receber uma proposta para o pacote Brandify " + plan.name + ".")} variant="dark" size="sm" target="_blank" rel="noopener noreferrer" aria-label={"Pedir proposta do pacote Brandify " + plan.name} className="v14-plan-cta">Pedir proposta</PillArrowButton>
               </Reveal>
             ))}
           </ul>
-          <p className="v14-note">Domínio, hospedagem, plataformas e eventuais serviços adicionais são informados na proposta. No Store, o que entra na loja, como catálogo, pagamento e frete, é definido no escopo de cada projeto.</p>
+          <p className="v14-note">Domínio, hospedagem e plataformas são informados na proposta.</p>
         </div>
       </section>
 
       <section id="duvidas" className="v14-section">
         <div className="v14-wrap v14-faq">
-          <SectionHead title="Ainda tem dúvidas?" text="As respostas que você precisa antes de começar." />
+          <SectionHead label="Dúvidas" title="Ainda tem dúvidas?" text="As respostas que você precisa antes de começar." />
           <div className="v14-faq-list">
             {faqs.map(([q, a], i) => (
               <div className={"v14-faq-item" + (activeFaq === i ? " is-open" : "")} key={q}>
@@ -158,13 +146,10 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
         <div className="v14-wrap">
           <div className="v14-contact">
             <div className="v14-contact-copy">
+              <p className="v16-label">Contato</p>
               <h2>Pronto para sair do comum?</h2>
               <p>A sua próxima grande impressão pode começar com uma conversa.</p>
               <PillArrowButton href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar meu projeto</PillArrowButton>
-            </div>
-            <div className="v14-contact-device">
-              <DeviceStage3D layout="phone" mobileSrc={bgMobile} mobileAlt="Loja virtual BG Store no celular" frame="dark" maxTilt={10} />
-              <p className="v14-contact-cap">BG Store. Projeto em parceria.</p>
             </div>
           </div>
         </div>

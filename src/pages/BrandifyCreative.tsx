@@ -1,11 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import bgDesktop from "@/assets/portfolio/brunagomes-desktop.webp";
+import { Menu, X } from "lucide-react";
 import markPoster from "@/assets/fx/brandmark3d-poster.webp";
 import { BrandMark3D, PillArrowButton } from "@/components/fx";
 import { generalContact } from "./homeContact";
 import "./BrandifyV14.css";
 import "./BrandifyV15.css";
+import "./BrandifyV16.css";
 
 const marqueeMessages = [
   "Presença com personalidade",
@@ -22,9 +22,7 @@ export default function BrandifyCreative() {
   const [open, setOpen] = useState(false);
   const [belowReady, setBelowReady] = useState(false);
   const onBelowReady = useCallback(() => setBelowReady(true), []);
-  const [showFloating, setShowFloating] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const heroCtaRef = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
 
   // Menu do celular: Esc fecha e o foco volta para o botão.
   useEffect(() => {
@@ -37,26 +35,6 @@ export default function BrandifyCreative() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
-
-  // Botão flutuante: aparece depois que o CTA do hero sai da tela e some no contato final e no rodapé.
-  useEffect(() => {
-    const cta = heroCtaRef.current;
-    const ends = [document.getElementById("contato"), document.querySelector(".v14 > .hwf-root")].filter(Boolean) as Element[];
-    if (!cta || !("IntersectionObserver" in window)) return;
-    const seen = new Map<Element, boolean>();
-    const update = () => {
-      const ctaVisible = seen.get(cta) ?? true;
-      const ctaAbove = cta.getBoundingClientRect().bottom < 0;
-      const endVisible = ends.some((el) => seen.get(el));
-      setShowFloating(!ctaVisible && ctaAbove && !endVisible);
-    };
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => seen.set(entry.target, entry.isIntersecting));
-      update();
-    });
-    [cta, ...ends].forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [belowReady]);
 
   useEffect(() => {
     const jump = () => {
@@ -111,13 +89,9 @@ export default function BrandifyCreative() {
             <div className="v15-foot">
               <div className="v15-copy">
                 <h1 id="v14-h1">Sua marca não nasceu pra ser comum.</h1>
-                <p>Criamos sites, landing pages e lojas virtuais com design de verdade.</p>
-                <PillArrowButton ref={heroCtaRef} href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
+                <p>Sites, landing pages e lojas virtuais com design de verdade.</p>
+                <PillArrowButton href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
               </div>
-              <a className="v15-case" href="#trabalhos">
-                <img src={bgDesktop} width={1280} height={800} alt="Página inicial da loja virtual BG Store" decoding="async" />
-                <span>BG Store · Projeto em parceria</span>
-              </a>
             </div>
           </div>
         </section>
@@ -125,9 +99,10 @@ export default function BrandifyCreative() {
         <div className="v14-marquee">
           <p className="sr-only">{marqueeMessages.join(". ") + "."}</p>
           <div className="v14-marquee-track" aria-hidden="true">
+            {/* Duas metades idênticas; cada uma repete as frases 2x para ser mais larga que qualquer tela. */}
             {[0, 1].map((cycle) => (
               <div className="v14-marquee-loop" key={cycle}>
-                {marqueeMessages.map((m) => <span key={m}>{m}</span>)}
+                {[...marqueeMessages, ...marqueeMessages].map((m, i) => <span key={i}>{m}</span>)}
               </div>
             ))}
           </div>
@@ -141,17 +116,6 @@ export default function BrandifyCreative() {
         <BrandifyHalftoneFooter />
       </Suspense>
 
-      <a
-        className={"v14-floating" + (showFloating ? " is-visible" : "")}
-        aria-label="Vamos conversar pelo WhatsApp (abre em nova aba)"
-        aria-hidden={showFloating ? undefined : true}
-        tabIndex={showFloating ? undefined : -1}
-        href={generalContact}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Vamos conversar <ArrowUpRight size={17} aria-hidden="true" />
-      </a>
     </div>
   );
 }

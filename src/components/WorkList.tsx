@@ -12,6 +12,7 @@ export default function WorkList() {
     <section id="trabalhos" className="v14-section v14-white" aria-labelledby="trabalhos-titulo">
       <div className="v14-wrap">
         <div className="v14-head">
+          <p className="v16-label">Trabalhos</p>
           <h2 id="trabalhos-titulo">O trabalho fala primeiro.</h2>
           <p>Telas reais de sites no ar, feitos em parceria com cada cliente.</p>
         </div>
