@@ -41,12 +41,12 @@ const plans = [
 ];
 
 const faqs = [
-  ["Quanto custa um projeto?", "Cada projeto tem necessidades diferentes. A Brandify prepara uma proposta com escopo e investimento após entender seu negócio. Não há valores ocultos ou preços inventados nesta página."],
+  ["Quanto custa um projeto?", "Cada projeto tem escopo próprio. Mandamos a proposta depois de entender o que você precisa."],
   ["O domínio e a hospedagem estão incluídos?", "Domínio, hospedagem e possíveis mensalidades de plataformas são discriminados na proposta antes da contratação."],
   ["O site funciona bem no celular?", "Sim. O projeto é desenvolvido com layout responsivo e atenção à experiência em telas menores."],
   ["Quais materiais preciso enviar?", "Informações sobre a empresa, serviços ou produtos, logotipo, textos e fotos disponíveis. Nós explicamos o que é necessário durante o briefing."],
   ["Qual é o prazo de entrega?", "O prazo depende das páginas, integrações e materiais envolvidos. Ele é acordado na proposta antes do início do desenvolvimento."],
-  ["O Brandify Store é só o design da loja?", "Não. O Store é a construção da loja virtual completa, a partir de R$ 1.500. O que entra em cada loja, como catálogo, pagamento e frete, fica definido no escopo do projeto."],
+  ["O Brandify Store é só o design da loja?", "Não. O Store é a construção da loja virtual completa. O que entra em cada loja, como catálogo, pagamento e frete, fica definido no escopo do projeto."],
   ["Como funciona a manutenção?", "A manutenção e os ajustes após a entrega são definidos no escopo contratado. Podemos avaliar necessidades adicionais em separado."],
 ];
 
@@ -293,7 +293,10 @@ export default function BrandifyCreative() {
             <div className="bcv3-faq-list">{faqs.map(([q, a], i) => <div className="bcv3-faq-item" key={q}>
               <button type="button" aria-expanded={activeFaq === i} aria-controls={"faq-bcv3-" + i} onClick={() => setActiveFaq(activeFaq === i ? null : i)}><span>{q}</span><ChevronDown size={18} className={activeFaq === i ? "rotated" : ""}/></button>
               {/* A resposta fica sempre no HTML (busca e leitores); só a visibilidade muda. */}
-              <p id={"faq-bcv3-" + i} hidden={activeFaq !== i}>{a}</p>
+              <p id={"faq-bcv3-" + i} hidden={activeFaq !== i}>
+                {a}
+                {i === 0 && <> <a className="bcv3-faq-cta" href={wa("Olá! Vim pelo site da Brandify e quero pedir uma proposta.")} target="_blank" rel="noopener noreferrer">Pedir proposta <ArrowUpRight size={15} aria-hidden="true" /></a></>}
+              </p>
             </div>)}</div>
           </div>
         </section>

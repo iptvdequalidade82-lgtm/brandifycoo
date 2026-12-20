@@ -665,3 +665,5 @@
 .bcv3 .bcv3-brand{min-height:44px;}
 @media(min-width:901px){.bcv3 .bcv3-nav a{display:inline-flex;align-items:center;min-height:44px;}}
 @media(max-width:650px){.bcv3 .bcv3-interactive-teaser small{font-size:12px;letter-spacing:.08em;}}
+/* Link "Pedir proposta" dentro da resposta "Quanto custa?" */
+.bcv3 .bcv3-faq-cta{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px;}

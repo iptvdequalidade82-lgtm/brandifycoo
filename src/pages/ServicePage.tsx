@@ -80,7 +80,7 @@ const services: Record<ServiceKey, ServiceContent> = {
     label: "LOJAS VIRTUAIS",
     heading: "A SUA LOJA, CONSTRUÍDA COM A SUA CARA.",
     lead: "Construímos a sua loja virtual completa: estrutura, vitrine, páginas de produto e compra, com a identidade da sua marca.",
-    summary: "O Brandify Store é a construção da loja virtual, a partir de R$ 1.500. O escopo de cada loja é definido no projeto.",
+    summary: "O Brandify Store é a construção da loja virtual. O escopo e a proposta de cada loja são definidos por projeto.",
     valueTitle: "UMA VITRINE QUE COMBINA COM A SUA MARCA.",
     value: "Trabalhamos na estrutura da loja, na organização da vitrine, na apresentação de categorias e produtos e na adaptação ao celular. A loja precisa ajudar seus clientes a encontrar o que procuram, respeitando as possibilidades da plataforma definida para o projeto.",
     deliverables: [
@@ -98,7 +98,7 @@ const services: Record<ServiceKey, ServiceContent> = {
       ["Entrega", "Revisamos a loja com você e alinhamos a publicação."],
     ],
     faqs: [
-      ["O Brandify Store é só o design da loja?", "Não. É a construção da loja virtual, a partir de R$ 1.500, com escopo definido por projeto."],
+      ["O Brandify Store é só o design da loja?", "Não. É a construção da loja virtual, com escopo definido por projeto."],
       ["Vocês cadastram produtos e configuram pagamento e frete?", "Isso é definido no escopo de cada loja e fica registrado na proposta antes do início."],
       ["A loja já vem com domínio e hospedagem?", "Domínio, hospedagem, plataforma e eventuais mensalidades são tratados separadamente na proposta."],
     ],
