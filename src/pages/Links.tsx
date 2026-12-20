@@ -1,0 +1,50 @@
+import { ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
+import "./Links.css";
+
+const whatsapp = "https://wa.me/5543991065129?text=" + encodeURIComponent("Olá! Vim pelo Instagram da Brandify.");
+
+const secondary = [
+  { label: "Ver o site", href: "/", external: false },
+  { label: "Pacotes", href: "/#pacotes", external: false },
+  { label: "Instagram", detail: "@brandifycoo", href: "https://www.instagram.com/brandifycoo", external: true },
+];
+
+/** Página leve para o link da bio do Instagram. Título e description vêm de seo-pages.json via SeoHead. */
+export default function Links() {
+  return (
+    <main className="blk" lang="pt-BR">
+      <div className="blk-inner">
+        <header className="blk-head">
+          {/* Marca provisória em DM Sans até a chegada do logo oficial. */}
+          <p className="blk-brand" aria-label="Brandify">brandify<span aria-hidden="true">.</span></p>
+          <h1 className="blk-title">Estúdio digital. Sites, lojas e vídeos com <em>acabamento.</em></h1>
+        </header>
+
+        <nav className="blk-list" aria-label="Links da Brandify">
+          <a className="blk-btn blk-btn-primary" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={20} aria-hidden="true" />
+            <span>Falar no WhatsApp</span>
+            <ArrowUpRight size={20} aria-hidden="true" className="blk-arrow" />
+          </a>
+          {secondary.map((item) => (
+            <a
+              key={item.label}
+              className="blk-btn"
+              href={item.href}
+              {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {item.label === "Instagram" ? <Instagram size={20} aria-hidden="true" /> : <span className="blk-dot" aria-hidden="true" />}
+              <span>
+                {item.label}
+                {item.detail ? <small>{item.detail}</small> : null}
+              </span>
+              <ArrowUpRight size={20} aria-hidden="true" className="blk-arrow" />
+            </a>
+          ))}
+        </nav>
+
+        <footer className="blk-foot">Jacarezinho · Paraná</footer>
+      </div>
+    </main>
+  );
+}

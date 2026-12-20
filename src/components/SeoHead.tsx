@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import seoPages from "@/data/seo-pages.json";
 
-const SITE_ORIGIN = "https://brandifycoo.br"; // Confirm production DNS before launch.
+const SITE_ORIGIN = "https://brandifycoo.com.br"; // Confirm production DNS before launch.
 type SeoPage = {
   title: string;
   description: string;
@@ -27,7 +27,7 @@ function organizationSchema() {
     "@id": SITE_ORIGIN + "/#organizacao",
     name: "Brandify",
     url: SITE_ORIGIN + "/",
-    description: "Estúdio de criação de sites institucionais, landing pages e design de lojas virtuais.",
+    description: "Estúdio de criação de sites institucionais, landing pages e lojas virtuais.",
     email: "brandifycoo@gmail.com",
     telephone: "+5543991065129",
     areaServed: { "@type": "Country", name: "Brasil" },

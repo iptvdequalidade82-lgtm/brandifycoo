@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-const origin = "https://brandifycoo.br";
+const origin = "https://brandifycoo.com.br";
 const pages = JSON.parse(readFileSync("src/data/seo-pages.json", "utf8"));
 const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 const robots = readFileSync("dist/robots.txt", "utf8");

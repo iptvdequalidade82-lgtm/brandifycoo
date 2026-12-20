@@ -52,7 +52,7 @@ export function stopMarketingPixel() {
   try { window.fbq?.("consent", "revoke"); } catch { /* fail safely */ }
   for (const name of ["_fbp", "_fbc"]) {
     const hostname = window.location.hostname;
-    const domains = ["", hostname, "." + hostname, ".brandifycoo.br"];
+    const domains = ["", hostname, "." + hostname, ".brandifycoo.com.br"];
     for (const domain of domains) {
       document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax" + (domain ? "; domain=" + domain : "");
     }

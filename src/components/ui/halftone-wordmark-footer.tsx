@@ -79,10 +79,10 @@ const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
   cobalt: { background: "#0d1b4d", ink: "#dfe7ff", warm: "#ffcd3c" },
 }
 
+// Padrões neutros com os contatos oficiais da Brandify. O rodapé real usa BrandifyHalftoneFooter, que passa as próprias colunas.
 export const DEFAULT_COLUMNS: FooterColumn[] = [
-  { title: "Trabalhos", links: [{ label: "Índice", href: "#indice" }, { label: "Arquivo", href: "#arquivo" }, { label: "Diário", href: "#diario" }] },
-  { title: "Estúdio", links: [{ label: "Sobre", href: "#sobre" }, { label: "Processo", href: "#processo" }, { label: "Carreiras", href: "#carreiras" }] },
-  { title: "Contato", links: [{ label: "ola@construa.studio", href: "mailto:ola@construa.studio" }, { label: "+55 11 3041 0041", href: "tel:+551130410041" }] },
+  { title: "Estúdio", links: [{ label: "Sobre", href: "/#sobre" }, { label: "Processo", href: "/#processo" }, { label: "Pacotes", href: "/#pacotes" }] },
+  { title: "Contato", links: [{ label: "brandifycoo@gmail.com", href: "mailto:brandifycoo@gmail.com" }, { label: "+55 43 9106-5129", href: "https://wa.me/5543991065129" }] },
 ]
 
 const SANS_STACK = '"Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'
@@ -180,9 +180,9 @@ a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColo
 `
 
 export default function HalftoneWordmarkFooter({
-  wordmark = "construa",
-  label = "Construa Studio",
-  meta = "©2026 · São Paulo / Lisboa",
+  wordmark = "brandify",
+  label = "Brandify",
+  meta = "Jacarezinho · Paraná",
   columns = DEFAULT_COLUMNS,
   backToTop = true,
   backToTopLabel = "Voltar ao topo ↑",

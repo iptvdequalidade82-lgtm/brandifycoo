@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap');
+
+.blk {
+  min-height: 100svh;
+  background: #000;
+  color: #F3F2EF;
+  font-family: 'DM Sans', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: clamp(40px, 9svh, 88px) 20px 32px;
+  -webkit-font-smoothing: antialiased;
+}
+.blk-inner { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 40px; }
+.blk-brand { margin: 0 0 28px; font-family: 'DM Sans', Arial, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -.04em; line-height: 1; }
+.blk-brand span { color: #155DFC; }
+.blk-title {
+  margin: 0;
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(42px, 12.5vw, 58px);
+  line-height: .98;
+  letter-spacing: -.015em;
+  padding-top: .06em;
+}
+.blk-title em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -.03em; }
+.blk-list { display: flex; flex-direction: column; gap: 12px; }
+.blk-btn {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 60px; padding: 14px 18px;
+  border: 1px solid rgba(243, 242, 239, .22);
+  color: #F3F2EF; text-decoration: none;
+  font-size: 16px; font-weight: 500; line-height: 1.2;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.blk-btn > span:not(.blk-dot) { flex: 1; display: flex; flex-direction: column; }
+.blk-btn small { font-size: 13px; font-weight: 400; opacity: .6; margin-top: 2px; }
+.blk-btn:hover { border-color: rgba(243, 242, 239, .6); background: #101010; }
+.blk-btn:focus-visible { outline: 2px solid #F3F2EF; outline-offset: 3px; }
+.blk-btn-primary { background: #155DFC; border-color: #155DFC; color: #fff; font-weight: 700; min-height: 64px; }
+.blk-btn-primary:hover { background: #0f4fe0; border-color: #0f4fe0; }
+.blk-arrow { opacity: .7; flex: none; }
+.blk-dot { width: 20px; display: inline-flex; justify-content: center; flex: none; }
+.blk-dot::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%; opacity: .7; }
+.blk-foot { margin-top: auto; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .blk-btn { transition: none; } }

@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-const origin = "https://brandifycoo.br";
+const origin = "https://brandifycoo.com.br";
 const pages = JSON.parse(readFileSync("src/data/seo-pages.json", "utf8"));
 const base = readFileSync("dist/index.html", "utf8");
 const escape = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -11,7 +11,7 @@ function structuredData(path, meta) {
     "@id": origin + "/#organizacao",
     name: "Brandify",
     url: origin + "/",
-    description: "Estúdio de criação de sites institucionais, landing pages e design de lojas virtuais.",
+    description: "Estúdio de criação de sites institucionais, landing pages e lojas virtuais.",
     email: "brandifycoo@gmail.com",
     telephone: "+5543991065129",
     areaServed: { "@type": "Country", name: "Brasil" },

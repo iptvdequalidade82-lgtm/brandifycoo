@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "Criação de Sites Profissionais | Brandify",
-    "description": "Sites institucionais, landing pages e design de lojas virtuais para empresas. Conheça a Brandify, estúdio de sites em Jacarezinho, Paraná.",
+    "description": "Sites institucionais, landing pages e lojas virtuais para empresas. Conheça a Brandify, estúdio de sites em Jacarezinho, Paraná.",
     "type": "website"
   },
   "/sites-institucionais": {
@@ -17,10 +17,10 @@
     "serviceType": "Criação de landing pages"
   },
   "/lojas-virtuais": {
-    "title": "Design de Lojas Virtuais | Brandify",
-    "description": "Design e aparência de lojas virtuais: vitrine, páginas e navegação responsiva. O cadastro de produtos e a operação ficam com o cliente.",
+    "title": "Criação de Lojas Virtuais | Brandify",
+    "description": "Construção de lojas virtuais com identidade própria: vitrine, páginas de produto e compra. A partir de R$ 1.500, com escopo definido por projeto.",
     "type": "service",
-    "serviceType": "Design visual de lojas virtuais"
+    "serviceType": "Criação de lojas virtuais"
   },
   "/privacidade": {
     "title": "Política de Privacidade | Brandify",
@@ -42,5 +42,10 @@
     "description": "Sites interativos com animações 2D, elementos 3D, motion design e experiências de scroll. Conheça a criação de sites personalizados da Brandify.",
     "type": "service",
     "serviceType": "Criação de sites interativos com animações 2D, elementos 3D e motion design"
+  },
+  "/links": {
+    "title": "Links | Brandify",
+    "description": "Estúdio digital. Sites, lojas e vídeos com acabamento. Fale com a Brandify no WhatsApp, veja o site, os pacotes e o Instagram.",
+    "type": "website"
   }
 }

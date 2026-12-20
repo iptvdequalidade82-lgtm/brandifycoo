@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brandifycoo.br/sitemap.xml
+Sitemap: https://brandifycoo.com.br/sitemap.xml

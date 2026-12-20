@@ -34,9 +34,9 @@ const plans = [
   },
   {
     name: "STORE",
-    audience: "Para quem quer uma loja com identidade própria.",
-    intro: "Criamos o design e a aparência da sua loja virtual: layout, vitrine e navegação. O cadastro e a gestão dos produtos ficam por sua conta.",
-    features: ["Design e personalização visual da loja", "Layout da vitrine e apresentação das categorias", "Identidade visual aplicada às páginas", "Aparência adaptada ao celular"],
+    audience: "Para vender online com identidade própria.",
+    intro: "Construímos a sua loja virtual completa: estrutura, vitrine, páginas de produto e compra. O escopo de cada loja é definido no projeto.",
+    features: ["Construção da loja na plataforma definida", "Vitrine, categorias e páginas de produto", "Identidade visual aplicada à loja", "Loja pensada para o celular"],
   },
 ];
 
@@ -46,7 +46,7 @@ const faqs = [
   ["O site funciona bem no celular?", "Sim. O projeto é desenvolvido com layout responsivo e atenção à experiência em telas menores."],
   ["Quais materiais preciso enviar?", "Informações sobre a empresa, serviços ou produtos, logotipo, textos e fotos disponíveis. Nós explicamos o que é necessário durante o briefing."],
   ["Qual é o prazo de entrega?", "O prazo depende das páginas, integrações e materiais envolvidos. Ele é acordado na proposta antes do início do desenvolvimento."],
-  ["Quem cadastra os produtos da loja virtual?", "No Brandify Store, cuidamos somente do design e da aparência da loja. O cliente é responsável por cadastrar e atualizar produtos, fotos, descrições, preços e estoque, além de configurar e administrar pagamentos, frete e demais recursos operacionais da plataforma."],
+  ["O Brandify Store é só o design da loja?", "Não. O Store é a construção da loja virtual completa, a partir de R$ 1.500. O que entra em cada loja, como catálogo, pagamento e frete, fica definido no escopo do projeto."],
   ["Como funciona a manutenção?", "A manutenção e os ajustes após a entrega são definidos no escopo contratado. Podemos avaliar necessidades adicionais em separado."],
 ];
 
@@ -198,7 +198,7 @@ export default function BrandifyCreative() {
                 </Reveal>
                 <Reveal className="bcv3-service-item bcv3-service-three" delay={0.16}>
                   
-                  <div className="bcv3-service-copy"><a href="/lojas-virtuais" aria-label="Saiba mais sobre lojas virtuais">LOJAS VIRTUAIS</a><h3>DO SEU<br />NEGÓCIO PARA<br /><em>O MUNDO.</em></h3><p>Design da vitrine e das páginas da sua loja. O cadastro dos produtos fica por conta do cliente.</p></div>
+                  <div className="bcv3-service-copy"><a href="/lojas-virtuais" aria-label="Saiba mais sobre lojas virtuais">LOJAS VIRTUAIS</a><h3>DO SEU<br />NEGÓCIO PARA<br /><em>O MUNDO.</em></h3><p>Construção da sua loja virtual: vitrine, páginas de produto e compra. Escopo definido por projeto.</p></div>
                   <div className="bcv3-service-horizontal-line" aria-hidden="true"/>
                 </Reveal>
               </div>
@@ -245,7 +245,7 @@ export default function BrandifyCreative() {
                 <a href={wa("Olá! Quero receber uma proposta para o pacote Brandify " + plan.name + ".")} target="_blank" rel="noopener noreferrer" className="bcv3-plan-cta"><span>PEDIR PROPOSTA</span><ArrowUpRight size={21} aria-hidden="true" /></a>
               </Reveal>)}
             </div>
-            <p className="bcv3-plan-disclaimer">O escopo detalhado e os custos de domínio, hospedagem, plataformas e eventuais serviços adicionais serão informados na proposta. No plano Store, entregamos somente a parte visual: cadastro de produtos, fotos, descrições, preços, estoque, meios de pagamento, frete e operação da loja são responsabilidade do cliente.</p>
+            <p className="bcv3-plan-disclaimer">O escopo detalhado e os custos de domínio, hospedagem, plataformas e eventuais serviços adicionais serão informados na proposta. No plano Store, o que entra na construção da loja, como catálogo, pagamento e frete, é definido no escopo de cada projeto.</p>
           </div>
         </section>
 

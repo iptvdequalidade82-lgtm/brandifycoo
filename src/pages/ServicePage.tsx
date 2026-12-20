@@ -77,39 +77,39 @@ const services: Record<ServiceKey, ServiceContent> = {
     message: "Olá! Quero conversar sobre a criação de uma landing page para minha oferta.",
   },
   lojas: {
-    label: "DESIGN DE LOJAS VIRTUAIS",
-    heading: "A APARÊNCIA DA SUA LOJA TEM QUE TER A SUA CARA.",
-    lead: "Criamos o visual da sua loja virtual: vitrine, páginas e navegação. Você fica responsável pelo cadastro dos produtos e pela operação.",
-    summary: "O Brandify Store é um serviço de design de loja virtual, com foco na apresentação visual e na experiência de navegação, não na administração do catálogo.",
+    label: "LOJAS VIRTUAIS",
+    heading: "A SUA LOJA, CONSTRUÍDA COM A SUA CARA.",
+    lead: "Construímos a sua loja virtual completa: estrutura, vitrine, páginas de produto e compra, com a identidade da sua marca.",
+    summary: "O Brandify Store é a construção da loja virtual, a partir de R$ 1.500. O escopo de cada loja é definido no projeto.",
     valueTitle: "UMA VITRINE QUE COMBINA COM A SUA MARCA.",
-    value: "Trabalhamos na organização visual da vitrine, na apresentação de categorias, no estilo das páginas e na adaptação do layout ao celular. A estrutura precisa ajudar seus clientes a encontrar o que procuram, respeitando as possibilidades da plataforma definida para o projeto.",
+    value: "Trabalhamos na estrutura da loja, na organização da vitrine, na apresentação de categorias e produtos e na adaptação ao celular. A loja precisa ajudar seus clientes a encontrar o que procuram, respeitando as possibilidades da plataforma definida para o projeto.",
     deliverables: [
-      "Design e personalização visual das páginas da loja.",
-      "Layout da vitrine e apresentação de categorias.",
-      "Aplicação de identidade visual em cores, tipografia e componentes.",
-      "Aparência responsiva para diferentes telas.",
+      "Construção da loja na plataforma definida para o projeto.",
+      "Vitrine, categorias e páginas de produto.",
+      "Identidade visual aplicada em cores, tipografia e componentes.",
+      "Loja responsiva para diferentes telas.",
     ],
-    scopeTitle: "O QUE NÃO ESTÁ INCLUÍDO NO STORE",
-    scope: "O cliente é responsável por cadastrar e atualizar produtos, fotos, descrições, preços e estoque, além de configurar e administrar pagamentos, frete e demais recursos operacionais da plataforma. Domínio, hospedagem, assinaturas e integrações não estão incluídos automaticamente. O escopo exato fica registrado na proposta.",
+    scopeTitle: "O QUE FICA DEFINIDO NA PROPOSTA",
+    scope: "Cadastro de produtos, meios de pagamento, frete e integrações entram conforme o escopo de cada loja. Domínio, hospedagem, assinaturas da plataforma e taxas de terceiros são tratados à parte. Tudo fica registrado na proposta antes do início.",
     steps: [
       ["Briefing", "Entendemos sua marca, os produtos e a referência visual desejada."],
       ["Direção", "Definimos o estilo das páginas e a estrutura da vitrine."],
-      ["Design", "Desenvolvemos a parte visual prevista no projeto."],
-      ["Entrega", "Revisamos a aparência e orientamos sobre o que fica sob sua responsabilidade."],
+      ["Construção", "Construímos a loja prevista no projeto."],
+      ["Entrega", "Revisamos a loja com você e alinhamos a publicação."],
     ],
     faqs: [
-      ["Vocês cadastram meus produtos?", "Não. O cadastro e as atualizações de produtos ficam por conta do cliente."],
-      ["Vocês configuram meios de pagamento e frete?", "Não no escopo padrão de design do Brandify Store. A configuração e a operação desses recursos são responsabilidade do cliente."],
+      ["O Brandify Store é só o design da loja?", "Não. É a construção da loja virtual, a partir de R$ 1.500, com escopo definido por projeto."],
+      ["Vocês cadastram produtos e configuram pagamento e frete?", "Isso é definido no escopo de cada loja e fica registrado na proposta antes do início."],
       ["A loja já vem com domínio e hospedagem?", "Domínio, hospedagem, plataforma e eventuais mensalidades são tratados separadamente na proposta."],
     ],
-    message: "Olá! Quero conhecer o serviço de design de loja virtual da Brandify. Entendi que o cadastro e a operação dos produtos ficam comigo.",
+    message: "Olá! Quero conversar sobre a construção de uma loja virtual com a Brandify.",
   },
 };
 
 const crossLinks: { key: ServiceKey; label: string; href: string }[] = [
   { key: "institucionais", label: "Sites institucionais", href: "/sites-institucionais" },
   { key: "landing", label: "Landing pages", href: "/landing-pages" },
-  { key: "lojas", label: "Design de lojas virtuais", href: "/lojas-virtuais" },
+  { key: "lojas", label: "Lojas virtuais", href: "/lojas-virtuais" },
 ];
 
 export default function ServicePage({ service }: { service: ServiceKey }) {
