@@ -206,7 +206,7 @@ export default function BrandifyCreative() {
             <FloatItem depth={2} bob={14} bobDuration={6.8} rotate={-3} className="v12-float v12-f-card" decorative={false}>
               <a href="#trabalhos" className="v12-mini-card-link" aria-label="BG Store, projeto em parceria: ver na seção de trabalhos">
                 <GlassPanel tone="dark" blur={14} radius={20} className="v12-mini-card">
-                  <img src={bgDesktop} alt="" width={1280} height={800} decoding="async" />
+                  <img src={bgDesktop} alt="" width={1280} height={800} loading="lazy" decoding="async" />
                   <span>BG Store · Projeto em parceria</span>
                   <BorderBeam />
                 </GlassPanel>
@@ -288,7 +288,7 @@ export default function BrandifyCreative() {
                   <h3>UMA IDEIA.<br /><em>UMA AÇÃO.</em></h3>
                   <p>Páginas estratégicas para apresentar ofertas e gerar oportunidades de contato.</p>
                 </div>
-                <div className="v12-click" aria-hidden="true">CLICK<span>↗</span></div>
+                <div className="v12-click" aria-hidden="true" />
               </Reveal>
               <Reveal className="v12-panel v12-panel-store" delay={0.16}>
                 <div className="v12-panel-copy">

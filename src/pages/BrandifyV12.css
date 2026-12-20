@@ -160,7 +160,7 @@
   .v12-hero-side { margin-right: 0; margin-bottom: 4px; }
 }
 @media (min-width: 1200px) {
-  .v12-hero-side { margin-right: clamp(220px, 19vw, 290px); }
+  .v12-hero-side { margin-right: clamp(250px, 21vw, 320px); }
 }
 @media (max-width: 1100px) {
   .v12-f-landing { display: none; }
@@ -177,8 +177,8 @@
   .v12-hero .fx-bigtype__object { position: relative; top: 0; margin-top: -0.35em; }
   .bcv3.v12 .v12-hero-copy h1 { font-size: clamp(40px, 11.5vw, 54px); white-space: normal; }
   .v12-hero-side .fx-pill { width: 100%; justify-content: space-between; }
-  .v12-f-sites { left: -4px; top: 92px; }
-  .v12-f-lojas { right: -4px; left: auto; top: 128px; }
+  .v12-f-sites { left: 4px; top: 92px; }
+  .v12-f-lojas { right: 4px; left: auto; top: 128px; }
   .v12-f-card { display: block; left: -2px; right: auto; bottom: auto; top: 156px; width: 96px; }
   .v12-f-card .v12-mini-card span { display: none; }
   .v12-f-card .v12-mini-card { padding: 5px; }
@@ -362,7 +362,8 @@
   transform: rotate(-10deg);
   pointer-events: none;
 }
-.v12-click span { font-size: 0.4em; color: var(--fx-blue); vertical-align: top; }
+.v12-click::before { content: "CLICK"; }
+.v12-click::after { content: "↗"; font-size: 0.4em; color: var(--fx-blue); vertical-align: top; }
 .v12-panel-interactive {
   grid-column: 1 / -1;
   background: var(--fx-blue-night);
@@ -565,3 +566,18 @@
 .v12-gallery { --fx-gap: 14px; }
 .v12-gallery .fx-carousel__viewport { margin-left: -14px; }
 .v12-gallery .fx-card__caption { --fx-glass-bg: rgba(16, 16, 16, 0.66); }
+
+/* Botão flutuante de contato no mesmo formato pílula do v12 */
+.bcv3.v12 .bcv3-floating-contact {
+  border: 0;
+  border-radius: 999px;
+  background: var(--fx-blue);
+  color: #fff;
+  padding: 14px 20px;
+  font: 700 12px/1 var(--fx-sans);
+  letter-spacing: 0.06em;
+  box-shadow: 0 18px 40px -16px rgba(21, 93, 252, 0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bcv3.v12 .bcv3-floating-contact.is-visible:hover { background: var(--fx-blue-deep); }
+}

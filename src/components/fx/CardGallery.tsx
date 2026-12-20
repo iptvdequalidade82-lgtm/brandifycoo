@@ -131,7 +131,7 @@ export function CardGallery({
               </>
             );
             return (
-              <li key={it.id} className="fx-carousel__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} de ${items.length}`}>
+              <li key={it.id} className="fx-carousel__slide" aria-label={`${i + 1} de ${items.length}`}>
                 {it.href ? (
                   <a
                     className="fx-card"

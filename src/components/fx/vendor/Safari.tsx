@@ -91,6 +91,8 @@ export function Safari({
           <img
             src={imageSrc}
             alt={alt}
+            loading="lazy"
+            decoding="async"
             className="block size-full object-cover object-top"
           />
         </div>
