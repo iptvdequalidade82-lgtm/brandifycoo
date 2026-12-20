@@ -202,7 +202,7 @@
 }
 .bcv3 .bcv3-plan-row .bcv3-plan-cta {
   background: #f7f8f7;
-  color: #151820 !important;
+  color: #151820;
   border-radius: 2px;
 }
 @media (hover:hover) and (pointer:fine){.bcv3 .bcv3-plan-row .bcv3-plan-cta:hover {
@@ -259,12 +259,12 @@
 }
 .bcv3 .bcv3-close-bottom a {
   background: #16191f;
-  color: #fff !important;
+  color: #fff;
   border-radius: 2px;
 }
 @media (hover:hover) and (pointer:fine){.bcv3 .bcv3-close-bottom a:hover {
   background: #293a62;
-  color: #fff !important;
+  color: #fff;
 }}
 
 /* Keep the one-way entrance animations unchanged across section boundaries.
@@ -667,3 +667,128 @@
 @media(max-width:650px){.bcv3 .bcv3-interactive-teaser small{font-size:12px;letter-spacing:.08em;}}
 /* Link "Pedir proposta" dentro da resposta "Quanto custa?" */
 .bcv3 .bcv3-faq-cta{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px;}
+
+
+/* ==========================================================================
+   SISTEMA v4 (dez/26) — consolida eixo, ritmo vertical, escala de título e
+   azul. Fica por último de propósito: substitui os tamanhos soltos das três
+   folhas anteriores sem !important.
+   ========================================================================== */
+
+/* Um eixo só: header, hero e container começam na mesma linha. */
+.bcv3 .bcv3-container {width:auto;max-width:none;margin:0;padding-inline:var(--edge);}
+.bcv3 .bcv3-header {padding-inline:var(--edge);}
+.bcv3 .bcv3-hero-body {padding-inline:var(--edge);}
+.bcv3 .bcv3-hero-down {right:var(--edge);}
+
+/* Ritmo vertical: mesmo respiro em cima e embaixo de toda seção. */
+.bcv3 .bcv3-pad,
+.bcv3 .bcv3-statement,
+.bcv3 .bcv3-close,
+.bcv3 .bcv3-worklist {padding-block:var(--section-y);}
+.bcv3 .bcv3-intro-grid,
+.bcv3 .bcv3-services-heading,
+.bcv3 .bcv3-process-heading,
+.bcv3 .bcv3-plans-heading,
+.bcv3 .bcv3-worklist-head {margin:0 0 var(--head-gap);}
+.bcv3 .bcv3-intro-manifesto {margin-top:var(--head-gap);}
+.bcv3 .bcv3-faq-heading h2 {margin:0 0 24px;}
+.bcv3 .bcv3-close h2 {margin:0 0 var(--head-gap);}
+.bcv3 .bcv3-statement h2 {margin:0 0 var(--head-gap);}
+
+/* Três degraus de título. Line-height 1: acento nunca encosta na linha de cima. */
+.bcv3 .bcv3-hero h1,
+.bcv3 .bcv3-close h2 {font-size:var(--d-xl);line-height:var(--lh-d);letter-spacing:-.035em;text-shadow:none;}
+.bcv3 .bcv3-intro-heading h2,
+.bcv3 .bcv3-services-heading h2,
+.bcv3 .bcv3-statement h2,
+.bcv3 .bcv3-process-heading h2,
+.bcv3 .bcv3-plans-heading h2,
+.bcv3 .bcv3-faq-heading h2,
+.bcv3 .bcv3-worklist-head h2 {font-size:var(--d-l);line-height:var(--lh-d);letter-spacing:-.035em;}
+.bcv3 .bcv3-service-copy h3,
+.bcv3 .bcv3-service-two .bcv3-service-copy h3,
+.bcv3 .bcv3-service-three .bcv3-service-copy h3,
+.bcv3 .bcv3-process-row h3,
+.bcv3 .bcv3-plan-identity h3,
+.bcv3 .bcv3-plan-identity h3.bcv3-plan-name,
+.bcv3 .bcv3-plan-identity h3.bcv3-plan-name.is-long {font-size:var(--d-m);line-height:var(--lh-d);letter-spacing:-.03em;}
+.bcv3 .bcv3-hero h1 em,
+.bcv3 .bcv3-intro-heading h2 em,
+.bcv3 .bcv3-services-heading h2 em,
+.bcv3 .bcv3-process-heading h2 em,
+.bcv3 .bcv3-plans-heading h2 em,
+.bcv3 .bcv3-faq-heading h2 em,
+.bcv3 .bcv3-close h2 em,
+.bcv3 .bcv3-worklist-head h2 em,
+.bcv3 .bcv3-service-copy h3 em {line-height:var(--lh-d);vertical-align:baseline;}
+.bcv3 .bcv3-intro-heading h2 em {font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:.94em;letter-spacing:-.035em;}
+
+/* Azul só em CTA e detalhe pequeno: títulos grandes voltam para tinta/branco. */
+.bcv3 .bcv3-process-heading h2 em,
+.bcv3 .bcv3-faq-heading h2 em,
+.bcv3 .bcv3-close h2 > span,
+.bcv3 .bcv3-interactive-teaser strong em {color:inherit;}
+.bcv3 .bcv3-interactive-teaser strong em {opacity:.72;}
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-process-row:hover h3 {color:inherit;}}
+.bcv3 .bcv3-service-three::after {content:none;}
+.bcv3 .bcv3-service-horizontal-line {height:3px;}
+.bcv3 .bcv3-marquee-message.is-accent {color:inherit;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(15px,1.4vw,20px);letter-spacing:0;text-transform:none;}
+
+/* Statement: linhas acendem com a rolagem (ScrollRevealText), sem sticky. */
+.bcv3 .bcv3-statement h2 > span:not(.bcv3-period) {color:inherit;-webkit-text-stroke:0;}
+.bcv3 .bcv3-statement .bcv3-outline {color:transparent;-webkit-text-stroke:2px #141414;}
+.bcv3 .bcv3-reveal-line {display:inline;}
+.bcv3 .bcv3-statement-bottom {justify-content:flex-end;}
+
+/* Imagens reais de projeto no lugar das referências de terceiros. */
+.bcv3 .bcv3-intro-editorial {min-height:0;background:transparent;gap:14px;}
+.bcv3 .bcv3-intro-image {display:block;flex:none;aspect-ratio:4/5;background:#101010;}
+.bcv3 .bcv3-intro-image::after {content:none;}
+.bcv3 .bcv3-intro-image img {object-fit:cover;object-position:top center;filter:none;}
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-intro-editorial:hover .bcv3-intro-image img {transform:scale(1.03);filter:none;}}
+.bcv3 .bcv3-intro-editorial-footer {padding:0;font-size:12px;letter-spacing:.12em;color:#59595a;border-top:1px solid #9c9c9c;padding-top:12px;}
+.bcv3 img.bcv3-service-photo {width:100%;height:100%;object-fit:cover;object-position:100% 0;}
+
+/* CTA do header: link de texto com sublinhado que cresce. */
+.bcv3 .bcv3-header-cta {background:transparent;color:var(--ink);padding:0;min-height:44px;gap:8px;font-size:13px;letter-spacing:0;font-weight:800;position:relative;}
+.bcv3 .bcv3-header-cta span {background:linear-gradient(currentColor,currentColor) 0 100%/30% 1px no-repeat;padding-bottom:3px;transition:background-size .26s cubic-bezier(.2,.7,.2,1);}
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-header-cta:hover {background:transparent;color:var(--blue);} .bcv3 .bcv3-header-cta:hover span {background-size:100% 1px;}}
+.bcv3 .bcv3-header-cta:focus-visible span {background-size:100% 1px;}
+.bcv3 .bcv3-nav a.bcv3-nav-contact {display:none;}
+.bcv3 .bcv3-plan-word {line-height:var(--lh-d);}
+
+/* Text Roll em CSS puro, só nos CTAs principais. */
+.bcv3 .bcv3-roll {position:relative;display:inline-grid;overflow:hidden;line-height:1.2;}
+.bcv3 .bcv3-roll > span {grid-area:1/1;transition:transform .26s cubic-bezier(.2,.7,.2,1);}
+.bcv3 .bcv3-roll > span + span {transform:translateY(110%);}
+@media (hover:hover) and (pointer:fine){
+  .bcv3 a:hover > .bcv3-roll > span:first-child {transform:translateY(-110%);}
+  .bcv3 a:hover > .bcv3-roll > span + span {transform:translateY(0);}
+}
+.bcv3 a:focus-visible > .bcv3-roll > span:first-child {transform:translateY(-110%);}
+.bcv3 a:focus-visible > .bcv3-roll > span + span {transform:translateY(0);}
+@media (prefers-reduced-motion:reduce){.bcv3 .bcv3-roll > span {transition:none;} .bcv3 .bcv3-roll > span + span {display:none;} .bcv3 a > .bcv3-roll > span:first-child {transform:none!important;}}
+
+/* Tablet e celular */
+@media (max-width:900px){
+  .bcv3 .bcv3-header-cta {display:none;}
+  .bcv3 .bcv3-mobile-toggle {margin-left:auto;}
+  .bcv3 .bcv3-nav a.bcv3-nav-contact {display:flex;align-items:center;gap:8px;color:var(--blue);border-bottom:0;}
+}
+@media (max-width:650px){
+  .bcv3 {
+    --d-xl: clamp(52px, 15vw, 72px);
+    --d-l: clamp(40px, 11.5vw, 64px);
+    --d-m: clamp(36px, 10vw, 56px);
+  }
+  .bcv3 .bcv3-hero {min-height:0;}
+  .bcv3 .bcv3-hero-body {margin:0;padding-top:clamp(44px,12vw,64px);padding-bottom:clamp(40px,10vw,56px);}
+  .bcv3 .bcv3-hero h1 {line-height:1.02;}
+  .bcv3 .bcv3-hero-bottom {margin-top:32px;}
+  .bcv3 .bcv3-intro-image {aspect-ratio:3/4;}
+  .bcv3 .bcv3-statement-bottom {justify-content:flex-start;}
+}
+@media (max-width:360px){
+  .bcv3 {--d-l: 38px; --d-m: 34px;}
+}
