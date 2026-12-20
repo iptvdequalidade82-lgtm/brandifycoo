@@ -2,13 +2,15 @@
 
 /* The editorial "Designers Website" image remains monochrome at rest and on hover. */
 .bcv3-intro-image img,
-.bcv3-intro-editorial:hover .bcv3-intro-image img,
 .bcv3-intro-editorial:focus-within .bcv3-intro-image img {
   filter: grayscale(1) saturate(0) contrast(1.12) brightness(.94) !important;
 }
-.bcv3-intro-editorial:hover .bcv3-intro-image img{
+@media (hover:hover) and (pointer:fine){.bcv3-intro-editorial:hover .bcv3-intro-image img {
+  filter: grayscale(1) saturate(0) contrast(1.12) brightness(.94) !important;
+}}
+@media (hover:hover) and (pointer:fine){.bcv3-intro-editorial:hover .bcv3-intro-image img {
   transform:scale(1.025);
-}
+}}
 .bcv3-intro-image::after{
   background:linear-gradient(180deg,transparent 46%,rgba(0,0,0,.28) 100%);
 }
@@ -86,7 +88,7 @@
   letter-spacing:.025em;
   transition:background .2s;
 }
-.bcv3-cookie-settings-button:hover{background:#2b354d;}
+@media (hover:hover) and (pointer:fine){.bcv3-cookie-settings-button:hover {background:#2b354d;}}
 .bcv3-legal-grid section p + p{margin-top:13px;}
 .bcv3-legal-grid code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;}
 @media(max-width:650px){

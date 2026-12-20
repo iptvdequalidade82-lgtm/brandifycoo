@@ -86,6 +86,41 @@ const Reveal = ({ children, className = "", delay = 0 }: { children: React.React
 export default function BrandifyCreative() {
   const [open, setOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [showFloating, setShowFloating] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const heroCtaRef = useRef<HTMLAnchorElement>(null);
+
+  // Menu do celular: Esc fecha e o foco volta para o botão.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Botão flutuante: só aparece depois que o CTA do hero sai da tela e some quando o contato final ou o rodapé aparecem.
+  useEffect(() => {
+    const cta = heroCtaRef.current;
+    const ends = [document.getElementById("contato"), document.querySelector(".bcv3 > .hwf-root")].filter(Boolean) as Element[];
+    if (!cta || !("IntersectionObserver" in window)) return;
+    const seen = new Map<Element, boolean>();
+    const update = () => {
+      const ctaVisible = seen.get(cta) ?? true;
+      const ctaAbove = cta.getBoundingClientRect().bottom < 0;
+      const endVisible = ends.some((el) => seen.get(el));
+      setShowFloating(!ctaVisible && ctaAbove && !endVisible);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => seen.set(entry.target, entry.isIntersecting));
+      update();
+    });
+    [cta, ...ends].forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const jump = () => {
@@ -99,13 +134,13 @@ export default function BrandifyCreative() {
 
   return (
     <div className="bcv3">
-      <a href="#conteudo" className="bcv3-skip">Ir para o conteúdo</a>
       <header className="bcv3-header">
+        <a href="#conteudo" className="bcv3-skip">Ir para o conteúdo</a>
         <a href="/#inicio" aria-label="Brandify — início" className="bcv3-brand">
           <img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" />
           <span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span>
         </a>
-        <nav aria-label="Menu principal" className={open ? "bcv3-nav active" : "bcv3-nav"}>
+        <nav id="bcv3-menu" aria-label="Menu principal" className={open ? "bcv3-nav active" : "bcv3-nav"}>
           <a href="#sobre" onClick={() => setOpen(false)}>Estúdio</a>
           <a href="#servicos" onClick={() => setOpen(false)}>Serviços</a>
           <a href="/sites-interativos" onClick={() => setOpen(false)}>Interativos</a>
@@ -115,7 +150,7 @@ export default function BrandifyCreative() {
         <a href={generalContact} className="bcv3-header-cta" target="_blank" rel="noopener noreferrer">
           VAMOS CONVERSAR <ArrowUpRight size={17} strokeWidth={1.8} />
         </a>
-        <button aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} type="button" className="bcv3-mobile-toggle" onClick={() => setOpen(!open)}>
+        <button ref={toggleRef} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="bcv3-menu" type="button" className="bcv3-mobile-toggle" onClick={() => setOpen(!open)}>
           {open ? <X size={25} /> : <Menu size={25} />}
         </button>
       </header>
@@ -135,7 +170,7 @@ export default function BrandifyCreative() {
                 
                 <p>Criamos sites, landing pages e lojas virtuais com design de verdade — para negócios que querem ser percebidos.</p>
               </div>
-              <a className="bcv3-hero-cta" href={generalContact} target="_blank" rel="noopener noreferrer">
+              <a ref={heroCtaRef} className="bcv3-hero-cta" href={generalContact} target="_blank" rel="noopener noreferrer">
                 <span>TIRAR MEU PROJETO DO PAPEL</span><span className="bcv3-cta-icon"><ArrowUpRight size={20} /></span>
               </a>
             </motion.div>
@@ -143,7 +178,8 @@ export default function BrandifyCreative() {
           <a href="#sobre" className="bcv3-hero-down" aria-label="Descobrir mais"><ArrowDownRight size={30} /></a>
         </section>
 
-        <div className="bcv3-marquee" aria-label="Presença com personalidade, design com intenção, sites feitos para se destacar e projetos com propósito">
+        <div className="bcv3-marquee">
+          <p className="sr-only">{marqueeMessages.map((m) => m.charAt(0) + m.slice(1).toLowerCase()).join(". ") + "."}</p>
           <div className="bcv3-marquee-track" aria-hidden="true">
             {[0, 1].map((cycle) => (
               <div className="bcv3-marquee-loop" key={cycle}>
@@ -204,7 +240,7 @@ export default function BrandifyCreative() {
               </div>
             </div>
 
-            <a className="bcv3-interactive-teaser" href="/sites-interativos" aria-label="Conheça os sites interativos com 2D, 3D e motion design">
+            <a className="bcv3-interactive-teaser" href="/sites-interativos">
               <span><small>UMA NOVA FORMA DE APRESENTAR</small><strong>SITES INTERATIVOS <em>2D · 3D · MOTION</em></strong></span>
               <span className="bcv3-interactive-arrow" aria-hidden="true"><ArrowUpRight size={26} /></span>
             </a>
@@ -269,7 +305,17 @@ export default function BrandifyCreative() {
       </main>
 
       <BrandifyHalftoneFooter />
-      <a className="bcv3-floating-contact" aria-label="Conversar com a Brandify pelo WhatsApp" href={generalContact} target="_blank" rel="noopener noreferrer">VAMOS CONVERSAR <ArrowUpRight size={17}/></a>
+      <a
+        className={"bcv3-floating-contact" + (showFloating ? " is-visible" : "")}
+        aria-label="Vamos conversar pelo WhatsApp (abre em nova aba)"
+        aria-hidden={showFloating ? undefined : true}
+        tabIndex={showFloating ? undefined : -1}
+        href={generalContact}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        VAMOS CONVERSAR <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
     </div>
   );
 }

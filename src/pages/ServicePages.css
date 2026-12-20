@@ -3,17 +3,19 @@
 .bseo-page .bcv3-header{position:relative;}
 .bseo-inner{width:min(calc(100% - 112px),1410px);margin:0 auto;}
 .bseo-page h1,.bseo-page h2,.bseo-page h3{overflow-wrap:normal;line-height:1.04;}
+/* Acento de maiúscula (Á, Í, Ó) não encosta no rótulo nem na linha de cima. */
+.bseo-page h2{padding-top:.08em;}
 .bseo-nav{display:flex;align-items:center;gap:clamp(16px,3vw,38px);font-size:13px;font-weight:700;}
-.bseo-nav a:hover{color:#155dfc;}
-.bseo-kicker{font-size:10px;font-weight:800;letter-spacing:.11em;margin:0 0 28px;}
-.bseo-breadcrumb{display:flex;gap:12px;align-items:center;font-size:11px;opacity:.76;margin-bottom:100px;}
-.bseo-breadcrumb a{text-decoration:underline;text-underline-offset:3px;}
+@media (hover:hover) and (pointer:fine){.bseo-nav a:hover {color:#155dfc;}}
+.bseo-kicker{font-size:12px;font-weight:800;letter-spacing:.11em;margin:0 0 28px;}
+.bseo-breadcrumb{display:flex;gap:12px;align-items:center;font-size:12px;opacity:.85;margin-bottom:100px;}
+.bseo-breadcrumb a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;}
 .bseo-hero{background:#090a0d;color:#f7f7f6;padding:42px 0 95px;}
 .bseo-hero h1{font-size:clamp(57px,8.6vw,142px);max-width:1240px;letter-spacing:-.03em;line-height:.97;}
 .bseo-hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:55px;margin-top:clamp(70px,12vw,175px);}
 .bseo-hero-bottom p{font-size:clamp(15px,1.4vw,20px);line-height:1.6;max-width:565px;color:#c7c9d0;}
-.bseo-button{display:inline-flex;justify-content:space-between;align-items:center;gap:30px;background:#155dfc;color:#fff!important;padding:20px 24px;font-size:11px;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s;}
-.bseo-button:hover{background:#1043b1;transform:translateY(-2px);}
+.bseo-button{display:inline-flex;justify-content:space-between;align-items:center;gap:30px;background:#155dfc;color:#fff!important;padding:20px 24px;font-size:12px;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s;}
+@media (hover:hover) and (pointer:fine){.bseo-button:hover {background:#1043b1;transform:translateY(-2px);}}
 .bseo-two-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,7vw,135px);}
 .bseo-two-columns> *{min-width:0;}
 .bseo-about,.bseo-delivery,.bseo-process,.bseo-faq,.bseo-contact{padding:clamp(82px,9vw,140px) 0;}
@@ -32,7 +34,7 @@
 .bseo-process h2{max-width:1120px;margin:0 0 65px;}
 .bseo-process ol{list-style:none;padding:0;margin:0;border-top:1px solid #c6c7c8;}
 .bseo-process li{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;padding:32px 0;border-bottom:1px solid #c6c7c8;}
-.bseo-process li .bseo-number{font-size:50px;font-weight:700;color:#8c939f;}
+.bseo-process li .bseo-number{font-size:50px;font-weight:700;color:#5f636b;}
 .bseo-process h3{font-size:clamp(35px,4.2vw,70px);}
 .bseo-process li p{max-width:430px;font-size:14px;color:#50545d;line-height:1.6;}
 .bseo-faq{background:#e4e5e3;}
@@ -42,8 +44,8 @@
 .bseo-contact{background:#0e1014;color:#fff;}
 .bseo-contact h2{max-width:1050px;margin-bottom:45px;}
 .bseo-other{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #383e49;margin-top:85px;padding-top:27px;}
-.bseo-other a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#d2d6e0;text-decoration:underline;text-underline-offset:4px;}
-.bseo-other a:hover{color:#fff;}
+.bseo-other a{display:inline-flex;align-items:center;min-height:44px;gap:7px;font-size:12px;font-weight:700;color:#d2d6e0;text-decoration:underline;text-underline-offset:4px;}
+@media (hover:hover) and (pointer:fine){.bseo-other a:hover {color:#fff;}}
 @media(max-width:900px){
  .bseo-inner{width:calc(100% - 64px);}
  .bseo-nav{display:none;}
@@ -57,16 +59,16 @@
  .bseo-inner{width:calc(100% - 36px);}
  .bseo-page .bcv3-header{padding:0 17px;height:64px;}
  .bseo-page .bcv3-brand{font-size:26px;}
- .bseo-page .bcv3-header-cta{padding:11px 12px;font-size:9px;gap:7px;}
+ .bseo-page .bcv3-header-cta{padding:0 12px;min-height:44px;font-size:12px;gap:7px;}
  .bseo-hero{padding:22px 0 74px;}
- .bseo-breadcrumb{margin-bottom:70px;font-size:10px;}
- .bseo-kicker{font-size:10px;margin-bottom:19px;}
+ .bseo-breadcrumb{margin-bottom:70px;font-size:12px;}
+ .bseo-kicker{font-size:12px;margin-bottom:19px;}
  .bseo-hero h1{font-size:clamp(51px,11.9vw,72px);line-height:1.08;}
  .bseo-hero-bottom{flex-direction:column;align-items:stretch;gap:25px;margin-top:75px;}
  .bseo-hero-bottom p{font-size:15px;}
- .bseo-button{width:100%;white-space:normal;font-size:10px;gap:14px;padding:18px;}
+ .bseo-button{width:100%;white-space:normal;font-size:13px;gap:14px;padding:18px;}
  .bseo-about,.bseo-delivery,.bseo-process,.bseo-faq,.bseo-contact{padding:76px 0;}
- .bseo-about h2,.bseo-delivery h2,.bseo-process h2,.bseo-faq h2,.bseo-contact h2{font-size:clamp(49px,11vw,68px);line-height:1.09;}
+ .bseo-about h2,.bseo-delivery h2,.bseo-process h2,.bseo-faq h2,.bseo-contact h2{font-size:clamp(49px,11vw,68px);line-height:1.14;}
  .bseo-prose p{font-size:15px;}
  .bseo-list li{font-size:17px;line-height:1.5;padding:22px 0;}
  .bseo-scope{margin-top:55px;}

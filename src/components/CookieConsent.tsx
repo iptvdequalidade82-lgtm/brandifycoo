@@ -111,6 +111,25 @@ export default function CookieConsent() {
     return () => document.body.classList.remove("bck-open");
   }, [shown]);
 
+  // Altura do banner em --bck-h: no celular a página ganha esse espaço embaixo e nada fica escondido atrás dele.
+  const panelRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    const panel = panelRef.current;
+    if (!shown || !panel) {
+      root.style.removeProperty("--bck-h");
+      return;
+    }
+    const update = () => root.style.setProperty("--bck-h", Math.ceil(panel.getBoundingClientRect().height) + "px");
+    update();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    ro?.observe(panel);
+    return () => {
+      ro?.disconnect();
+      root.style.removeProperty("--bck-h");
+    };
+  }, [shown, layer]);
+
   const close = useCallback(() => {
     setVisible(false);
     setLayer("summary");
@@ -153,6 +172,7 @@ export default function CookieConsent() {
 
   return (
     <section
+      ref={panelRef}
       className={"bck-panel" + (layer === "settings" ? " is-settings" : "")}
       role="region"
       aria-labelledby={titleId}
@@ -164,9 +184,19 @@ export default function CookieConsent() {
           {layer === "summary" ? "Cookies, do seu jeito." : "Preferências de cookies"}
         </h2>
         <p id={descId}>
-          {layer === "summary"
-            ? "Usamos o necessário para o site funcionar. Com a sua permissão, também usamos o Meta Pixel para medir nossos anúncios. Recusar não muda nada na sua navegação."
-            : "Escolha o que fica ligado. Os opcionais começam desligados e você pode mudar quando quiser pelo link “Preferências de cookies” no rodapé."}
+          {layer === "summary" ? (
+            <>
+              {/* No celular a 1ª camada mostra a versão curta, para não cobrir a página. */}
+              <span className="bck-text-full">
+                Usamos o necessário para o site funcionar. Com a sua permissão, também usamos o Meta Pixel para medir nossos anúncios. Recusar não muda nada na sua navegação.
+              </span>
+              <span className="bck-text-short">
+                Usamos o necessário para o site funcionar. Com a sua permissão, o Meta Pixel mede nossos anúncios.
+              </span>
+            </>
+          ) : (
+            "Escolha o que fica ligado. Os opcionais começam desligados e você pode mudar quando quiser pelo link “Preferências de cookies” no rodapé."
+          )}
         </p>
       </div>
 

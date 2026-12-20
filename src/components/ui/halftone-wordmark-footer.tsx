@@ -143,16 +143,18 @@ const HWF_CSS = `
 .hwf-root {
   position: relative; width: 100%; overflow: hidden; isolation: isolate; container-type: inline-size;
   background: var(--hwf-bg); color: var(--hwf-ink); -webkit-font-smoothing: antialiased;
+  /* Reserva a faixa da palavra em pontos, para os links nunca ficarem por cima dela. */
+  padding-bottom: 16vw;
 }
 .hwf-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
 .hwf-top {
   position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
   gap: 24px; padding: clamp(22px, 3.4cqw, 40px) clamp(20px, 3.4cqw, 44px) 0;
-  font-family: var(--hwf-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.75;
+  font-family: var(--hwf-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.75;
 }
 .hwf-brand strong { display: block; font-weight: 500; }
-.hwf-brand span { opacity: .45; }
-.hwf-col h3 { margin: 0; font: inherit; opacity: .4; font-weight: 500; }
+.hwf-brand span { opacity: .72; }
+.hwf-col h3 { margin: 0; font: inherit; opacity: .72; font-weight: 500; }
 .hwf-col ul { list-style: none; margin: 0; padding: 0; }
 .hwf-link, .hwf-up {
   color: inherit; text-decoration: none; opacity: .78; background: none; border: 0; padding: 0;
@@ -161,13 +163,16 @@ const HWF_CSS = `
   background-repeat: no-repeat; background-position: 0 100%; transition: opacity .25s ease, background-size .35s cubic-bezier(.2,.7,.1,1);
 }
 span.hwf-link { cursor: default; }
-a.hwf-link:hover, .hwf-up:hover { opacity: 1; background-size: 100% 1px; }
+/* Área de toque: 28px no mouse (WCAG 2.2 AA pede 24px) e 44px no dedo, sem mudar o tamanho do texto. */
+a.hwf-link, .hwf-up { display: inline-flex; align-items: center; min-height: 28px; background-position: 0 calc(50% + .75em); }
+@media (pointer: coarse) { a.hwf-link, .hwf-up { min-height: 44px; padding-block: 6px; } }
+@media (hover: hover) and (pointer: fine) { a.hwf-link:hover, .hwf-up:hover { opacity: 1; background-size: 100% 1px; } }
 a.hwf-link:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; opacity: 1; }
 .hwf-rule {
   position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 16px;
   margin: clamp(18px, 2.6cqw, 30px) clamp(20px, 3.4cqw, 44px) 0; padding-top: 12px;
   border-top: 0.5px solid color-mix(in srgb, var(--hwf-ink) 16%, transparent);
-  font-family: var(--hwf-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+  font-family: var(--hwf-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
 }
 .hwf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @container (max-width: 720px) {
@@ -461,7 +466,8 @@ export default function HalftoneWordmarkFooter({
       className={"hwf-root " + className}
       style={
         {
-          height,
+          // Altura mínima: se o conteúdo crescer (áreas de toque no celular), o rodapé cresce junto.
+          minHeight: height,
           "--hwf-bg": colors.background,
           "--hwf-ink": colors.ink,
           "--hwf-mono": monoFamily,
@@ -483,7 +489,13 @@ export default function HalftoneWordmarkFooter({
               {col.links.map((l) => (
                 <li key={l.label}>
                   {l.href ? (
-                    <a className="hwf-link" href={l.href}>{l.label}</a>
+                    <a
+                      className="hwf-link"
+                      href={l.href}
+                      {...(/^https?:\/\//.test(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {l.label}
+                    </a>
                   ) : (
                     <span className="hwf-link">{l.label}</span>
                   )}

@@ -139,13 +139,15 @@
 .bcv3 .bcv3-process-row > svg {
   color: #9ca6b7;
 }
-.bcv3 .bcv3-process-row:hover,
 .bcv3 .bcv3-process-row:focus-within {
   background: #171b22;
 }
-.bcv3 .bcv3-process-row:hover h3 {
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-process-row:hover {
+  background: #171b22;
+}}
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-process-row:hover h3 {
   color: #a7bbff;
-}
+}}
 
 /* 06 — packages: soft white background, three dark offer panels */
 .bcv3 .bcv3-plans {
@@ -172,16 +174,16 @@
   border-radius: 3px;
   box-shadow: 0 12px 26px rgba(17, 20, 28, .06);
 }
-.bcv3 .bcv3-plan-row:hover {
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-plan-row:hover {
   background: #20242b;
-}
+}}
 .bcv3 .bcv3-plan-featured {
   background: #1c222c;
   border-color: #39475b;
 }
-.bcv3 .bcv3-plan-featured:hover {
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-plan-featured:hover {
   background: #242c39;
-}
+}}
 .bcv3 .bcv3-plan-identity h3,
 .bcv3 .bcv3-plan-featured .bcv3-plan-identity h3 {
   color: #f9fafb;
@@ -203,9 +205,9 @@
   color: #151820 !important;
   border-radius: 2px;
 }
-.bcv3 .bcv3-plan-row .bcv3-plan-cta:hover {
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-plan-row .bcv3-plan-cta:hover {
   background: #dce6ff;
-}
+}}
 
 /* 07 — FAQ: clear white questions with restrained separators */
 .bcv3 .bcv3-faq {
@@ -227,10 +229,12 @@
 .bcv3 .bcv3-faq-item button {
   color: #f6f6f6;
 }
-.bcv3 .bcv3-faq-item button:hover,
 .bcv3 .bcv3-faq-item button:focus-visible {
   color: #c8d7ff;
 }
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-faq-item button:hover {
+  color: #c8d7ff;
+}}
 .bcv3 .bcv3-faq-item p {
   color: #c6cad2;
 }
@@ -258,10 +262,10 @@
   color: #fff !important;
   border-radius: 2px;
 }
-.bcv3 .bcv3-close-bottom a:hover {
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-close-bottom a:hover {
   background: #293a62;
   color: #fff !important;
-}
+}}
 
 /* Keep the one-way entrance animations unchanged across section boundaries.
    No animated background or opacity on the parent sections. */
@@ -591,8 +595,8 @@
 }
 .bcv3 .bcv3-service-two .bcv3-service-copy > a,
 .bcv3 .bcv3-service-three .bcv3-service-copy > a{margin-bottom:12px;}
-.bcv3 .bcv3-service-copy > a:hover,
-.bcv3 .bcv3-service-copy > a:focus-visible{text-decoration:underline;text-underline-offset:5px;}
+.bcv3 .bcv3-service-copy > a:focus-visible {text-decoration:underline;text-underline-offset:5px;}
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-service-copy > a:hover {text-decoration:underline;text-underline-offset:5px;}}
 
 
 /* Interactive-sites entrypoint: one editorial row rather than another noisy card. */
@@ -635,12 +639,16 @@
   border-radius:50%;
   transition:background .23s,transform .23s,border-color .23s;
 }
-.bcv3 .bcv3-interactive-teaser:hover .bcv3-interactive-arrow,
-.bcv3 .bcv3-interactive-teaser:focus-visible .bcv3-interactive-arrow{
+.bcv3 .bcv3-interactive-teaser:focus-visible .bcv3-interactive-arrow {
   transform:translate(3px,-3px);
   background:#155dfc;
   border-color:#155dfc;
 }
+@media (hover:hover) and (pointer:fine){.bcv3 .bcv3-interactive-teaser:hover .bcv3-interactive-arrow {
+  transform:translate(3px,-3px);
+  background:#155dfc;
+  border-color:#155dfc;
+}}
 @media(max-width:650px){
  .bcv3 .bcv3-interactive-teaser{gap:15px;padding:24px 0;}
  .bcv3 .bcv3-interactive-teaser strong{font-size:clamp(35px,9.6vw,51px);line-height:1.13;}
@@ -648,3 +656,12 @@
  .bcv3 .bcv3-interactive-arrow{flex-basis:42px;width:42px;height:42px;}
  .bcv3 .bcv3-interactive-arrow svg{width:21px;height:21px;}
 }
+
+/* Correções de QA (dez/26): microtexto ≥ 12px e área de toque ≥ 44px, sem mudar a composição. */
+.bcv3 .bcv3-service-copy > a{font-size:12px;display:flex;align-items:center;min-height:44px;margin-bottom:8px;}
+.bcv3 .bcv3-service-three .bcv3-service-copy > a{margin-bottom:0;}
+.bcv3 .bcv3-plan-row .bcv3-plan-cta{font-size:12px;}
+.bcv3 .bcv3-interactive-teaser small{font-size:12px;}
+.bcv3 .bcv3-brand{min-height:44px;}
+@media(min-width:901px){.bcv3 .bcv3-nav a{display:inline-flex;align-items:center;min-height:44px;}}
+@media(max-width:650px){.bcv3 .bcv3-interactive-teaser small{font-size:12px;letter-spacing:.08em;}}

@@ -49,7 +49,7 @@ const services = [
     number: "03",
   },
   {
-    title: "MICROINTERAÇÕES.",
+    title: "MICRO\u00ADINTERAÇÕES.",
     detail: "Hover, botões, menus e feedback visual. Detalhes que tornam a navegação mais clara e agradável.",
     number: "04",
   },
@@ -84,9 +84,9 @@ export default function InteractiveSites() {
 
   return (
     <div className="bcv3 bi-page">
-      <a className="bcv3-skip" href="#conteudo">Ir para o conteúdo</a>
 
       <header className="bcv3-header bi-header">
+        <a className="bcv3-skip" href="#conteudo">Ir para o conteúdo</a>
         <a href="/" className="bcv3-brand" aria-label="Brandify — voltar ao início">
           <img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" />
           <span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span>
@@ -97,7 +97,7 @@ export default function InteractiveSites() {
           <a href="#duvidas">Dúvidas</a>
         </nav>
         <a href={contact("animações 2D, 3D e motion")} className="bi-header-cta" target="_blank" rel="noopener noreferrer">
-          PEDIR UMA PROPOSTA <ArrowUpRight size={17} aria-hidden="true" />
+          <span><span className="bi-header-cta-long">PEDIR UMA </span>PROPOSTA</span> <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </header>
 

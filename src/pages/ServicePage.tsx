@@ -117,8 +117,8 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
   const contact = "https://wa.me/5543991065129?text=" + encodeURIComponent(data.message);
   return (
     <div className="bcv3 bseo-page">
-      <a className="bcv3-skip" href="#conteudo">Ir para o conteúdo</a>
       <header className="bcv3-header">
+        <a className="bcv3-skip" href="#conteudo">Ir para o conteúdo</a>
         <a href="/" aria-label="Brandify — página inicial" className="bcv3-brand">
           <img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" />
           <span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span>

@@ -30,7 +30,7 @@
 }
 .bi-wrap{width:min(calc(100% - 112px),1470px);margin:0 auto;}
 .bi-section{padding:clamp(95px,9.7vw,166px) 0;}
-.bi-overline{font-size:11px;font-weight:800;letter-spacing:.15em;line-height:1.4;}
+.bi-overline{font-size:12px;font-weight:800;letter-spacing:.15em;line-height:1.4;}
 .bi-page .bcv3-header{
   background:#f7f7f4;
   color:#111318;
@@ -38,9 +38,9 @@
 }
 .bi-header-nav{display:flex;gap:clamp(17px,2.8vw,44px);align-items:center;margin-left:auto;margin-right:clamp(24px,4vw,70px);}
 .bi-header-nav a{font-size:12px;font-weight:700;transition:color .2s;}
-.bi-header-nav a:hover{color:var(--bi-blue);}
-.bi-header-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.025em;padding:16px 20px;background:#111318;color:#fff!important;transition:background .22s;}
-.bi-header-cta:hover{background:var(--bi-blue);}
+@media (hover:hover) and (pointer:fine){.bi-header-nav a:hover {color:var(--bi-blue);}}
+.bi-header-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:.025em;padding:16px 20px;background:#111318;color:#fff!important;transition:background .22s;}
+@media (hover:hover) and (pointer:fine){.bi-header-cta:hover {background:var(--bi-blue);}}
 .bi-page [id]{scroll-margin-top:86px;}
 
 /* Immersive black introduction */
@@ -110,19 +110,19 @@
   align-items:center;
   justify-content:space-between;
   gap:29px;
-  font-size:11px;
+  font-size:12px;
   letter-spacing:.03em;
   font-weight:800;
   line-height:1.25;
   white-space:nowrap;
   transition:background .25s,transform .25s;
 }
-.bi-button:hover{transform:translateY(-2px);}
+@media (hover:hover) and (pointer:fine){.bi-button:hover {transform:translateY(-2px);}}
 .bi-button svg{flex-shrink:0;}
 .bi-button-blue{background:var(--bi-blue);color:#fff!important;}
-.bi-button-blue:hover{background:#1249c7;}
+@media (hover:hover) and (pointer:fine){.bi-button-blue:hover {background:#1249c7;}}
 .bi-button-dark{background:#13151a;color:#fff!important;}
-.bi-button-dark:hover{background:#25385d;}
+@media (hover:hover) and (pointer:fine){.bi-button-dark:hover {background:#25385d;}}
 .bi-hero-object{
   position:absolute;
   right:-7%;
@@ -206,9 +206,10 @@
   font-size:clamp(19px,2vw,29px);font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;
   transition:color .25s;
 }
-.bi-lab-option:hover,.bi-lab-option.is-active{color:#fff;}
+.bi-lab-option.is-active {color:#fff;}
+@media (hover:hover) and (pointer:fine){.bi-lab-option:hover {color:#fff;}}
 .bi-lab-option.is-active svg{color:#8fabff;}
-.bi-lab-option-number{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;color:#7d8798;letter-spacing:0;}
+.bi-lab-option-number{font-family:"DM Sans",sans-serif;font-size:12px;font-weight:700;color:#7d8798;letter-spacing:0;}
 .bi-lab-description{margin-top:auto;padding-top:54px;}
 .bi-lab-description h3{font-size:clamp(29px,2.6vw,43px);line-height:1.1;margin-bottom:17px;}
 .bi-lab-description p{font-size:13px;line-height:1.7;color:#bfc5d0;max-width:360px;}
@@ -312,8 +313,8 @@
 .bi-end-bottom{margin-top:65px;display:flex;align-items:flex-end;justify-content:space-between;gap:35px;}
 .bi-end-bottom p{font-size:clamp(15px,1.2vw,18px);line-height:1.68;max-width:455px;color:#545a61;}
 .bi-related{display:flex;gap:30px;flex-wrap:wrap;margin-top:95px;padding-top:28px;border-top:1px solid #bec3c8;}
-.bi-related a{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;}
-.bi-related a:hover{color:#155dfc;}
+.bi-related a{display:inline-flex;align-items:center;min-height:44px;gap:8px;font-size:12px;font-weight:700;}
+@media (hover:hover) and (pointer:fine){.bi-related a:hover {color:#155dfc;}}
 
 /* Tablet and phone: no cut-off motion layers, no collided headlines */
 @media(max-width:1100px){
@@ -342,7 +343,7 @@
  .bi-hero-bottom{order:3;flex-direction:column;align-items:stretch;gap:24px;}
  .bi-hero-bottom p{font-size:14px;max-width:530px;}
  .bi-hero-bottom .bi-button{align-self:stretch;}
- .bi-button{width:100%;white-space:normal;font-size:10px;}
+ .bi-button{width:100%;white-space:normal;font-size:13px;}
  .bi-intro h2,.bi-lab-heading h2,.bi-feature-head h2,.bi-process-heading h2,.bi-scope h2,.bi-faq h2,.bi-end h2{
    font-size:clamp(49px,10.8vw,75px);line-height:1.1;
  }
@@ -360,7 +361,7 @@
  .bi-stage-card-body strong{font-size:clamp(48px,8.3vw,80px);line-height:.98;}
  .bi-feature-grid{grid-template-columns:1fr;}
  .bi-feature{min-height:300px;padding:29px;}
- .bi-feature h3{font-size:54px;margin:41px 0 15px;}
+ .bi-feature h3{font-size:clamp(44px,13vw,54px);margin:41px 0 15px;hyphens:manual;}
  .bi-steps li{grid-template-columns:56px minmax(0,1fr);gap:14px;min-height:0;padding:26px 0;}
  .bi-steps li>span{font-size:47px;}
  .bi-steps h3{font-size:49px;}
@@ -373,8 +374,9 @@
  .bi-related a{font-size:13px;}
 }
 @media(max-width:390px){
- .bi-header-cta{font-size:0;padding:12px;gap:0;}
- .bi-header-cta svg{width:20px;height:20px;}
+ /* Em tela estreita o botão encurta para "PROPOSTA", mas nunca fica só com a seta. */
+ .bi-header-cta{font-size:12px;padding:0 12px;min-height:44px;gap:8px;}
+ .bi-header-cta-long{display:none;}
  .bi-hero h1{font-size:clamp(48px,11.2vw,58px);}
  .bi-stage{min-height:335px;}
  .bi-stage-card-body strong{font-size:47px;}
