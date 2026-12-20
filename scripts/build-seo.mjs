@@ -2,6 +2,8 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const origin = "https://brandifycoo.com.br";
 const pages = JSON.parse(readFileSync("src/data/seo-pages.json", "utf8"));
+// Dados da empresa: fonte única em src/data/organization.json (também usada pelo SeoHead).
+const organizationData = JSON.parse(readFileSync("src/data/organization.json", "utf8"));
 const base = readFileSync("dist/index.html", "utf8");
 const escape = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 
@@ -9,13 +11,22 @@ function structuredData(path, meta) {
   const organization = {
     "@type": "Organization",
     "@id": origin + "/#organizacao",
-    name: "Brandify",
     url: origin + "/",
-    description: "Estúdio de criação de sites institucionais, landing pages e lojas virtuais.",
-    email: "brandifycoo@gmail.com",
-    telephone: "+5543991065129",
-    areaServed: { "@type": "Country", name: "Brasil" },
-    sameAs: ["https://www.instagram.com/brandifycoo"],
+    ...organizationData,
+  };
+  if (path === "/") return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization,
+      {
+        "@type": "WebSite",
+        "@id": origin + "/#website",
+        name: "Brandify",
+        url: origin + "/",
+        inLanguage: "pt-BR",
+        publisher: { "@id": organization["@id"] },
+      },
+    ],
   };
   if (path !== "/" && meta.type === "service") return {
     "@context": "https://schema.org",
@@ -61,7 +72,7 @@ function generate(path, meta) {
     html = html.replace(needle, (_, start, end) => start + escape(value) + end);
   }
   html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, '<link rel="canonical" href="' + url + '" />');
-  if (path !== "/") {
+  {
     const data = structuredData(path, meta);
     const jsonLd = data
       ? '<script id="brandify-structured-data" type="application/ld+json">' +
@@ -79,6 +90,7 @@ for (const [path, meta] of routes) {
   if (path !== "/") mkdirSync("dist/" + path.slice(1), {recursive:true});
   writeFileSync(dest, generate(path, meta), "utf8");
 }
+// O sitemap também sai do plugin do vite.config.ts (para funcionar com "vite build" puro); aqui ele é regravado igual.
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   routes.map(([path]) => '  <url><loc>' + origin + path + '</loc></url>').join('\n') +

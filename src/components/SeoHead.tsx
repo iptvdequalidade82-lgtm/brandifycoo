@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import seoPages from "@/data/seo-pages.json";
+import organization from "@/data/organization.json";
 
 const SITE_ORIGIN = "https://brandifycoo.com.br"; // Confirm production DNS before launch.
 type SeoPage = {
@@ -21,17 +22,13 @@ function getOrCreateMeta(attribute: "name" | "property", key: string) {
   return el;
 }
 
+/** Dados da empresa vêm de src/data/organization.json (mesma fonte do scripts/build-seo.mjs). */
 function organizationSchema() {
   return {
     "@type": "Organization",
     "@id": SITE_ORIGIN + "/#organizacao",
-    name: "Brandify",
     url: SITE_ORIGIN + "/",
-    description: "Estúdio de criação de sites institucionais, landing pages e lojas virtuais.",
-    email: "brandifycoo@gmail.com",
-    telephone: "+5543991065129",
-    areaServed: { "@type": "Country", name: "Brasil" },
-    sameAs: ["https://www.instagram.com/brandifycoo"],
+    ...organization,
   };
 }
 

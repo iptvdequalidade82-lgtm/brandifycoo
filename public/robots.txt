@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /pix/
+Disallow: /pagamento-sucesso
 
 Sitemap: https://brandifycoo.com.br/sitemap.xml

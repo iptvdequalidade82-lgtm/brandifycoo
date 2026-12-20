@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Instagram, Mail, Menu, MoveUpRight, X } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import editorialPhoto from "@/assets/reference/ref-32-designers-website.jpg";
 import creativePhoto from "@/assets/reference/ref-12-agency-grid.jpg";
 import BrandifyHalftoneFooter from "@/components/BrandifyHalftoneFooter";
@@ -89,6 +89,7 @@ export default function BrandifyCreative() {
   const [showFloating, setShowFloating] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const heroCtaRef = useRef<HTMLAnchorElement>(null);
+  const reduceMotion = useReducedMotion();
 
   // Menu do celular: Esc fecha e o foco volta para o botão.
   useEffect(() => {
@@ -160,7 +161,8 @@ export default function BrandifyCreative() {
           <div className="bcv3-hero-image" style={{ background: "#000" }} aria-hidden="true" />
           <div className="bcv3-hero-scrim" />
           <div className="bcv3-hero-body">
-            <motion.h1 initial={{ opacity: 0, y: 68 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24, duration: 1, ease: [0.2, 0.8, 0.2, 1] }}>
+            {/* Sem opacity 0 inicial: o título (LCP) aparece no primeiro quadro e só desliza. */}
+            <motion.h1 initial={reduceMotion ? false : { y: 68 }} animate={{ y: 0 }} transition={{ delay: 0, duration: 1, ease: [0.2, 0.8, 0.2, 1] }}>
               SUA MARCA<br />
               NÃO NASCEU<br />
               PRA SER <em>COMUM.</em>
@@ -290,7 +292,8 @@ export default function BrandifyCreative() {
             <div className="bcv3-faq-heading"><h2>AINDA<br />TEM <em>DÚVIDAS?</em></h2><p>As respostas que você precisa antes de começar.</p></div>
             <div className="bcv3-faq-list">{faqs.map(([q, a], i) => <div className="bcv3-faq-item" key={q}>
               <button type="button" aria-expanded={activeFaq === i} aria-controls={"faq-bcv3-" + i} onClick={() => setActiveFaq(activeFaq === i ? null : i)}><span>{q}</span><ChevronDown size={18} className={activeFaq === i ? "rotated" : ""}/></button>
-              {activeFaq === i && <p id={"faq-bcv3-" + i}>{a}</p>}
+              {/* A resposta fica sempre no HTML (busca e leitores); só a visibilidade muda. */}
+              <p id={"faq-bcv3-" + i} hidden={activeFaq !== i}>{a}</p>
             </div>)}</div>
           </div>
         </section>

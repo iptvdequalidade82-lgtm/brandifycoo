@@ -1,0 +1,14 @@
+{
+  "name": "Brandify",
+  "description": "Estúdio de criação de sites institucionais, landing pages e lojas virtuais.",
+  "email": "brandifycoo@gmail.com",
+  "telephone": "+5543991065129",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jacarezinho",
+    "addressRegion": "PR",
+    "addressCountry": "BR"
+  },
+  "areaServed": { "@type": "Country", "name": "Brasil" },
+  "sameAs": ["https://www.instagram.com/brandifycoo"]
+}
