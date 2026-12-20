@@ -5,6 +5,19 @@ import { componentTagger } from "lovable-tagger";
 import { readFileSync } from "fs";
 import type { Plugin } from "vite";
 
+/** Pré-carrega as fontes do hero (H1 e texto de apoio) para o título não pular quando a fonte chega (CLS). */
+function brandifyFontPreload(): Plugin {
+  const wanted = [/^assets\/barlow-condensed-latin-800-normal-.*\.woff2$/, /^assets\/instrument-serif-latin-400-italic-.*\.woff2$/, /^assets\/dm-sans-latin-400-normal-.*\.woff2$/];
+  return {
+    name: "brandify-font-preload",
+    apply: "build",
+    transformIndexHtml(html, ctx) {
+      const files = Object.keys(ctx.bundle ?? {}).filter((f) => wanted.some((re) => re.test(f)));
+      return files.map((f) => ({ tag: "link", attrs: { rel: "preload", href: "/" + f, as: "font", type: "font/woff2", crossorigin: "" }, injectTo: "head" as const }));
+    },
+  };
+}
+
 /** Gera sitemap.xml no build a partir de src/data/seo-pages.json (mesma lista do scripts/build-seo.mjs). */
 function brandifySitemap(): Plugin {
   const origin = "https://brandifycoo.com.br";
@@ -31,7 +44,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), brandifySitemap(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), brandifySitemap(), brandifyFontPreload(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
