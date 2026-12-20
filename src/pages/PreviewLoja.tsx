@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Sparkles, Loader2, Monitor, Smartphone, RotateCcw, Wand2, PenLine, Plus, X, Store, ThumbsUp, ThumbsDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadPreviewHtml } from "@/lib/preview-upload";
 import auroraBg from "@/assets/aurora-bg.jpg";
 
 const colorSchemes = [
@@ -154,9 +155,7 @@ export default function PreviewLoja() {
         if (cleaned.endsWith("```")) cleaned = cleaned.slice(0, -3);
         const finalHtml = cleaned.trim();
 
-        const storagePath = `previews/loja-${Date.now()}-${Math.random().toString(36).slice(2)}.html`;
-        const htmlBlob = new Blob([finalHtml], { type: "text/html" });
-        await supabase.storage.from("site-previews").upload(storagePath, htmlBlob, { upsert: true });
+        const storagePath = await uploadPreviewHtml(finalHtml, "loja");
 
         const displayName = mode === "ia" ? (storeName.trim() || `Loja IA — ${segment.trim()}`) : storeName.trim();
         await supabase.from("site_previews").insert({
