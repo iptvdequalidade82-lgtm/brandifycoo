@@ -69,6 +69,14 @@ export default function BrandifyCreative() {
     return () => { window.clearTimeout(timer); window.removeEventListener("hashchange", jump); };
   }, [belowReady]);
 
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 120);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const close = () => setOpen(false);
 
   return (
@@ -77,7 +85,7 @@ export default function BrandifyCreative() {
         <a href="#sobre" className="v14-skip">Ir para o conteúdo</a>
         <section id="inicio" className="v15-hero" aria-labelledby="v14-h1">
           <div className="v15-stage">
-            <header className="v15-header">
+            <div className="v15-header-slot"><header className={stuck ? "v15-header is-stuck" : "v15-header"}>
               <a href="/#inicio" aria-label="Brandify — início" className="v15-logo">
                 <img src="/brandify-mark-white.svg" alt="" width={20} height={26} />
                 <span>brandify.</span>
@@ -93,7 +101,7 @@ export default function BrandifyCreative() {
               <button ref={toggleRef} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="v14-menu" type="button" className="v15-toggle" onClick={() => setOpen(!open)}>
                 {open ? <X size={22} /> : <Menu size={22} />}
               </button>
-            </header>
+            </header></div>
 
             <div className="v15-brand">
               <p className="v15-word" aria-hidden="true">BRANDIFY</p>

@@ -72,3 +72,15 @@
   .v15-foot { display: flex; flex-direction: column; align-items: stretch; gap: 32px; margin-top: 30vw; }
   .v15-case { width: 100%; justify-self: stretch; }
 }
+
+/* menu fixo ao rolar */
+.v15-header-slot { height: 76px; }
+.v15-header.is-stuck { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(1360px, calc(100% - 32px)); padding: 0 12px 0 24px; height: 64px; background: rgba(21, 93, 252, .94); border-radius: 999px; box-shadow: 0 8px 30px rgba(0, 0, 0, .18); z-index: 60; animation: v15-drop .35s cubic-bezier(.22,1,.36,1); }
+@supports (backdrop-filter: blur(8px)) { .v15-header.is-stuck { background: rgba(21, 93, 252, .86); backdrop-filter: blur(12px); } }
+@keyframes v15-drop { from { transform: translate(-50%, -120%); } to { transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .v15-header.is-stuck { animation: none; } }
+@media (max-width: 760px) {
+  .v15-header-slot { height: 64px; }
+  .v15-header.is-stuck { width: calc(100% - 20px); top: 8px; padding: 0 8px 0 16px; border-radius: 20px; }
+  .v15-header.is-stuck .v15-nav { top: 60px; }
+}
