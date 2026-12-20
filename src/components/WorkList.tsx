@@ -2,17 +2,14 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import ericDesktop from "@/assets/portfolio/ericpimentel-desktop.webp";
 import ericMobile from "@/assets/portfolio/ericpimentel-mobile.webp";
-import forgeDesktop from "@/assets/portfolio/forgefit-desktop.webp";
-import forgeMobile from "@/assets/portfolio/forgefit-mobile.webp";
-import barberDesktop from "@/assets/portfolio/barber043-desktop.webp";
-import barberMobile from "@/assets/portfolio/barber043-mobile.webp";
+import bgDesktop from "@/assets/portfolio/brunagomes-desktop.webp";
+import bgMobile from "@/assets/portfolio/brunagomes-mobile.webp";
 import "./WorkList.css";
 
 /** Prints reais da página inicial de cada site (capturados em 20/12/2026). */
 const projects = [
   { id: "eric", name: "Dr. Eric Pimentel", segment: "Saúde", kind: "Site institucional", url: "https://drericpimentel.com", desktop: ericDesktop, mobile: ericMobile },
-  { id: "forge", name: "Forge Fit", segment: "Academia", kind: "Site e app de treino", url: "https://foorgefit.life/", desktop: forgeDesktop, mobile: forgeMobile },
-  { id: "barber", name: "Barbearia 043", segment: "Barbearia", kind: "Site institucional", url: "https://barber043.lovable.app/", desktop: barberDesktop, mobile: barberMobile },
+  { id: "bgstore", name: "BG Store", segment: "Moda", kind: "Loja virtual", url: "https://usebgstore.com.br/", desktop: bgDesktop, mobile: bgMobile },
 ];
 
 export default function WorkList() {

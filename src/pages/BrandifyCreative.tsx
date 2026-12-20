@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Instagram, Mail, Menu, MoveUpRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import ericMobile from "@/assets/portfolio/ericpimentel-mobile.webp";
-import forgeDesktop from "@/assets/portfolio/forgefit-desktop.webp";
+import ericDesktop from "@/assets/portfolio/ericpimentel-desktop.webp";
 import BrandifyHalftoneFooter from "@/components/BrandifyHalftoneFooter";
 import WorkList from "@/components/WorkList";
 import ScrollRevealText from "@/components/ScrollRevealText";
@@ -230,7 +230,7 @@ export default function BrandifyCreative() {
             </Reveal>
             <div className="bcv3-service-grid">
               <Reveal className="bcv3-service-item bcv3-service-one">
-                <img className="bcv3-service-photo" src={forgeDesktop} width={1280} height={800} alt="" loading="lazy" decoding="async" />
+                <img className="bcv3-service-photo" src={ericDesktop} width={1280} height={800} alt="" loading="lazy" decoding="async" />
                 
                 <div className="bcv3-service-copy"><a href="/sites-institucionais" aria-label="Saiba mais sobre sites institucionais">SITES INSTITUCIONAIS</a><h3>PARA SER<br />LEVADO A<br /><em>SÉRIO.</em></h3><p>Sites que apresentam sua empresa, seus serviços e sua história de forma clara e memorável.</p></div>
               </Reveal>
