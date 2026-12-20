@@ -1,65 +1,41 @@
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { CardGallery, type GalleryItem } from "@/components/fx";
 import ericDesktop from "@/assets/portfolio/ericpimentel-desktop.webp";
-import ericMobile from "@/assets/portfolio/ericpimentel-mobile.webp";
 import bgDesktop from "@/assets/portfolio/brunagomes-desktop.webp";
-import bgMobile from "@/assets/portfolio/brunagomes-mobile.webp";
-import "./WorkList.css";
 
 /** Prints reais da página inicial de cada site (capturados em 20/12/2026). */
-const projects = [
-  { id: "eric", name: "Dr. Eric Pimentel", segment: "Saúde", kind: "Site institucional", url: "https://drericpimentel.com", desktop: ericDesktop, mobile: ericMobile },
-  { id: "bgstore", name: "BG Store", segment: "Moda", kind: "Loja virtual", url: "https://usebgstore.com.br/", desktop: bgDesktop, mobile: bgMobile },
+const projects: GalleryItem[] = [
+  {
+    id: "eric",
+    image: ericDesktop,
+    alt: "Página inicial do site do Dr. Eric Pimentel (abre o site em nova aba)",
+    title: "Dr. Eric Pimentel",
+    kicker: "Saúde · Site institucional",
+    badge: "Projeto em parceria",
+    href: "https://drericpimentel.com",
+    external: true,
+  },
+  {
+    id: "bgstore",
+    image: bgDesktop,
+    alt: "Página inicial da loja virtual BG Store (abre o site em nova aba)",
+    title: "BG Store",
+    kicker: "Moda · Loja virtual",
+    badge: "Projeto em parceria",
+    href: "https://usebgstore.com.br/",
+    external: true,
+  },
 ];
 
 export default function WorkList() {
-  const [active, setActive] = useState(0);
-
   return (
-    <section id="trabalhos" className="bcv3-worklist" aria-labelledby="trabalhos-titulo">
-      <div className="bcv3-container">
-        <div className="bcv3-worklist-head">
+    <section id="trabalhos" className="v12-capsule v12-work" aria-labelledby="trabalhos-titulo">
+      <div className="v12-wrap">
+        <p className="v12-marker"><span className="v12-marker-letter" aria-hidden="true">C</span><span className="v12-marker-label">Trabalhos</span><span className="v12-marker-line" aria-hidden="true" /></p>
+        <div className="v12-head">
           <h2 id="trabalhos-titulo">O TRABALHO<br /><em>FALA PRIMEIRO.</em></h2>
           <p>Telas reais de sites no ar, feitos em parceria com cada cliente.</p>
         </div>
-
-        <div className="bcv3-worklist-grid">
-          <ol className="bcv3-worklist-list">
-            {projects.map((p, i) => (
-              <li key={p.id} className={"bcv3-worklist-item" + (active === i ? " is-active" : "")}>
-                <a
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                >
-                  <span className="bcv3-worklist-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="bcv3-worklist-name">{p.name}</span>
-                  <span className="bcv3-worklist-meta">{p.segment} · {p.kind}</span>
-                  <ArrowUpRight className="bcv3-worklist-arrow" size={26} aria-hidden="true" />
-                  <span className="sr-only"> (abre o site em nova aba)</span>
-                </a>
-                {/* Celular: o print fica logo abaixo da linha. */}
-                <figure className="bcv3-worklist-inline">
-                  <img src={p.desktop} width={1280} height={800} alt={"Página inicial do site " + p.name} loading="lazy" decoding="async" />
-                  <figcaption>{p.segment} · Projeto em parceria</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ol>
-
-          {/* Desktop: prévia fixa na coluna direita, troca no hover e no foco do teclado. */}
-          <div className="bcv3-worklist-preview" aria-hidden="true">
-            {projects.map((p, i) => (
-              <figure key={p.id} className={"bcv3-worklist-frame" + (active === i ? " is-active" : "")}>
-                <img className="bcv3-worklist-desk" src={p.desktop} width={1280} height={800} alt="" loading="lazy" decoding="async" />
-                <img className="bcv3-worklist-phone" src={p.mobile} width={600} height={1200} alt="" loading="lazy" decoding="async" />
-                <figcaption>{p.name} · Projeto em parceria</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
+        <CardGallery items={projects} label="Trabalhos da Brandify" ratio="16 / 11" slide={["86%", "50%", "50%"]} className="v12-gallery" />
       </div>
     </section>
   );
