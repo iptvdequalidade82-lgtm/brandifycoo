@@ -1,11 +1,19 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import { ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
 import "./Links.css";
 
-const whatsapp = "https://wa.me/5543991065129?text=" + encodeURIComponent("Olá! Vim pelo Instagram da Brandify.");
+const whatsapp = whatsappUrl("links");
+
+/**
+ * Links internos com UTM para separar no relatório o tráfego que vem da bio do Instagram.
+ * Padrão do Google Analytics: utm_source = origem, utm_medium = meio, utm_campaign = campanha.
+ */
+const UTM = "utm_source=instagram&utm_medium=bio&utm_campaign=links";
+const withUtm = (path: string, hash = "") => path + "?" + UTM + hash;
 
 const secondary = [
-  { label: "Ver o site", href: "/", external: false },
-  { label: "Pacotes", href: "/#pacotes", external: false },
+  { label: "Ver o site", href: withUtm("/"), external: false },
+  { label: "Pacotes", href: withUtm("/", "#pacotes"), external: false },
   { label: "Instagram", detail: "@brandifycoo", href: "https://www.instagram.com/brandifycoo", external: true },
 ];
 
@@ -21,7 +29,7 @@ export default function Links() {
         </header>
 
         <nav className="blk-list" aria-label="Links da Brandify">
-          <a className="blk-btn blk-btn-primary" href={whatsapp} target="_blank" rel="noopener noreferrer">
+          <a className="blk-btn blk-btn-primary" href={whatsapp} data-wa="links" target="_blank" rel="noopener noreferrer">
             <MessageCircle size={20} aria-hidden="true" />
             <span>Falar no WhatsApp</span>
             <ArrowUpRight size={20} aria-hidden="true" className="blk-arrow" />

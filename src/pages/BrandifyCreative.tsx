@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react";
 import markPoster from "@/assets/fx/brandmark3d-poster.webp";
 import { BrandMark3D, PillArrowButton } from "@/components/fx";
-import { generalContact } from "./homeContact";
+import { generalContact, wa } from "./homeContact";
 import "./BrandifyV14.css";
 import "./BrandifyV15.css";
 import "./BrandifyV16.css";
@@ -73,9 +73,9 @@ export default function BrandifyCreative() {
                 <a href="#servicos" onClick={close}>Serviços</a>
                 <a href="#trabalhos" onClick={close}>Trabalhos</a>
                 <a href="#pacotes" onClick={close}>Pacotes</a>
-                <a className="v15-nav-contact" href={generalContact} target="_blank" rel="noopener noreferrer" onClick={close}>Vamos conversar</a>
+                <a className="v15-nav-contact" href={generalContact} data-wa="menu" target="_blank" rel="noopener noreferrer" onClick={close}>Vamos conversar</a>
               </nav>
-              <PillArrowButton href={generalContact} variant="light" size="sm" target="_blank" rel="noopener noreferrer" className="v15-header-cta">Vamos conversar</PillArrowButton>
+              <PillArrowButton href={generalContact} data-wa="menu" variant="light" size="sm" target="_blank" rel="noopener noreferrer" className="v15-header-cta">Vamos conversar</PillArrowButton>
               <button ref={toggleRef} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="v14-menu" type="button" className="v15-toggle" onClick={() => setOpen(!open)}>
                 {open ? <X size={22} /> : <Menu size={22} />}
               </button>
@@ -90,7 +90,7 @@ export default function BrandifyCreative() {
               <div className="v15-copy">
                 <h1 id="v14-h1">Sua marca não nasceu pra ser comum.</h1>
                 <p>Sites, landing pages e lojas virtuais com design de verdade.</p>
-                <PillArrowButton href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
+                <PillArrowButton href={wa("hero")} data-wa="hero" variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
               </div>
             </div>
           </div>

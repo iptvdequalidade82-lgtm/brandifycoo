@@ -1,3 +1,4 @@
+import { whatsappPlain } from "@/lib/whatsapp";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect } from "react";
 import "./BrandifyCreative.css";
@@ -26,7 +27,7 @@ export default function Privacidade() {
               <section>
                 <h2>Quem somos</h2>
                 <p>A Brandify é um estúdio digital de Jacarezinho, Paraná, formado por dois sócios. Nesta política, “nós” somos a Brandify, responsável pelas informações recebidas neste site e nas conversas comerciais.</p>
-                <p>Controlador: Brandify — estúdio digital, Jacarezinho-PR — contato: <a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a> · WhatsApp <a href="https://wa.me/5543991065129" target="_blank" rel="noopener noreferrer">+55 43 9106-5129</a>.</p>
+                <p>Controlador: Brandify — estúdio digital, Jacarezinho-PR — contato: <a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a> · WhatsApp <a href={whatsappPlain} target="_blank" rel="noopener noreferrer">+55 43 99106-5129</a>.</p>
               </section>
               <section>
                 <h2>Canal de privacidade</h2>
@@ -53,7 +54,7 @@ export default function Privacidade() {
                   </div>
                   <div>
                     <h3>Meta Pixel — só com o seu aceite</h3>
-                    <dl><dt>Dados</dt><dd>Páginas visitadas e identificadores de navegação usados pela Meta.</dd><dt>Quando</dt><dd>Só se você ligar a categoria Marketing no banner.</dd><dt>Para quê</dt><dd>Medir se nossos anúncios trazem visitas.</dd><dt>Base legal</dt><dd>Consentimento (art. 7º, I).</dd></dl>
+                    <dl><dt>Dados</dt><dd>Páginas visitadas, clique no botão do WhatsApp (sem o texto da conversa) e identificadores de navegação usados pela Meta.</dd><dt>Quando</dt><dd>Só se você ligar a categoria Marketing no banner.</dd><dt>Para quê</dt><dd>Medir se nossos anúncios trazem visitas e contatos.</dd><dt>Base legal</dt><dd>Consentimento (art. 7º, I).</dd></dl>
                   </div>
                 </div>
                 <p>Não pedimos dados sensíveis, não vendemos dados e não usamos seus dados para decisões automatizadas.</p>

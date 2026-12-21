@@ -10,6 +10,7 @@
 // .hwf- e nada é baixado: as fontes são as da página ou as das pilhas de reserva.
 
 import * as React from "react"
+import { whatsappPlain } from "@/lib/whatsapp"
 
 export interface HalftonePalette {
   /** O fundo do rodapé. */
@@ -82,7 +83,7 @@ const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
 // Padrões neutros com os contatos oficiais da Brandify. O rodapé real usa BrandifyHalftoneFooter, que passa as próprias colunas.
 export const DEFAULT_COLUMNS: FooterColumn[] = [
   { title: "Estúdio", links: [{ label: "Sobre", href: "/#sobre" }, { label: "Processo", href: "/#processo" }, { label: "Pacotes", href: "/#pacotes" }] },
-  { title: "Contato", links: [{ label: "brandifycoo@gmail.com", href: "mailto:brandifycoo@gmail.com" }, { label: "+55 43 9106-5129", href: "https://wa.me/5543991065129" }] },
+  { title: "Contato", links: [{ label: "brandifycoo@gmail.com", href: "mailto:brandifycoo@gmail.com" }, { label: "+55 43 9106-5129", href: whatsappPlain }] },
 ]
 
 const SANS_STACK = '"Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'

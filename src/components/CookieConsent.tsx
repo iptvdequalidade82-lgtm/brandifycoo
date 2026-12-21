@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useLocation } from "react-router-dom";
 import { startMarketingPixel, stopMarketingPixel } from "@/lib/marketingPixel";
+import { installWhatsAppTracking } from "@/lib/whatsapp";
 import {
   getConsent,
   hasCategory,
@@ -14,6 +15,8 @@ import "./CookieConsent.css";
 
 // Scripts opcionais. Nada aqui roda antes do aceite da categoria.
 registerScript("marketing", startMarketingPixel, stopMarketingPixel);
+// Clique no WhatsApp vira o evento "Contact" do Pixel, só se Marketing foi aceito e o Pixel já está carregado.
+installWhatsAppTracking();
 
 /** Rotas fora do site público: sem banner. */
 function isPrivateRoute(pathname: string) {
@@ -221,7 +224,7 @@ export default function CookieConsent() {
           <CategorySwitch
             id={uid + "-marketing"}
             name="Marketing"
-            description="Meta Pixel. Mede se nossos anúncios no Instagram e no Facebook trazem visitas. Pode compartilhar dados de navegação com a Meta."
+            description="Meta Pixel. Mede se nossos anúncios no Instagram e no Facebook trazem visitas e contatos. Pode compartilhar dados de navegação com a Meta."
             checked={marketing}
             onChange={setMarketing}
           />

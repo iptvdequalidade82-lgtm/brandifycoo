@@ -1,8 +1,7 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import HalftoneWordmarkFooter, { type FooterColumn } from "@/components/ui/halftone-wordmark-footer";
 
-const contact = "https://wa.me/5543991065129?text=" + encodeURIComponent(
-  "Olá! Conheci a Brandify pelo site e gostaria de conversar sobre a criação de um site."
-);
+const contact = whatsappUrl("rodape");
 
 export const brandifyFooterColumns: FooterColumn[] = [
   {

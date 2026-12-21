@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import { ArrowUpRight } from "lucide-react";
 import BrandifyHalftoneFooter from "@/components/BrandifyHalftoneFooter";
 import "./BrandifyCreative.css";
@@ -144,7 +145,7 @@ const crossLinks: { key: ServiceKey; label: string; href: string }[] = [
 
 export default function ServicePage({ service }: { service: ServiceKey }) {
   const data = services[service];
-  const contact = "https://wa.me/5543991065129?text=" + encodeURIComponent(data.message);
+  const contact = whatsappUrl(data.message);
   return (
     <div className="bcv3 bseo-page">
       <header className="bcv3-header">

@@ -7,6 +7,7 @@ import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { PillArrowButton } from "@/components/fx";
 import WorkList from "@/components/WorkList";
 import { generalContact, wa } from "./homeContact";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const services = [
   { href: "/sites-institucionais", label: "Sites institucionais", title: "Para ser levado a sério.", text: "Sites que apresentam sua empresa, seus serviços e sua história de forma clara e memorável." },
@@ -34,7 +35,6 @@ const basePlan = {
   audience: "Cuidado mensal do site e do perfil no Google.",
   intro: "O site no ar é o começo. Todo mês, nós mantemos o site e o perfil no Google com a informação certa.",
   features: ["Atualização de fotos, textos e horários", "Horário de feriado no perfil do Google", "Resposta às avaliações do Google", "Relatório mensal curto"],
-  message: "Oi! Quero saber da Brandify Base.",
 };
 
 const faqs = [
@@ -127,7 +127,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                 <h3>Brandify {plan.name}</h3>
                 <p className="v14-plan-audience">{plan.audience}</p>
                 <ul>{plan.features.map((f) => <li key={f}><Check size={16} aria-hidden="true" /> {f}</li>)}</ul>
-                <PillArrowButton href={wa("Olá! Quero receber uma proposta para o pacote Brandify " + plan.name + ".")} variant="dark" size="sm" target="_blank" rel="noopener noreferrer" aria-label={"Pedir proposta do pacote Brandify " + plan.name} className="v14-plan-cta">Pedir proposta</PillArrowButton>
+                <PillArrowButton href={wa(plan.name.toLowerCase())} data-wa={"pacote-" + plan.name.toLowerCase()} variant="dark" size="sm" target="_blank" rel="noopener noreferrer" aria-label={"Pedir proposta do pacote Brandify " + plan.name} className="v14-plan-cta">Pedir proposta</PillArrowButton>
               </Reveal>
             ))}
             <Reveal as="li" className="v14-card v14-plan is-featured v17-base">
@@ -138,7 +138,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                 <p>{basePlan.intro}</p>
               </div>
               <ul>{basePlan.features.map((f) => <li key={f}><Check size={16} aria-hidden="true" /> {f}</li>)}</ul>
-              <PillArrowButton href={wa(basePlan.message)} variant="light" size="sm" target="_blank" rel="noopener noreferrer" aria-label="Quero saber da Base: pacote mensal Brandify Base, pelo WhatsApp" className="v14-plan-cta">Quero saber da Base</PillArrowButton>
+              <PillArrowButton href={whatsappUrl("base")} data-wa="pacote-base" variant="light" size="sm" target="_blank" rel="noopener noreferrer" aria-label="Quero saber da Base: pacote mensal Brandify Base, pelo WhatsApp" className="v14-plan-cta">Quero saber da Base</PillArrowButton>
             </Reveal>
           </ul>
           <p className="v14-note">Domínio, hospedagem e plataformas são informados na proposta.</p>
@@ -154,7 +154,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                 <h3><button type="button" aria-expanded={activeFaq === i} aria-controls={"faq-" + i} onClick={() => setActiveFaq(activeFaq === i ? null : i)}><span>{q}</span><Plus size={18} aria-hidden="true" /></button></h3>
                 <p id={"faq-" + i} hidden={activeFaq !== i}>
                   {a}
-                  {i === 0 && <> <a className="v14-link" href={wa("Olá! Vim pelo site da Brandify e quero pedir uma proposta.")} target="_blank" rel="noopener noreferrer">Pedir proposta <ArrowUpRight size={15} aria-hidden="true" /></a></>}
+                  {i === 0 && <> <a className="v14-link" href={wa("faq")} data-wa="faq" target="_blank" rel="noopener noreferrer">Pedir proposta <ArrowUpRight size={15} aria-hidden="true" /></a></>}
                 </p>
               </div>
             ))}
@@ -169,7 +169,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
               <p className="v16-label">Contato</p>
               <h2>Pronto para sair do comum?</h2>
               <p>A sua próxima grande impressão pode começar com uma conversa.</p>
-              <PillArrowButton href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar meu projeto</PillArrowButton>
+              <PillArrowButton href={wa("contato")} data-wa="contato" variant="light" target="_blank" rel="noopener noreferrer">Começar meu projeto</PillArrowButton>
             </div>
           </div>
         </div>
