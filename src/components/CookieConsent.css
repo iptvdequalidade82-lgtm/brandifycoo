@@ -1,0 +1,68 @@
+/* Banner e gestor de cookies — Brandify. Recusar e Aceitar com o mesmo destaque. */
+.bck-panel{
+  position:fixed;left:20px;bottom:20px;z-index:99999;
+  width:min(500px,calc(100vw - 40px));max-height:min(82vh,680px);overflow-y:auto;overscroll-behavior:contain;
+  background:#F3F2EF;color:#101010;border:1px solid #101010;
+  border-radius:4px;padding:24px;box-shadow:0 22px 70px #0005;
+  font-family:"DM Sans",Arial,sans-serif;
+}
+.bck-heading h2{font:700 22px/1.2 "DM Sans",Arial,sans-serif;letter-spacing:-.03em;margin:0 0 10px;padding-top:2px;color:#000;}
+.bck-heading h2:focus{outline:none;}
+.bck-heading h2:focus-visible{outline:3px solid #155DFC;outline-offset:4px;}
+.bck-heading p{font:400 14px/1.6 "DM Sans",Arial,sans-serif;margin:0 0 20px;color:#3b3f45;}
+
+.bck-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.bck-btn{
+  appearance:none;min-height:48px;cursor:pointer;padding:12px 14px;border-radius:2px;
+  background:#000;color:#F3F2EF;border:1px solid #000;
+  font:700 15px/1.2 "DM Sans",Arial,sans-serif;letter-spacing:-.005em;transition:background .2s,color .2s;
+}
+@media (hover:hover) and (pointer:fine){.bck-btn:hover {background:#2a2a2a;}}
+
+.bck-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:12px;font:500 14px/1.4 "DM Sans",Arial,sans-serif;}
+.bck-legal a,.bck-link{
+  display:inline-flex;align-items:center;min-height:44px;padding:0;
+  color:#101010;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
+}
+.bck-link{appearance:none;background:none;border:0;cursor:pointer;font:700 14px/1.4 "DM Sans",Arial,sans-serif;}
+@media (hover:hover) and (pointer:fine){.bck-legal a:hover,.bck-link:hover {color:#155DFC;}}
+
+.bck-panel button:focus-visible,.bck-panel a:focus-visible{outline:3px solid #155DFC;outline-offset:3px;}
+
+.bck-categories{display:grid;margin:0 0 20px;border-top:1px solid #c9c7c1;border-bottom:1px solid #c9c7c1;}
+.bck-category{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;}
+.bck-category+.bck-category{border-top:1px solid #dcdad4;}
+.bck-category>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.bck-category strong{font:700 15px/1.25 "DM Sans",Arial,sans-serif;color:#000;}
+.bck-category span{font:400 14px/1.5 "DM Sans",Arial,sans-serif;color:#4a4e55;}
+.bck-category .bck-fixed{font:700 14px/1.2 "DM Sans",Arial,sans-serif;white-space:nowrap;color:#101010;}
+
+.bck-switch{
+  appearance:none;position:relative;flex:0 0 auto;width:56px;height:44px;padding:0;border:0;background:none;cursor:pointer;
+}
+.bck-switch::before{content:"";position:absolute;left:4px;top:8px;width:48px;height:28px;border-radius:14px;background:#6b6e74;transition:background .2s;}
+.bck-switch::after{content:"";position:absolute;left:8px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0004;}
+.bck-switch[aria-checked="true"]::before{background:#155DFC;}
+.bck-switch[aria-checked="true"]::after{transform:translateX(20px);}
+.bck-switch-state{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+.bck-text-short{display:none;}
+
+@media(max-width:560px){
+  .bck-panel{left:0;right:0;bottom:0;width:100%;max-height:72svh;padding:20px 18px calc(16px + env(safe-area-inset-bottom));border-radius:0;border-width:1px 0 0;}
+  .bck-heading h2{font-size:20px;}
+  /* 1ª camada compacta no celular (~30% de uma tela 360×640): texto curto, Recusar e Aceitar lado a lado,
+     Configurar e links numa linha só. Rolagem interna se a fonte do sistema estiver grande. */
+  .bck-panel:not(.is-settings){max-height:45svh;padding:12px 16px calc(8px + env(safe-area-inset-bottom));}
+  .bck-panel:not(.is-settings) .bck-heading h2{font-size:16px;margin:0 0 4px;}
+  .bck-panel:not(.is-settings) .bck-heading p{font-size:13px;line-height:1.45;margin:0 0 10px;}
+  .bck-text-full{display:none;}
+  .bck-text-short{display:inline;}
+  .bck-panel:not(.is-settings) .bck-btn{min-height:44px;padding:8px 10px;font-size:14px;}
+  .bck-panel:not(.is-settings) .bck-legal{margin-top:4px;gap:0 14px;font-size:13px;}
+  .bck-panel:not(.is-settings) .bck-legal a,.bck-panel:not(.is-settings) .bck-link{min-height:32px;font-size:13px;}
+  body.bck-open{padding-bottom:var(--bck-h,0px);}
+  /* Enquanto o banner está aberto, o botão flutuante não fica por baixo dele. */
+  body.bck-open .bcv3-floating-contact{display:none;}
+}
+@media(prefers-reduced-motion:reduce){.bck-panel *,.bck-panel *::before,.bck-panel *::after{transition:none!important;}}

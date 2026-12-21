@@ -3,6 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Sparkles, Loader2, Monitor, Smartphone, RotateCcw, Check, Upload, X, Image, Building2, ThumbsUp, ThumbsDown, Wand2, PenLine } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadPreviewHtml, uploadPreviewImage } from "@/lib/preview-upload";
 import lightningBg from "@/assets/lightning-bg.jpg";
 import constellationBg from "@/assets/constellation-bg.jpg";
 import galaxyBg from "@/assets/galaxy-bg.jpg";
@@ -59,13 +60,13 @@ const colorPalettes = [
 const inputClass = "w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder:text-white/25 focus:outline-none focus:border-white/30 transition-colors";
 const labelClass = "block text-sm font-medium text-white/70 mb-1.5";
 
-async function uploadToStorage(file: File, prefix: string): Promise<string | null> {
-  const ext = file.name.split(".").pop();
-  const path = `${prefix}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-  const { error } = await supabase.storage.from("preview-assets").upload(path, file, { upsert: true });
-  if (error) { console.error("Upload error:", error); return null; }
-  const { data } = supabase.storage.from("preview-assets").getPublicUrl(path);
-  return data.publicUrl;
+async function uploadToStorage(file: File, prefix: "logos" | "banners" | "gallery"): Promise<string | null> {
+  try {
+    return await uploadPreviewImage(file, prefix);
+  } catch (error) {
+    console.error("Upload error:", error);
+    return null;
+  }
 }
 
 export default function PreviewSite() {
@@ -258,12 +259,12 @@ export default function PreviewSite() {
         if (cleaned.endsWith("```")) cleaned = cleaned.slice(0, -3);
         const finalHtml = cleaned.trim();
 
-        const storagePath = `previews/${Date.now()}-${Math.random().toString(36).slice(2)}.html`;
-        const htmlBlob = new Blob([finalHtml], { type: "text/html" });
-        await supabase.storage.from("site-previews").upload(storagePath, htmlBlob, { upsert: true });
+        const storagePath = await uploadPreviewHtml(finalHtml, "site");
 
         const displayName = mode === "ia" ? (businessName.trim() || `IA — ${segment.trim()}`) : businessName.trim();
-        const { data: insertData } = await supabase.from("site_previews").insert({
+        const newId = crypto.randomUUID();
+        const { error: insertError } = await supabase.from("site_previews").insert({
+          id: newId,
           client_name: displayName,
           client_phone: phone.trim() || null,
           segment: segment.trim() || null,
@@ -271,9 +272,9 @@ export default function PreviewSite() {
           plan,
           color_palette: selectedPalette,
           html_storage_path: storagePath,
-        }).select("id").single();
+        });
 
-        if (insertData) setPreviewId(insertData.id);
+        if (!insertError) setPreviewId(newId);
       } catch (saveErr) {
         console.error("Failed to save preview record:", saveErr);
       }
@@ -291,7 +292,7 @@ export default function PreviewSite() {
   const handleFeedback = async (type: "like" | "dislike") => {
     setFeedbackGiven(type);
     if (previewId) {
-      await supabase.from("site_previews").update({ feedback: type, feedback_at: new Date().toISOString() }).eq("id", previewId);
+      await supabase.rpc("submit_preview_feedback", { _preview_id: previewId, _feedback: type });
     }
     if (type === "like") {
       const name = businessName.trim() || segment.trim();

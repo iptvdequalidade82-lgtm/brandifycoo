@@ -1,0 +1,86 @@
+/* Home v15 — hero no padrão BOUNCE: bloco azul, BRANDIFY gigante, símbolo 3D na frente das letras. */
+.v15-hero { padding: clamp(10px, 1.2vw, 16px); background: var(--paper); }
+.v15-stage {
+  position: relative; background: var(--blue); color: #fff;
+  border-radius: clamp(20px, 2vw, 32px);
+  padding: 0 clamp(20px, 4vw, 56px) clamp(24px, 3vw, 44px);
+  overflow: hidden; isolation: isolate;
+}
+
+.v15-header { display: flex; align-items: center; gap: 32px; height: 76px; position: relative; z-index: 5; }
+.v15-logo { display: inline-flex; align-items: center; gap: 8px; font: 700 22px/1 "DM Sans", sans-serif; letter-spacing: -0.04em; color: #fff; }
+.v15-nav { display: flex; gap: 32px; margin-left: clamp(24px, 6vw, 96px); font-size: 15px; font-weight: 500; }
+.v15-nav a { padding: 8px 0; color: #fff; opacity: .9; }
+.v15-nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.v15-nav-contact { display: none; }
+.v15-header-cta { margin-left: auto; }
+.v15-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; margin-left: auto; color: #fff !important; }
+.v15 .v15-stage :focus-visible, .v15-stage :focus-visible { outline-color: #fff; }
+
+/* Palavra + símbolo: o símbolo fica no centro, na frente das letras */
+.v15-brand { position: relative; margin-top: clamp(8px, 2vw, 32px); }
+.v15-word {
+  font: 800 clamp(96px, 22vw, 316px)/0.8 "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: -0.015em; text-align: center; white-space: nowrap; color: #fff;
+  padding-top: 0.04em;
+}
+.v15-mark {
+  position: absolute; left: 50%; top: 52%; z-index: 2;
+  width: clamp(200px, 31vw, 460px); transform: translate(-50%, -42%);
+}
+
+.v15-foot {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap);
+  align-items: end; margin-top: clamp(72px, 7vw, 110px);
+}
+.v15-copy { grid-column: 1 / span 5; display: grid; gap: 18px; justify-items: start; }
+.v15-copy h1 { font: 500 clamp(26px, 2.4vw, 36px)/1.15 "DM Sans", sans-serif; letter-spacing: -0.03em; max-width: 18ch; }
+.v15-copy p { color: #fff; max-width: 40ch; margin-bottom: 6px; }
+.v15-case { grid-column: 9 / span 4; justify-self: end; width: min(340px, 100%); display: grid; gap: 10px; }
+.v15-case img { border-radius: 16px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 4px solid rgba(255, 255, 255, .9); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.v15-case:hover img { transform: translateY(-4px); }
+.v15-case span { font-size: var(--t-small); font-weight: 500; }
+
+/* Seção Sobre — 2 colunas, marcador pequeno + frase grande */
+.v15-about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: 40px; align-items: start; }
+.v15-about-media { grid-column: 1 / span 5; }
+.v15-about-copy { grid-column: 7 / span 6; display: grid; gap: 28px; justify-items: start; }
+.v15-pill { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-small); font-weight: 500; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--paper); }
+.v15-pill::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); }
+.v15-about-copy h2 { font: 500 clamp(28px, 3vw, 44px)/1.15 "DM Sans", sans-serif; letter-spacing: -0.03em; }
+.v15-about-copy p { color: var(--muted); max-width: 52ch; }
+
+@media (max-width: 1024px) {
+  .v15-copy { grid-column: 1 / span 7; }
+  .v15-case { grid-column: 9 / span 4; }
+  .v15-about-media, .v15-about-copy { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .v15-header { height: 64px; }
+  .v15-header-cta { display: none !important; }
+  .v15-toggle { display: inline-flex; }
+  .v15-nav { display: none; position: absolute; top: 64px; left: 0; right: 0; margin: 0; flex-direction: column; gap: 0; padding: 8px 20px 20px; background: var(--ink); border-radius: 16px; font-size: 20px; }
+  .v15-nav.is-open { display: flex; }
+  .v15-nav a { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+  .v15-nav-contact { display: block; border-bottom: 0 !important; }
+  .v15-word { font-size: 23vw; }
+  .v15-brand { margin-top: 28px; }
+  .v15-mark { width: 46vw; top: 50%; transform: translate(-50%, -40%); }
+  .v15-foot { margin-top: 26vw !important; }
+  .v15-foot { display: flex; flex-direction: column; align-items: stretch; gap: 32px; margin-top: 30vw; }
+  .v15-case { width: 100%; justify-self: stretch; }
+}
+
+/* menu fixo ao rolar */
+.v15-header-slot { height: 76px; }
+.v15-header.is-stuck { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(1360px, calc(100% - 32px)); padding: 0 12px 0 24px; height: 64px; background: rgba(21, 93, 252, .94); border-radius: 999px; box-shadow: 0 8px 30px rgba(0, 0, 0, .18); z-index: 60; animation: v15-drop .35s cubic-bezier(.22,1,.36,1); }
+@supports (backdrop-filter: blur(8px)) { .v15-header.is-stuck { background: rgba(21, 93, 252, .86); backdrop-filter: blur(12px); } }
+@keyframes v15-drop { from { transform: translate(-50%, -120%); } to { transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .v15-header.is-stuck { animation: none; } }
+@media (max-width: 760px) {
+  .v15-header-slot { height: 64px; }
+  .v15-header.is-stuck { width: calc(100% - 20px); top: 8px; padding: 0 8px 0 16px; border-radius: 20px; }
+  .v15-header.is-stuck .v15-nav { top: 60px; }
+}

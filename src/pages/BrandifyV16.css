@@ -1,0 +1,78 @@
+/* Home v16 — modelo clean. Mesma identidade da v15 (bloco azul, BRANDIFY, símbolo 3D, menu fixo),
+   com menos elementos: uma ideia por seção, rótulo → título → texto → ação, um cartão, um botão. */
+.v14 { --t-body: 18px; --t-small: 15px; --muted: #55554f; --section-y: clamp(96px, 11vw, 160px); }
+
+/* Hero: só marca, frase, apoio e um botão */
+.v15-foot { margin-top: clamp(64px, 6vw, 96px); }
+.v15-copy { grid-column: 1 / span 6; gap: 20px; }
+.v15-copy h1 { font-size: clamp(30px, 2.8vw, 42px); max-width: 16ch; }
+.v15-copy p { font-size: 18px; max-width: 36ch; opacity: .92; }
+
+/* Faixa: contínua, nunca pausa (hover, foco, toque). Só para com reduced-motion. */
+.v14-marquee { padding: 20px 0; }
+.v14-marquee-track { animation: v14-marquee 70s linear infinite; animation-play-state: running !important; will-change: transform; }
+.v14-marquee:hover .v14-marquee-track, .v14-marquee:focus-within .v14-marquee-track, .v14-marquee:active .v14-marquee-track { animation-play-state: running !important; }
+@media (prefers-reduced-motion: reduce) { .v14-marquee-track { animation: none !important; } }
+
+/* Rótulo pequeno de seção */
+.v16-label { font-size: var(--t-small); font-weight: 600; color: var(--muted); margin-bottom: 16px !important; }
+.v14-dark .v16-label { color: rgba(255, 255, 255, .7); }
+.v14 .v14-contact .v16-label { color: #fff; font-size: var(--t-small); margin-bottom: 0 !important; }
+
+/* Cabeçalho de seção empilhado, alinhado à coluna 1 */
+.v14-head { display: block; max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
+.v14-head p:not(.v16-label) { margin-top: 20px; max-width: 52ch; color: var(--muted); }
+/* Só no desktop: abaixo de 1025px a v14 empilha título e lista (senão o título vira uma coluna estreita no celular). */
+@media (min-width: 1025px) { .v14-faq > .v14-head { grid-column: 1 / span 4; } }
+#sobre .v14-head { margin-bottom: 0; }
+#sobre .v14-head p:not(.v16-label) { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.5; color: var(--ink); }
+
+/* Cartão único: mesmo raio, borda e padding em todo lugar; sem sombra */
+.v14-card { border: 1px solid var(--line); background: var(--white); }
+.v14-white .v14-card { background: var(--paper); border-color: transparent; }
+.v14-dark .v14-card { background: var(--ink); border-color: rgba(255, 255, 255, .12); }
+.v14-card-label { color: var(--muted) !important; }
+.v14-dark .v14-card-label { color: rgba(255, 255, 255, .7) !important; }
+.v14-service { min-height: 0; }
+.v14 .v14-plan ul { font-size: 16px; }
+.v14-plan li svg { color: var(--ink); }
+.v14-shot img { box-shadow: none; }
+.v14-case-phone { box-shadow: none; }
+.v14 .v14-note { max-width: 60ch; }
+
+/* Contato: o bloco azul do fim, uma coluna */
+.v14-contact { display: block; }
+.v14-contact-copy { max-width: 640px; }
+
+/* Sem animação de entrada genérica */
+.v14-reveal[data-reveal="pending"] { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .v14 { --t-body: 16px; --t-small: 14px; }
+  .v15-copy p { font-size: 16px; }
+  .v15-foot { margin-top: 24vw !important; }
+}
+.v14-dark .v14-head p:not(.v16-label) { color: rgba(255, 255, 255, .72); }
+
+/* v17 — Brandify Base: 4º pacote, mensal, "depois do site no ar". Cartão preto na largura toda,
+   abaixo dos três projetos. Mesmo raio, padding e lista dos outros pacotes. Sem preço no site. */
+.v14 .v14-white .v14-plan.v17-base { grid-column: 1 / -1; background: var(--black); border-color: transparent; color: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); row-gap: 24px; align-items: start; }
+.v17-base-copy { display: grid; gap: 14px; justify-items: start; }
+.v17-base h3 { color: #fff; }
+.v14 .v17-base-kicker { font-size: var(--t-small); font-weight: 600; color: rgba(255, 255, 255, .7) !important; }
+.v14 .v17-base p:not(.v14-plan-audience):not(.v17-base-kicker) { color: rgba(255, 255, 255, .72); max-width: 44ch; }
+.v14 .v14-white .v17-base ul { grid-column: 2; grid-row: 1 / span 2; margin: 0; border-color: rgba(255, 255, 255, .16); }
+.v14 .v17-base li svg { color: #fff; }
+.v14 .v17-base .v14-plan-cta { grid-column: 1; grid-row: 2; margin-top: 8px; justify-self: start; }
+@media (max-width: 1024px) {
+  .v14 .v14-white .v14-plan.v17-base { display: flex; flex-direction: column; gap: 14px; }
+  .v14 .v14-white .v17-base ul { margin: 8px 0 24px; }
+  .v14 .v17-base .v14-plan-cta { margin-top: auto; }
+}
+
+/* Toque no celular: links de texto ("Saiba mais", "Pedir proposta") ganham área de toque de 44px
+   por uma camada invisível; o desenho do link não muda. */
+@media (pointer: coarse) {
+  .v14 .v14-link { position: relative; }
+  .v14 .v14-link::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
+}

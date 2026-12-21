@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           entity_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -53,6 +54,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -81,6 +83,7 @@ export type Database = {
           model_used: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           conversation_id: string
@@ -119,6 +122,7 @@ export type Database = {
           expense_date: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           category?: string
@@ -147,6 +151,7 @@ export type Database = {
           description: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           created_at?: string
@@ -166,32 +171,33 @@ export type Database = {
       instagram_plans: {
         Row: {
           created_at: string
-          custom_niches: Json
+          custom_niches: NonNullable<Json>
           id: string
           month_key: string
-          month_plan: Json
+          month_plan: NonNullable<Json>
           updated_at: string
-          week_niches: Json
+          week_niches: NonNullable<Json>
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          custom_niches?: Json
+          custom_niches?: NonNullable<Json>
           id?: string
           month_key: string
-          month_plan?: Json
+          month_plan?: NonNullable<Json>
           updated_at?: string
-          week_niches?: Json
+          week_niches?: NonNullable<Json>
           year?: number
         }
         Update: {
           created_at?: string
-          custom_niches?: Json
+          custom_niches?: NonNullable<Json>
           id?: string
           month_key?: string
-          month_plan?: Json
+          month_plan?: NonNullable<Json>
           updated_at?: string
-          week_niches?: Json
+          week_niches?: NonNullable<Json>
           year?: number
         }
         Relationships: []
@@ -205,6 +211,7 @@ export type Database = {
           name: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -231,6 +238,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -257,6 +265,7 @@ export type Database = {
           project_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           checked?: boolean
           checked_at?: string | null
@@ -304,6 +313,7 @@ export type Database = {
           total_amount_cents: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_received_cents?: number | null
           client_email?: string | null
@@ -366,6 +376,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           cakto_checkout_url?: string | null
@@ -417,7 +428,7 @@ export type Database = {
       site_blocks: {
         Row: {
           block_type: string
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           site_id: string
@@ -425,9 +436,10 @@ export type Database = {
           updated_at: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           block_type: string
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           site_id: string
@@ -437,7 +449,7 @@ export type Database = {
         }
         Update: {
           block_type?: string
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           site_id?: string
@@ -470,6 +482,7 @@ export type Database = {
           segment: string | null
           slogan: string | null
         }
+        ComputedFields: never
         Insert: {
           client_email?: string | null
           client_name: string
@@ -515,6 +528,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           cakto_checkout_url?: string | null
@@ -559,6 +573,7 @@ export type Database = {
           user_id: string | null
           user_name: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_response?: string | null
           created_at?: string
@@ -593,6 +608,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -617,6 +633,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -652,6 +669,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      submit_preview_feedback: {
+        Args: { _feedback: string; _preview_id: string }
+        Returns: undefined
       }
     }
     Enums: {

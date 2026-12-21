@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795141142971,
+      "tag": "0000_harden_public_submissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797797781232,
+      "tag": "0001_remove_public_preview_upload_policies",
+      "breakpoints": true
+    }
+  ]
+}

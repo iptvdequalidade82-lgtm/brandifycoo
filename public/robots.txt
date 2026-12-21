@@ -1,14 +1,8 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Áreas internas (/admin, /pagamento-sucesso, prévias) não são bloqueadas aqui de propósito:
+# elas saem do build com <meta name="robots" content="noindex">, e o Google só lê o noindex
+# se puder rastrear a página. /pix/ fica bloqueado porque cada URL tem um código de pagamento.
 User-agent: *
 Allow: /
+Disallow: /pix/
+
+Sitemap: https://brandifycoo.com.br/sitemap.xml
