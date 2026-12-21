@@ -22,7 +22,8 @@
 /* Cabeçalho de seção empilhado, alinhado à coluna 1 */
 .v14-head { display: block; max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
 .v14-head p:not(.v16-label) { margin-top: 20px; max-width: 52ch; color: var(--muted); }
-.v14-faq > .v14-head { grid-column: 1 / span 4; }
+/* Só no desktop: abaixo de 1025px a v14 empilha título e lista (senão o título vira uma coluna estreita no celular). */
+@media (min-width: 1025px) { .v14-faq > .v14-head { grid-column: 1 / span 4; } }
 #sobre .v14-head { margin-bottom: 0; }
 #sobre .v14-head p:not(.v16-label) { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.5; color: var(--ink); }
 

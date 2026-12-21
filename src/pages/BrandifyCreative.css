@@ -192,5 +192,7 @@
   .bcv3-header-cta {padding:0 10px;margin-right:2px;}
   .bcv3-header-cta svg {display:none;}
 }
-.bcv3-legal-grid section p + p{margin-top:13px;}
+.bcv3-legal-grid section p + p, .bcv3-legal-grid section ul + p{margin-top:13px;}
+/* Telefone não quebra no hífen (+55 43 9106- / 5129). */
+.bcv3-legal-grid section a[href^="https://wa.me"]{white-space:nowrap;}
 .bcv3-legal-grid code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;}
