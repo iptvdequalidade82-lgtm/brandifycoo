@@ -12,8 +12,8 @@ export default function Privacidade() {
   return (
     <div className="bcv3 bcv3-legal">
       <header className="bcv3-header">
-        <a href="/" className="bcv3-brand" aria-label="Voltar ao site da Brandify"><img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" /><span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span></a>
-        <a href="/" className="bcv3-header-cta"><ArrowLeft size={16} /> VOLTAR AO SITE</a>
+        <a href="/" className="bcv3-brand" aria-label="Voltar ao site da Brandify"><img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" width="134" height="150" /><span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span></a>
+        <a href="/" className="bcv3-header-cta"><ArrowLeft size={16} aria-hidden="true" /> VOLTAR AO SITE</a>
       </header>
       <main className="bcv3-legal-main" id="conteudo">
         <div className="bcv3-container">
@@ -118,7 +118,7 @@ export default function Privacidade() {
               </section>
             </div>
           </div>
-          <div className="bcv3-legal-back"><a href="/">VOLTAR À BRANDIFY <ArrowUpRight size={20} /></a></div>
+          <div className="bcv3-legal-back"><a href="/">VOLTAR À BRANDIFY <ArrowUpRight size={20} aria-hidden="true" /></a></div>
         </div>
       </main>
     </div>

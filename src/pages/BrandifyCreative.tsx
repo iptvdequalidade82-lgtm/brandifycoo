@@ -77,7 +77,7 @@ export default function BrandifyCreative() {
               </nav>
               <PillArrowButton href={generalContact} variant="light" size="sm" target="_blank" rel="noopener noreferrer" className="v15-header-cta">Vamos conversar</PillArrowButton>
               <button ref={toggleRef} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="v14-menu" type="button" className="v15-toggle" onClick={() => setOpen(!open)}>
-                {open ? <X size={22} /> : <Menu size={22} />}
+                {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
               </button>
             </header></div>
 

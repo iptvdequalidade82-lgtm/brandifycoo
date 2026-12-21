@@ -88,7 +88,7 @@ export default function InteractiveSites() {
       <header className="bcv3-header bi-header">
         <a className="bcv3-skip" href="#conteudo">Ir para o conteúdo</a>
         <a href="/" className="bcv3-brand" aria-label="Brandify — voltar ao início">
-          <img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" />
+          <img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" width="134" height="150" />
           <span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span>
         </a>
         <nav className="bi-header-nav" aria-label="Navegação da página">
@@ -124,7 +124,7 @@ export default function InteractiveSites() {
                 <div className="bi-demo-bar"><i /><i /><i /></div>
                 <div className="bi-demo-logo">B<span>.</span></div>
                 <div className="bi-demo-text"><i /><i /></div>
-                <div className="bi-demo-action"><ArrowUpRight size={24} /></div>
+                <div className="bi-demo-action"><ArrowUpRight size={24} aria-hidden="true" /></div>
               </div>
             </div>
           </div>

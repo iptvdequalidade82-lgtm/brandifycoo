@@ -5,9 +5,9 @@ import { componentTagger } from "lovable-tagger";
 import { readFileSync } from "fs";
 import type { Plugin } from "vite";
 
-/** Pré-carrega as fontes do hero (H1 e texto de apoio) para o título não pular quando a fonte chega (CLS). */
+/** Pré-carrega as fontes do hero (marca, H1 em DM Sans 500 e texto de apoio) para o título não pular quando a fonte chega (CLS). */
 function brandifyFontPreload(): Plugin {
-  const wanted = [/^assets\/barlow-condensed-latin-800-normal-.*\.woff2$/, /^assets\/instrument-serif-latin-400-italic-.*\.woff2$/, /^assets\/dm-sans-latin-400-normal-.*\.woff2$/];
+  const wanted = [/^assets\/barlow-condensed-latin-800-normal-.*\.woff2$/, /^assets\/instrument-serif-latin-400-italic-.*\.woff2$/, /^assets\/dm-sans-latin-400-normal-.*\.woff2$/, /^assets\/dm-sans-latin-500-normal-.*\.woff2$/];
   return {
     name: "brandify-font-preload",
     apply: "build",
