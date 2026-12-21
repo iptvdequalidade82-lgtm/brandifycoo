@@ -1,11 +1,13 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import markPoster from "@/assets/fx/brandmark3d-poster.webp";
+import bgThumb from "@/assets/portfolio/brunagomes-desktop-720.webp";
 import { BrandMark3D, PillArrowButton } from "@/components/fx";
 import { generalContact, wa } from "./homeContact";
 import "./BrandifyV14.css";
 import "./BrandifyV15.css";
 import "./BrandifyV16.css";
+import "./BrandifyV18.css";
 
 const marqueeMessages = [
   "Presença com personalidade",
@@ -58,7 +60,7 @@ export default function BrandifyCreative() {
   const close = () => setOpen(false);
 
   return (
-    <div className="v14">
+    <div className="v14 v18">
       <main id="conteudo">
         <a href="#sobre" className="v14-skip">Ir para o conteúdo</a>
         <section id="inicio" className="v15-hero" aria-labelledby="v14-h1">
@@ -92,6 +94,11 @@ export default function BrandifyCreative() {
                 <p>Sites, landing pages e lojas virtuais com design de verdade.</p>
                 <PillArrowButton href={wa("hero")} data-wa="hero" variant="light" target="_blank" rel="noopener noreferrer">Começar um projeto</PillArrowButton>
               </div>
+              {/* Padrão BOUNCE: um print real pequeno à direita, menor que a marca. Leva ao case. */}
+              <a className="v15-case v18-herocase" href="#trabalhos" aria-label="Ver o case BG Store, loja virtual feita em parceria">
+                <img src={bgThumb} width={720} height={450} alt="" loading="lazy" decoding="async" />
+                <span>BG Store · Projeto em parceria</span>
+              </a>
             </div>
           </div>
         </section>

@@ -23,7 +23,7 @@ export default function Links() {
     <main className="blk" lang="pt-BR">
       <div className="blk-inner">
         <header className="blk-head">
-          {/* Marca provisória em DM Sans até a chegada do logo oficial. */}
+          {/* Marcação "brandify." em DM Sans (assinatura da marca). */}
           <p className="blk-brand">brandify<span aria-hidden="true">.</span></p>
           <h1 className="blk-title">Estúdio digital. Sites, lojas e vídeos com <em>acabamento.</em></h1>
         </header>

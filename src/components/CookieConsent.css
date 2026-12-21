@@ -62,6 +62,20 @@
   .bck-panel:not(.is-settings) .bck-legal{margin-top:4px;gap:0 14px;font-size:13px;}
   .bck-panel:not(.is-settings) .bck-legal a,.bck-panel:not(.is-settings) .bck-link{min-height:32px;font-size:13px;}
   body.bck-open{padding-bottom:var(--bck-h,0px);}
+  /* Com o banner aberto, a altura de tela dos heroes desconta o banner: o botão principal fica à vista. */
+  body.bck-open .bi-hero{min-height:min(880px,calc(100svh - 80px - var(--bck-h,0px)));}
+  body.bck-open .blk{min-height:calc(100svh - var(--bck-h,0px));}
+  /* Páginas de serviço: enquanto o banner está aberto, o botão do hero sobe para logo abaixo do título
+     (o desenho decorativo de /sites-interativos some) e o título fica um pouco menor. Fecha o banner, volta ao normal. */
+  body.bck-open .bseo-hero{padding-top:14px;}
+  body.bck-open .bseo-hero h1{font-size:clamp(40px,10.5vw,52px);}
+  body.bck-open .bseo-hero-bottom{margin-top:24px;gap:16px;}
+  body.bck-open .bseo-hero-bottom>a{order:-1;}
+  body.bck-open .bi-hero-object{display:none;}
+  body.bck-open .bi-hero-content{padding-top:32px;}
+  body.bck-open .bi-hero h1{font-size:clamp(40px,10.5vw,52px);}
+  body.bck-open .bi-hero-bottom{margin-top:24px;gap:16px;}
+  body.bck-open .bi-hero-bottom>a{order:-1;}
   /* Enquanto o banner está aberto, o botão flutuante não fica por baixo dele. */
   body.bck-open .bcv3-floating-contact{display:none;}
 }

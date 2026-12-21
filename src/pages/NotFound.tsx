@@ -16,7 +16,7 @@ export default function NotFound() {
   return (
     <main lang="pt-BR" style={{ minHeight: "100vh", background: "#000", color: "#f3f2ef", display: "grid", placeItems: "center", padding: "32px 20px", fontFamily: dmSans }}>
       <div style={{ width: "100%", maxWidth: "640px" }}>
-        {/* Marca provisória em DM Sans até a chegada do logo oficial. */}
+        {/* Marcação "brandify." em DM Sans (assinatura da marca). */}
         <a href="/" aria-label="Brandify — página inicial" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", color: "#f3f2ef", textDecoration: "none", fontFamily: dmSans, fontWeight: 800, fontSize: "28px", letterSpacing: "-.06em", lineHeight: 1, marginBottom: "48px" }}>
           brandify<span style={{ color: "#155dfc" }}>.</span>
         </a>

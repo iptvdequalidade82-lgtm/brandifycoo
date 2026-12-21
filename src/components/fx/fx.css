@@ -435,3 +435,85 @@
 @media (pointer: coarse) {
   .fx-pill[data-size="sm"] { min-height: 44px; }
 }
+
+/* ---------- v18: componentes do 21st.dev (Magic UI, MIT) adaptados ---------- */
+/* SpotlightCard (Magic Card): borda de 1px que acende perto do cursor + luz interna fraca. */
+.fx-spot {
+  --sx: -400px;
+  --sy: -400px;
+  --fx-spot-line: rgba(255, 255, 255, 0.12);
+  --fx-spot-hot: rgba(255, 255, 255, 0.55);
+  --fx-spot-fill: rgba(255, 255, 255, 0.06);
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--fx-spot-bg, #101010), var(--fx-spot-bg, #101010)) padding-box,
+    radial-gradient(260px circle at var(--sx) var(--sy), var(--fx-spot-hot), rgba(21, 93, 252, 0.45) 40%, var(--fx-spot-line) 70%) border-box;
+}
+.fx-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--sx) var(--sy), var(--fx-spot-fill), transparent 70%);
+}
+.fx-spot[data-tone="light"] {
+  --fx-spot-line: rgba(16, 16, 16, 0.1);
+  --fx-spot-hot: rgba(16, 16, 16, 0.35);
+  --fx-spot-fill: rgba(21, 93, 252, 0.05);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .fx-spot { --sx: -400px; --sy: -400px; }
+}
+
+/* ShineBorder: o fio de luz percorre a borda (máscara deixa só a borda). */
+.fx-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: var(--fx-shine-w, 1px);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  animation: fx-shine var(--fx-shine-d, 14s) linear infinite;
+  will-change: background-position;
+}
+@keyframes fx-shine {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-shine { animation: none; background-position: 50% 0%; } }
+
+/* DotPattern: um <pattern>, máscara nas bordas. A cor vem de `color`. */
+.fx-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.fx-dots--radial { -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%); }
+.fx-dots--top { -webkit-mask-image: linear-gradient(#000, transparent 85%); mask-image: linear-gradient(#000, transparent 85%); }
+
+/* WordReveal (Text Animate blurInUp / Blur Fade): palavra por palavra. */
+.fx-wr__w { display: inline-block; transition: opacity .6s ease, transform .7s cubic-bezier(.22, 1, .36, 1), filter .6s ease; transition-delay: calc(var(--i, 0) * 55ms); }
+.fx-wr[data-wr="pending"] .fx-wr__w { opacity: 0; transform: translateY(0.4em); filter: blur(8px); }
+@media (prefers-reduced-motion: reduce) { .fx-wr__w { transition: none; } }
+
+/* ShimmerRing (Shimmer Button): faísca que gira em volta da pílula, num anel de 2px. */
+.fx-shimmer { position: relative; display: inline-flex; padding: 2px; border-radius: 999px; overflow: hidden; isolation: isolate; background: var(--fx-shimmer-base, rgba(255, 255, 255, 0.18)); }
+.fx-shimmer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  z-index: -1;
+  background: conic-gradient(from 0deg, transparent 0 290deg, var(--fx-shimmer, #fff) 340deg, transparent 360deg);
+  transform: translate(-50%, -50%) rotate(0turn);
+  animation: fx-spin 3.6s linear infinite;
+}
+.fx-shimmer > .fx-pill { border: 0; }
+@keyframes fx-spin { to { transform: translate(-50%, -50%) rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .fx-shimmer::before { animation: none; opacity: 0; } }

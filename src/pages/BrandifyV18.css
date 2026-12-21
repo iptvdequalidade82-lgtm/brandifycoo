@@ -1,0 +1,202 @@
+/* Home v18 — hero BOUNCE da v15 + linguagem da v13 (vidro, 3D em CSS, flutuantes) + organização da v16.
+   Escopo .v18 (junto de .v14). Azul #155DFC só em CTA, detalhe e no bloco de contato. */
+.v18 { --muted: #55554f; --glass-text-dim: rgba(255, 255, 255, .74); }
+
+/* ---------- títulos: Barlow 800 em caixa alta + uma palavra em Instrument Serif itálico ---------- */
+.v18 .v18-head h2, .v18 .v14-contact h2 {
+  font: 800 clamp(44px, 5.6vw, 84px)/1 "Barlow Condensed", Impact, sans-serif;
+  text-transform: uppercase; letter-spacing: -0.005em; padding-top: 0.08em;
+}
+.v18 h2 em {
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
+  text-transform: none; letter-spacing: -0.01em; font-size: 1.06em;
+}
+.v18-head { max-width: 880px; margin-bottom: clamp(40px, 5vw, 64px); }
+.v18 .v18-lead { margin-top: 22px; max-width: 52ch; font-size: 18px; color: var(--muted); }
+.v14-dark .v18-lead, .v18-plans .v18-lead { color: var(--glass-text-dim); }
+.v18 .v18-action { margin-top: clamp(40px, 4vw, 56px); }
+
+/* Rótulo em pílula com ponto azul (o da v15) */
+.v18 .v18-label { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--paper); color: var(--ink); margin-bottom: 22px; }
+.v18-label::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); }
+.v14-white .v18-label { background: var(--paper); }
+.v18-work-section .v18-label, .v18-faq-section .v18-label { background: #fff; }
+.v14-dark .v18-label, .v18-plans .v18-label { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.v18 .v18-label-on-blue { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); margin-bottom: 0; }
+.v18-label-on-blue::before { background: #fff; }
+
+/* Entrada dos cartões: curta e uma vez só */
+.v18 .v14-reveal[data-reveal="pending"] { opacity: 0; transform: translateY(24px); }
+
+/* ---------- hero: cartão BG Store pequeno (padrão BOUNCE) ---------- */
+.v18 .v15-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+.v18 .v15-copy { grid-column: 1 / span 6; }
+.v18 .v18-herocase { grid-column: 9 / span 4; justify-self: end; width: min(320px, 100%); }
+.v18 .v18-herocase img { border: 3px solid rgba(255, 255, 255, .92); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .45); }
+
+/* ---------- Estúdio ---------- */
+.v18-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: 56px; align-items: center; }
+.v18-split-copy { grid-column: 1 / span 6; }
+.v18-split-copy .v18-head { margin-bottom: 0; }
+.v18 .v18-split-copy .v18-action { margin-top: 36px; }
+.v18-brandcard-wrap { grid-column: 8 / span 5; }
+.v18-brandcard { position: relative; aspect-ratio: 5 / 6; border-radius: 28px; background: #000; overflow: hidden; isolation: isolate; color: #fff; }
+.v18-brandcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 46%, rgba(21, 93, 252, .42), transparent 70%); }
+.v18-brandcard-dots { color: rgba(255, 255, 255, .2); }
+.v18-brandcard-mark { position: absolute; left: 50%; top: 46%; width: 40%; transform: translate(-50%, -50%); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .5)); }
+.v18 .v18-brandcard-sign { position: absolute; right: 7%; bottom: 6%; font: 700 22px/1 "DM Sans", sans-serif; letter-spacing: -0.04em; }
+.v18-brandcard-sign span { color: var(--blue); }
+
+/* ---------- Serviços ---------- */
+.v18-services { position: relative; isolation: isolate; }
+.v18-services .v14-wrap { position: relative; z-index: 1; }
+.v18-services-dots { color: rgba(255, 255, 255, .13); }
+.v18-services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+.v18-services-grid > li { display: flex; }
+.v18-service { --fx-spot-bg: #0c0c0c; border-radius: 24px; padding: var(--card-pad); display: flex; flex-direction: column; gap: 14px; width: 100%; min-height: 340px; }
+.v18-service-num { position: absolute; top: var(--card-pad); right: var(--card-pad); font: 600 14px/1 "DM Sans", sans-serif; color: #8fb0ff; }
+.v18 .v18-service-label { font-size: 14px; font-weight: 600; color: var(--glass-text-dim); }
+.v18 .v18-service h3 { font: 800 clamp(28px, 2.4vw, 36px)/1.02 "Barlow Condensed", sans-serif; text-transform: uppercase; padding-top: .06em; }
+.v18 .v18-service-text { color: var(--glass-text-dim); }
+.v18-service .v14-link { margin-top: auto; align-self: flex-start; }
+
+/* ---------- Trabalhos ---------- */
+.v18-work-section { background: var(--paper); }
+.v18-work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--col-gap); align-items: stretch; }
+.v18-case { border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+.v18-case-main { grid-column: 1 / span 8; background: #101010; color: #fff; }
+.v18-case-side { grid-column: 9 / span 4; background: #fff; color: var(--ink); }
+.v18-case-media { position: relative; padding: var(--card-pad) var(--card-pad) 0; }
+.v18-case-desktop img { border-radius: 14px 14px 0 0; width: 100%; }
+.v18-case-phone { position: absolute; right: 5%; bottom: -14%; width: 21%; z-index: 2; }
+.v18-case-info { padding: var(--card-pad); display: grid; gap: 12px; justify-items: start; margin-top: auto; position: relative; z-index: 1; }
+.v18-case-main .v18-case-info { background: #101010; border-top: 1px solid rgba(255, 255, 255, .1); padding-right: 30%; }
+.v18 .v18-case-kicker { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--glass-text-dim); }
+.v18-case-side .v18-case-kicker { color: var(--muted); }
+.v18 .v18-case h3 { font: 800 clamp(40px, 4.6vw, 72px)/0.98 "Barlow Condensed", sans-serif; text-transform: uppercase; padding-top: .06em; }
+.v18 .v18-case-side h3 { font-size: clamp(32px, 2.8vw, 44px); }
+.v18 .v18-case-main .v18-case-info > p:not(.v18-case-kicker) { color: var(--glass-text-dim); max-width: 44ch; }
+.v18-case-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 2px; margin-top: 4px; }
+.v18-case-link:hover { color: #8fb0ff; }
+.v18-case-side .v18-case-link:hover { color: var(--blue); }
+.v18-case-side .v18-case-media { flex: 1; display: flex; align-items: center; justify-content: center; background: radial-gradient(70% 60% at 50% 55%, #e9e7e2, #fff 75%); }
+.v18-case-phone3d { width: min(100%, 340px); flex: 0 0 auto; }
+
+/* ---------- Processo ---------- */
+.v18-process { background: #fff; position: relative; isolation: isolate; }
+.v18-process .v14-wrap { position: relative; z-index: 1; }
+.v18-process-dots { color: rgba(16, 16, 16, .16); }
+.v18-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); }
+.v18-steps > li { display: flex; }
+.v18-step { width: 100%; padding: 28px; display: grid; gap: 12px; align-content: start; }
+.v18 .v18-step-num { font: 800 56px/0.9 "Barlow Condensed", sans-serif; color: var(--ink); padding-top: .06em; }
+.v18 .v18-step h3 { font: 700 24px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.v18 .v18-step p { color: var(--muted); }
+
+/* ---------- Pacotes: vidro sobre preto ---------- */
+.v18-plans { position: relative; isolation: isolate; background: #000; color: #fff; overflow: hidden; }
+.v18-plans .v14-wrap { position: relative; z-index: 1; }
+.v18-plans-glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(55% 45% at 30% 58%, rgba(21, 93, 252, .34), transparent 70%), radial-gradient(40% 35% at 85% 30%, rgba(21, 93, 252, .12), transparent 70%); }
+.v18-plans-mark { position: absolute; right: -6%; top: 6%; width: min(520px, 46vw); opacity: .06; z-index: -1; pointer-events: none; }
+.v18-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+.v18-plan-grid > li { display: flex; }
+.v18-plan { width: 100%; padding: var(--card-pad); display: flex; flex-direction: column; gap: 12px; }
+.v18 .v18-plan-kind { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--glass-text-dim); }
+.v18 .v18-plans h3 { font: 800 clamp(32px, 2.6vw, 40px)/1 "Barlow Condensed", sans-serif; text-transform: uppercase; padding-top: .06em; }
+.v18-plans h3 span { color: #fff; }
+.v18 .v18-plan-audience { font-weight: 600; }
+.v18 .v18-plans ul ul, .v18 .v18-plan ul, .v18 .v18-base ul { display: grid; gap: 10px; margin: 8px 0 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 15px; color: rgba(255, 255, 255, .86); }
+.v18-plans li li { display: flex; gap: 10px; align-items: flex-start; }
+.v18-plans li li svg { flex-shrink: 0; margin-top: 4px; color: #8fb0ff; }
+.v18-plan-cta { margin-top: auto; align-self: flex-start; }
+.v18-base-li { grid-column: 1 / -1; }
+.v18-base { position: relative; width: 100%; border-radius: 24px; background: #0a0a0a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); padding: var(--card-pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); row-gap: 24px; align-items: start; }
+.v18-base-copy { display: grid; gap: 12px; justify-items: start; }
+.v18 .v18-base-intro { color: var(--glass-text-dim); max-width: 44ch; }
+.v18 .v18-base ul { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.v18-base-cta { grid-column: 1; grid-row: 2; justify-self: start; align-self: end; }
+.v18 .v18-note { margin-top: 28px; font-size: 14px; color: var(--glass-text-dim); }
+.v18-note a { display: inline-flex; align-items: center; gap: 4px; color: #fff; font-weight: 600; border-bottom: 1px solid currentColor; margin-left: 6px; }
+
+/* ---------- Dúvidas: accordion com altura animada ---------- */
+.v18-faq-section { background: var(--paper); }
+.v18-faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; }
+.v18-faq-side { grid-column: 1 / span 4; position: sticky; top: 110px; }
+.v18-faq-side .v18-head { margin-bottom: 0; }
+.v18 .v18-faq-side .v18-action { margin-top: 32px; }
+.v18-faq-list { grid-column: 6 / span 7; display: grid; gap: 10px; }
+.v18-faq-item { background: #fff; border-radius: 18px; border: 1px solid rgba(16, 16, 16, .08); transition: background .3s ease, border-color .3s ease; }
+.v18-faq-item.is-open { border-color: rgba(16, 16, 16, .18); }
+.v18 .v18-faq-item h3 { font: 500 18px/1.4 "DM Sans", sans-serif; letter-spacing: 0; }
+.v18-faq-item button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 18px 18px 24px; text-align: left; border-radius: 18px; }
+.v18-faq-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(16, 16, 16, .16); transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .3s ease, color .3s ease; }
+.v18-faq-item.is-open .v18-faq-icon { transform: rotate(45deg); background: var(--ink); color: #fff; border-color: var(--ink); }
+.v18-faq-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .35s; }
+.v18-faq-item.is-open .v18-faq-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+.v18-faq-inner { overflow: hidden; min-height: 0; }
+.v18 .v18-faq-inner p { padding: 0 64px 22px 24px; color: var(--muted); }
+.v18-faq-inner .v14-link { color: var(--ink); margin-left: 4px; }
+@media (prefers-reduced-motion: reduce) { .v18-faq-panel, .v18-faq-item.is-open .v18-faq-panel { transition: none; } }
+
+/* ---------- Contato: bloco azul com vidro ---------- */
+.v18 .v18-contact { display: grid; position: relative; isolation: isolate; overflow: hidden; }
+.v18 .v18-contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 60% at 85% 50%, rgba(255, 255, 255, .16), transparent 70%); }
+.v18 .v14-contact-copy { grid-column: 1 / span 7; gap: 22px; }
+.v18 .v14-contact h2 { color: #fff; }
+.v18-contact-art { grid-column: 9 / span 4; position: relative; aspect-ratio: 1; width: min(360px, 100%); justify-self: center; }
+.v18-contact-glass { position: absolute; inset: 14%; display: grid; place-items: center; }
+.v18-contact-glass img { width: 46%; }
+
+/* ---------- TABLET ---------- */
+@media (max-width: 1024px) {
+  .v18 .v15-copy { grid-column: 1 / span 7; }
+  .v18-split-copy, .v18-brandcard-wrap { grid-column: 1 / -1; }
+  .v18-brandcard-wrap { max-width: 560px; }
+  .v18-services-grid, .v18-plan-grid { grid-template-columns: 1fr; }
+  .v18-service { min-height: 0; }
+  .v18-case-main, .v18-case-side { grid-column: 1 / -1; }
+  .v18-case-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .v18-case-side .v18-case-media { height: 100%; padding-bottom: var(--card-pad); }
+  .v18-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v18 .v18-base { display: flex; flex-direction: column; gap: 14px; }
+  .v18 .v18-base ul { margin: 8px 0 24px; }
+  .v18-base-cta { align-self: flex-start; }
+  .v18-faq-side, .v18-faq-list { grid-column: 1 / -1; }
+  .v18-faq-side { position: static; margin-bottom: 40px; }
+  .v18 .v14-contact-copy { grid-column: 1 / -1; }
+  .v18-contact-art { grid-column: 1 / -1; margin-top: 40px; width: min(300px, 80%); }
+}
+
+/* ---------- CELULAR ---------- */
+@media (max-width: 760px) {
+  .v18 .v18-head h2, .v18 .v14-contact h2 { font-size: clamp(40px, 11.5vw, 56px); }
+  .v18 .v18-lead { font-size: 16px; }
+  .v18 .v15-foot { display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
+  /* No celular o hero fica só com a marca, a frase e o botão: o case BG Store aparece logo abaixo, em Trabalhos. */
+  .v18 .v18-herocase { display: none; }
+  .v18-brandcard { aspect-ratio: 1; }
+  .v18-case-phone { width: 26%; bottom: -10%; right: 4%; }
+  .v18-case-main .v18-case-info { padding-right: var(--card-pad); padding-top: calc(var(--card-pad) + 6%); }
+  .v18-case-side { display: flex; align-items: stretch; }
+  .v18-case-phone3d { width: min(100%, 230px); }
+  .v18-steps { grid-template-columns: 1fr; }
+  .v18 .v18-faq-inner p { padding: 0 20px 20px; }
+  .v18-faq-item button { padding: 16px 14px 16px 20px; }
+  .v18-contact-art { width: min(280px, 84%); }
+  .v18 .v18-contact-chip:nth-of-type(2) { left: 0 !important; top: 4% !important; }
+  .v18 .v18-contact-chip:nth-of-type(3) { right: 0 !important; left: auto !important; top: auto !important; bottom: 0 !important; }
+  .v18 .v18-contact-chip:nth-of-type(4) { left: 0 !important; bottom: 16% !important; }
+}
+
+/* Link "Ir para o conteúdo": só aparece com foco de teclado (não depois de um clique no banner de cookies). */
+.v18 .v14-skip:focus:not(:focus-visible) { top: -100px; }
+
+/* Banner de cookies aberto no celular: o hero encolhe o respiro para o "Começar um projeto" ficar acima do banner
+   (--bck-h vem do CookieConsent). Só em telas baixas; a 360x800 o botão já fica livre. */
+@media (max-width: 560px) and (max-height: 760px) {
+  body.bck-open .v18 .v15-brand { margin-top: 12px; }
+  body.bck-open .v18 .v15-foot { margin-top: calc(18vw - 8px) !important; gap: 20px; }
+  body.bck-open .v18 .v15-copy { gap: 12px; }
+  body.bck-open .v18 .v15-copy h1 { font-size: 26px; }
+  body.bck-open .v18 .v15-copy p { font-size: 15px; margin-bottom: 0; }
+}
