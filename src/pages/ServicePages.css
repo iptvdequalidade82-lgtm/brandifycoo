@@ -79,5 +79,13 @@
  .bseo-process li p{font-size:13px;}
  .bseo-qa h3{font-size:16px;}
  .bseo-other{flex-direction:column;gap:18px;margin-top:63px;}
+ /* .bcv3 h1/h2/h3 (BrandifyCreative.css, carregado depois) zerava a entrelinha (.91) e a margem destes títulos:
+    o acento (À, Í, Á) encostava na linha de cima e o botão/lista colava no título. Reaplica os valores já definidos acima. */
+ .bseo-page.bcv3 h1,.bseo-page.bcv3 h2,.bseo-page.bcv3 h3{line-height:1.04;}
+ .bseo-page.bcv3 .bseo-hero h1{line-height:1.08;}
+ .bseo-page.bcv3 .bseo-about h2,.bseo-page.bcv3 .bseo-delivery h2,.bseo-page.bcv3 .bseo-process h2,.bseo-page.bcv3 .bseo-faq h2,.bseo-page.bcv3 .bseo-contact h2{line-height:1.14;}
+ .bseo-page.bcv3 .bseo-process h2{margin-bottom:65px;}
+ .bseo-page.bcv3 .bseo-contact h2{margin-bottom:45px;}
+ .bseo-page.bcv3 .bseo-qa h3{line-height:1.35;}
 }
 @media(prefers-reduced-motion:reduce){.bseo-button{transition:none;}}
