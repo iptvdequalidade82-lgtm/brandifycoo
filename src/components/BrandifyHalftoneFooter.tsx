@@ -38,7 +38,7 @@ export const brandifyFooterColumns: FooterColumn[] = [
 export const brandifyFooterOptions = {
   wordmark: "brandify",
   label: "BRANDIFY",
-  meta: "JACAREZINHO · PARANÁ · ©" + new Date().getFullYear(),
+  meta: "ATENDEMOS JACAREZINHO E O NORTE PIONEIRO DO PARANÁ · ©" + new Date().getFullYear(),
   columns: brandifyFooterColumns,
   backToTop: true,
   backToTopLabel: "VOLTAR AO TOPO ↑",

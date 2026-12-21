@@ -83,7 +83,7 @@ const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
 // Padrões neutros com os contatos oficiais da Brandify. O rodapé real usa BrandifyHalftoneFooter, que passa as próprias colunas.
 export const DEFAULT_COLUMNS: FooterColumn[] = [
   { title: "Estúdio", links: [{ label: "Sobre", href: "/#sobre" }, { label: "Processo", href: "/#processo" }, { label: "Pacotes", href: "/#pacotes" }] },
-  { title: "Contato", links: [{ label: "brandifycoo@gmail.com", href: "mailto:brandifycoo@gmail.com" }, { label: "+55 43 9106-5129", href: whatsappPlain }] },
+  { title: "Contato", links: [{ label: "brandifycoo@gmail.com", href: "mailto:brandifycoo@gmail.com" }, { label: "+55 43 99106-5129", href: whatsappPlain }] },
 ]
 
 const SANS_STACK = '"Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'
