@@ -22,6 +22,12 @@
     "type": "service",
     "serviceType": "Criação de lojas virtuais"
   },
+  "/manutencao-de-sites": {
+    "title": "Manutenção de Site e Perfil no Google | Brandify",
+    "description": "Brandify Base: cuidado mensal do site e do perfil no Google. Fotos, textos, horários, feriados, resposta às avaliações e relatório curto.",
+    "type": "service",
+    "serviceType": "Manutenção mensal de site e do Perfil da Empresa no Google"
+  },
   "/privacidade": {
     "title": "Política de Privacidade | Brandify",
     "description": "Saiba quais dados pessoais a Brandify trata, as finalidades, seus direitos e como entrar em contato sobre privacidade.",

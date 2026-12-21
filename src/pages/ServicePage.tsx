@@ -3,7 +3,7 @@ import BrandifyHalftoneFooter from "@/components/BrandifyHalftoneFooter";
 import "./BrandifyCreative.css";
 import "./ServicePages.css";
 
-type ServiceKey = "institucionais" | "landing" | "lojas";
+type ServiceKey = "institucionais" | "landing" | "lojas" | "base";
 type ServiceContent = {
   label: string;
   heading: string;
@@ -104,12 +104,42 @@ const services: Record<ServiceKey, ServiceContent> = {
     ],
     message: "Olá! Quero conversar sobre a construção de uma loja virtual com a Brandify.",
   },
+  base: {
+    label: "BRANDIFY BASE · MENSAL",
+    heading: "O SITE NO AR É O COMEÇO.",
+    lead: "A Brandify Base é o cuidado mensal do seu site e do seu perfil no Google. Nós mantemos a informação certa nos dois lugares.",
+    summary: "Depois que o site está no ar, ele precisa acompanhar o negócio: foto nova, serviço novo, horário que mudou, feriado chegando.",
+    valueTitle: "A INFORMAÇÃO CERTA, TODO MÊS.",
+    value: "Na Base, nós cuidamos disso por você. Atualizamos o site, mantemos o perfil no Google em dia, respondemos às avaliações e mandamos um relatório curto do que foi feito no mês.",
+    deliverables: [
+      "Atualização de fotos, textos e horários no site.",
+      "Horário de feriado e horários especiais no perfil do Google.",
+      "Fotos e informações do perfil no Google em dia.",
+      "Resposta às avaliações do Google.",
+      "Relatório mensal curto com o que foi feito.",
+    ],
+    scopeTitle: "O QUE FICA COMBINADO ANTES",
+    scope: "O volume de atualizações do mês, os acessos ao site e ao perfil no Google e a forma de envio do relatório ficam definidos na proposta. Domínio, hospedagem e plataformas continuam à parte. Não prometemos posição no Google, nota nas avaliações nem número de clientes.",
+    steps: [
+      ["Conversa", "Entendemos o negócio e o que muda com frequência nele."],
+      ["Acessos", "Organizamos o acesso ao site e ao perfil no Google."],
+      ["Rotina do mês", "Fazemos as atualizações e respondemos às avaliações."],
+      ["Relatório", "Mandamos um resumo curto do que foi feito."],
+    ],
+    faqs: [
+      ["Preciso ter um site feito pela Brandify?", "Não necessariamente. Avaliamos o site e o perfil no Google antes de propor a Base."],
+      ["Vocês respondem a todas as avaliações?", "Respondemos às avaliações do perfil no Google, no tom combinado com você. Casos sensíveis são alinhados antes da resposta."],
+      ["A Base garante mais clientes ou posição no Google?", "Não. A Base mantém site e perfil corretos e atualizados. O resultado depende de muitos fatores além disso."],
+    ],
+    message: "Oi! Quero saber da Brandify Base.",
+  },
 };
 
 const crossLinks: { key: ServiceKey; label: string; href: string }[] = [
   { key: "institucionais", label: "Sites institucionais", href: "/sites-institucionais" },
   { key: "landing", label: "Landing pages", href: "/landing-pages" },
   { key: "lojas", label: "Lojas virtuais", href: "/lojas-virtuais" },
+  { key: "base", label: "Brandify Base (mensal)", href: "/manutencao-de-sites" },
 ];
 
 export default function ServicePage({ service }: { service: ServiceKey }) {
