@@ -52,3 +52,19 @@
   .v15-foot { margin-top: 24vw !important; }
 }
 .v14-dark .v14-head p:not(.v16-label) { color: rgba(255, 255, 255, .72); }
+
+/* v17 — Brandify Base: 4º pacote, mensal, "depois do site no ar". Cartão preto na largura toda,
+   abaixo dos três projetos. Mesmo raio, padding e lista dos outros pacotes. Sem preço no site. */
+.v14 .v14-white .v14-plan.v17-base { grid-column: 1 / -1; background: var(--black); border-color: transparent; color: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); row-gap: 24px; align-items: start; }
+.v17-base-copy { display: grid; gap: 14px; justify-items: start; }
+.v17-base h3 { color: #fff; }
+.v14 .v17-base-kicker { font-size: var(--t-small); font-weight: 600; color: rgba(255, 255, 255, .7) !important; }
+.v14 .v17-base p:not(.v14-plan-audience):not(.v17-base-kicker) { color: rgba(255, 255, 255, .72); max-width: 44ch; }
+.v14 .v14-white .v17-base ul { grid-column: 2; grid-row: 1 / span 2; margin: 0; border-color: rgba(255, 255, 255, .16); }
+.v14 .v17-base li svg { color: #fff; }
+.v14 .v17-base .v14-plan-cta { grid-column: 1; grid-row: 2; margin-top: 8px; justify-self: start; }
+@media (max-width: 1024px) {
+  .v14 .v14-white .v14-plan.v17-base { display: flex; flex-direction: column; gap: 14px; }
+  .v14 .v14-white .v17-base ul { margin: 8px 0 24px; }
+  .v14 .v17-base .v14-plan-cta { margin-top: auto; }
+}

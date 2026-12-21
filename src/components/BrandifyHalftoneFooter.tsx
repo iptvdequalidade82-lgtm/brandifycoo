@@ -13,6 +13,7 @@ export const brandifyFooterColumns: FooterColumn[] = [
       { label: "Sites institucionais", href: "/sites-institucionais" },
       { label: "Landing pages", href: "/landing-pages" },
       { label: "Lojas virtuais", href: "/lojas-virtuais" },
+      { label: "Brandify Base (mensal)", href: "/manutencao-de-sites" },
       { label: "Pacotes", href: "/#pacotes" },
     ],
   },

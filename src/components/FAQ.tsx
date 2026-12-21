@@ -13,7 +13,7 @@ const faqs = [
   { q: "O site fica responsivo para celular?", a: "Sim! Todos os nossos sites são 100% responsivos e otimizados para qualquer dispositivo — celular, tablet e desktop." },
   { q: "Preciso fornecer o conteúdo do site?", a: "Sim, o cliente precisa fornecer o conteúdo do site (textos, imagens, etc.). Caso precise de ajuda, indicamos parceiros especializados em criação de textos, banners e outros materiais." },
   { q: "A hospedagem e o domínio estão inclusos?", a: "Hospedagem e domínio são cobrados separadamente. A hospedagem custa R$ 240,00 no 1º ano (inclui instalação) e R$ 120,00/ano a partir do 2º ano. O domínio a partir de R$ 40,00/ano." },
-  { q: "Vocês fazem manutenção após a entrega?", a: "Sim! Todos os planos incluem 1 hora de manutenção mensal gratuita, em qualquer dia que conseguir agendar. Caso exceda 1 hora, é cobrado R$ 200,00 por hora adicional." },
+  { q: "Vocês fazem manutenção após a entrega?", a: "Sim. Os ajustes logo após a entrega seguem o escopo contratado. A manutenção contínua é feita pela Brandify Base, nosso pacote mensal de cuidado do site e do perfil no Google." },
 ];
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };

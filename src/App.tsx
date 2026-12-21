@@ -70,6 +70,7 @@ const App = () => (
             <Route path="/sites-institucionais" element={<ServicePage service="institucionais" />} />
             <Route path="/landing-pages" element={<ServicePage service="landing" />} />
             <Route path="/lojas-virtuais" element={<ServicePage service="lojas" />} />
+            <Route path="/manutencao-de-sites" element={<ServicePage service="base" />} />
             <Route path="/sites-interativos" element={<InteractiveSites />} />
             <Route path="/links" element={<Links />} />
             <Route path="/privacidade" element={<Privacidade />} />
