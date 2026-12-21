@@ -25,10 +25,10 @@ function brandifySitemap(): Plugin {
     name: "brandify-sitemap",
     apply: "build",
     generateBundle() {
-      const pages = JSON.parse(readFileSync(path.resolve(__dirname, "src/data/seo-pages.json"), "utf8")) as Record<string, unknown>;
+      const pages = JSON.parse(readFileSync(path.resolve(__dirname, "src/data/seo-pages.json"), "utf8")) as Record<string, { index?: boolean }>;
       const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        Object.keys(pages).map((route) => "  <url><loc>" + origin + route + "</loc></url>").join("\n") +
+        Object.keys(pages).filter((route) => pages[route].index !== false).map((route) => "  <url><loc>" + origin + route + "</loc></url>").join("\n") +
         "\n</urlset>\n";
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: xml });
     },

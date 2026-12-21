@@ -8,44 +8,52 @@
     "title": "Sites Institucionais para Empresas | Brandify",
     "description": "Criação de sites institucionais com identidade visual, navegação clara e experiência responsiva. Conheça o serviço e solicite sua proposta.",
     "type": "service",
-    "serviceType": "Criação de sites institucionais"
+    "serviceType": "Criação de sites institucionais",
+    "breadcrumb": "Sites institucionais"
   },
   "/landing-pages": {
     "title": "Criação de Landing Pages | Brandify",
     "description": "Landing pages com design personalizado, proposta clara e chamadas para contato. Entenda como funciona o projeto e converse com a Brandify.",
     "type": "service",
-    "serviceType": "Criação de landing pages"
+    "serviceType": "Criação de landing pages",
+    "breadcrumb": "Landing pages"
   },
   "/lojas-virtuais": {
     "title": "Criação de Lojas Virtuais | Brandify",
     "description": "Construção de lojas virtuais com identidade própria: vitrine, páginas de produto e compra. Escopo e proposta definidos por projeto.",
     "type": "service",
-    "serviceType": "Criação de lojas virtuais"
+    "serviceType": "Criação de lojas virtuais",
+    "breadcrumb": "Lojas virtuais"
   },
   "/privacidade": {
     "title": "Política de Privacidade | Brandify",
     "description": "Saiba quais dados pessoais a Brandify trata, as finalidades, seus direitos e como entrar em contato sobre privacidade.",
-    "type": "legal"
+    "type": "legal",
+    "breadcrumb": "Política de privacidade"
   },
   "/termos": {
     "title": "Termos de Uso | Brandify",
     "description": "Consulte os termos de uso do site da Brandify e as informações gerais sobre propostas, conteúdo e serviços.",
-    "type": "legal"
+    "type": "legal",
+    "breadcrumb": "Termos de uso"
   },
   "/cookies": {
     "title": "Cookies e Preferências | Brandify",
     "description": "Veja como a Brandify utiliza cookies, conheça os recursos opcionais de medição publicitária e altere suas preferências.",
-    "type": "legal"
+    "type": "legal",
+    "breadcrumb": "Cookies e preferências"
   },
   "/sites-interativos": {
     "title": "Sites Interativos 2D, 3D e Motion | Brandify",
     "description": "Sites interativos com animações 2D, elementos 3D, motion design e experiências de scroll. Conheça a criação de sites personalizados da Brandify.",
     "type": "service",
-    "serviceType": "Criação de sites interativos com animações 2D, elementos 3D e motion design"
+    "serviceType": "Criação de sites interativos com animações 2D, elementos 3D e motion design",
+    "breadcrumb": "Sites interativos"
   },
   "/links": {
     "title": "Links | Brandify",
     "description": "Estúdio digital. Sites, lojas e vídeos com acabamento. Fale com a Brandify no WhatsApp, veja o site, os pacotes e o Instagram.",
-    "type": "website"
+    "type": "website",
+    "index": false
   }
 }

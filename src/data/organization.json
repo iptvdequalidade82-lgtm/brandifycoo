@@ -1,14 +1,30 @@
 {
   "name": "Brandify",
-  "description": "Estúdio de criação de sites institucionais, landing pages e lojas virtuais.",
+  "description": "Estúdio digital em Jacarezinho-PR. Criação de sites institucionais, landing pages e lojas virtuais.",
   "email": "brandifycoo@gmail.com",
   "telephone": "+5543991065129",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://brandifycoo.com.br/brandify-logo-512.png",
+    "width": 512,
+    "height": 512
+  },
+  "image": "https://brandifycoo.com.br/og-brandify.jpg",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Jacarezinho",
     "addressRegion": "PR",
     "addressCountry": "BR"
   },
-  "areaServed": { "@type": "Country", "name": "Brasil" },
-  "sameAs": ["https://www.instagram.com/brandifycoo"]
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Norte Pioneiro do Paraná",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "Paraná"
+    }
+  },
+  "sameAs": [
+    "https://www.instagram.com/brandifycoo"
+  ]
 }
