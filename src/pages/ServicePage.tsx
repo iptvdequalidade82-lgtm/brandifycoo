@@ -151,7 +151,7 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
       <header className="bcv3-header">
         <a className="bcv3-skip" href="#conteudo">Ir para o conteúdo</a>
         <a href="/" aria-label="Brandify — página inicial" className="bcv3-brand">
-          <img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" />
+          <img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" width="134" height="150" />
           <span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span>
         </a>
         <nav className="bseo-nav" aria-label="Navegação de serviços">

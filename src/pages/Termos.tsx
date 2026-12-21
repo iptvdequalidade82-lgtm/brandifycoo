@@ -6,8 +6,8 @@ export default function Termos() {
   return (
     <div className="bcv3 bcv3-legal">
       <header className="bcv3-header">
-        <a href="/" aria-label="Brandify — voltar ao início" className="bcv3-brand"><img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" /><span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span></a>
-        <a href="/" className="bcv3-header-cta"><ArrowLeft size={16} /> VOLTAR AO SITE</a>
+        <a href="/" aria-label="Brandify — voltar ao início" className="bcv3-brand"><img className="bcv3-brand-logo" src="/brandify-mark-black.svg" alt="" width="134" height="150" /><span className="bcv3-brand-word">brandify<span className="bcv3-brand-dot">.</span></span></a>
+        <a href="/" className="bcv3-header-cta"><ArrowLeft size={16} aria-hidden="true" /> VOLTAR AO SITE</a>
       </header>
       <main id="conteudo" className="bcv3-legal-main">
         <div className="bcv3-container">
@@ -26,7 +26,7 @@ export default function Termos() {
               <section><h2>Contato e privacidade</h2><p>Solicitações podem ser enviadas a <a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a>. Consulte nossa <a href="/privacidade">Política de Privacidade</a> e a <a href="/cookies">Política de cookies</a>. Para mudar a sua escolha, use as <a href="#preferencias-cookies">Preferências de cookies</a>.</p></section>
             </div>
           </div>
-          <div className="bcv3-legal-back"><a href="/">VOLTAR À BRANDIFY <ArrowUpRight size={20} /></a></div>
+          <div className="bcv3-legal-back"><a href="/">VOLTAR À BRANDIFY <ArrowUpRight size={20} aria-hidden="true" /></a></div>
         </div>
       </main>
     </div>
