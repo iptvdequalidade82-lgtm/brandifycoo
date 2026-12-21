@@ -1,0 +1,17 @@
+[
+  "/admin",
+  "/admin/login",
+  "/admin/projetos",
+  "/admin/agenda",
+  "/admin/leads",
+  "/admin/contabilidade",
+  "/admin/previas",
+  "/admin/conteudo",
+  "/admin/ias",
+  "/admin/logs",
+  "/auth",
+  "/dashboard",
+  "/preview-site",
+  "/preview-loja",
+  "/pagamento-sucesso"
+]
