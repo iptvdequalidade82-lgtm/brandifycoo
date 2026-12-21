@@ -12,11 +12,11 @@ export default function Termos() {
         <div className="bcv3-container">
           <p className="bcv3-legal-kicker">INFORMAÇÕES DO SITE</p>
           <h1>TERMOS<br /><em>DE USO.</em></h1>
-          <p className="bcv3-legal-updated">Atualização de 20 de dezembro de 2026.</p>
+          <p className="bcv3-legal-updated">Atualização de 21 de dezembro de 2026.</p>
           <div className="bcv3-legal-grid">
             <aside>LEIA ANTES DE SOLICITAR UMA PROPOSTA</aside>
             <div>
-              <section><h2>Quem somos</h2><p>Este site é da Brandify, estúdio digital formado por dois sócios, em Jacarezinho, Paraná. Contato: <a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a> · WhatsApp <a href="https://wa.me/5543991065129" target="_blank" rel="noopener noreferrer">+55 43 9106-5129</a>.</p></section>
+              <section><h2>Quem somos</h2><p>Este site é da Brandify, estúdio digital formado por dois sócios. Controlador: Brandify — estúdio digital, Jacarezinho-PR — contato:<a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a> · WhatsApp <a href="https://wa.me/5543991065129" target="_blank" rel="noopener noreferrer">+55 43 9106-5129</a>.</p></section>
               <section><h2>Sobre o conteúdo</h2><p>Este site apresenta a Brandify e os serviços de criação de sites, landing pages e lojas virtuais. Os exemplos e descrições são institucionais e não substituem uma proposta com o escopo acordado.</p></section>
               <section><h2>Orçamentos e contratação</h2><p>O contato inicial é um pedido de informações, não uma contratação automática. Valores totais, custos de domínio, hospedagem, plataformas, materiais, condições de pagamento, revisões, garantias legais e prazo devem ser informados de maneira clara na proposta e no contrato aplicável.</p><p>Valores e escopo são definidos em proposta, por projeto, depois que entendemos o que você precisa.</p></section>
               <section><h2>Conteúdo e direitos autorais</h2><p>Textos, imagens e elementos de identidade visual estão sujeitos à legislação de direitos autorais e às respectivas licenças. A utilização comercial depende das autorizações pertinentes. Materiais de terceiros são apresentados apenas conforme as permissões cabíveis.</p></section>

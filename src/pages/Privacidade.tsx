@@ -19,14 +19,14 @@ export default function Privacidade() {
         <div className="bcv3-container">
           <p className="bcv3-legal-kicker">PRIVACIDADE</p>
           <h1>SEUS DADOS.<br /><em>SEUS DIREITOS.</em></h1>
-          <p className="bcv3-legal-updated">Política de Privacidade — versão 2, atualizada em 20 de dezembro de 2026.</p>
+          <p className="bcv3-legal-updated">Política de Privacidade — versão 2, atualizada em 21 de dezembro de 2026.</p>
           <div className="bcv3-legal-grid">
             <aside>COMO TRATAMOS INFORMAÇÕES NA BRANDIFY</aside>
             <div>
               <section>
                 <h2>Quem somos</h2>
                 <p>A Brandify é um estúdio digital de Jacarezinho, Paraná, formado por dois sócios. Nesta política, “nós” somos a Brandify, responsável pelas informações recebidas neste site e nas conversas comerciais.</p>
-                <p>Contato: <a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a> · WhatsApp <a href="https://wa.me/5543991065129" target="_blank" rel="noopener noreferrer">+55 43 9106-5129</a>.</p>
+                <p>Controlador: Brandify — estúdio digital, Jacarezinho-PR — contato: <a href="mailto:brandifycoo@gmail.com">brandifycoo@gmail.com</a> · WhatsApp <a href="https://wa.me/5543991065129" target="_blank" rel="noopener noreferrer">+55 43 9106-5129</a>.</p>
               </section>
               <section>
                 <h2>Canal de privacidade</h2>
@@ -98,7 +98,7 @@ export default function Privacidade() {
                   <li>revogação do consentimento — para cookies, use as <a href="#preferencias-cookies">Preferências de cookies</a>;</li>
                   <li>oposição a um tratamento que você considere irregular.</li>
                 </ul>
-                <p>Como pedir: escreva para <a href="mailto:brandifycoo@gmail.com?subject=Privacidade">brandifycoo@gmail.com</a> com o assunto “Privacidade”. Para proteger você, podemos pedir uma confirmação de identidade proporcional ao pedido. Respondemos em até 15 dias. Se não ficar satisfeito, você também pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">gov.br/anpd</a>.</p>
+                <p>Como pedir (LGPD, art. 18): escreva para <a href="mailto:brandifycoo@gmail.com?subject=Privacidade">brandifycoo@gmail.com</a> com o assunto “Privacidade”. Para proteger você, podemos pedir uma confirmação de identidade proporcional ao pedido. Respondemos em até 15 dias. Se não ficar satisfeito, você também pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">gov.br/anpd</a>.</p>
               </section>
               <section>
                 <h2>Segurança</h2>

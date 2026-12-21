@@ -13,7 +13,7 @@ export default function Cookies() {
         <div className="bcv3-container">
           <p className="bcv3-legal-kicker">COOKIES</p>
           <h1>COOKIES<br /><em>E PREFERÊNCIAS.</em></h1>
-          <p className="bcv3-legal-updated">Política de cookies — versão 2, atualizada em 20 de dezembro de 2026.</p>
+          <p className="bcv3-legal-updated">Política de cookies — versão 2, atualizada em 21 de dezembro de 2026.</p>
           <div className="bcv3-legal-grid">
             <aside>VOCÊ ESCOLHE O QUE FICA LIGADO</aside>
             <div>

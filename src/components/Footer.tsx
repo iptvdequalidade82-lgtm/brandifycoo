@@ -146,7 +146,7 @@ export default function Footer() {
             </span>
             <span className="hidden sm:inline text-white/15">·</span>
             <span className="text-[10px] text-white/20">
-              CNPJ: 00.000.000/0001-00
+              Brandify — estúdio digital, Jacarezinho-PR — contato: brandifycoo@gmail.com
             </span>
           </div>
           <div className="flex gap-3">
