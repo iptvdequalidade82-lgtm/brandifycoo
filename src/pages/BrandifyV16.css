@@ -52,3 +52,10 @@
   .v15-foot { margin-top: 24vw !important; }
 }
 .v14-dark .v14-head p:not(.v16-label) { color: rgba(255, 255, 255, .72); }
+
+/* Toque no celular: links de texto ("Saiba mais", "Pedir proposta") ganham área de toque de 44px
+   por uma camada invisível; o desenho do link não muda. */
+@media (pointer: coarse) {
+  .v14 .v14-link { position: relative; }
+  .v14 .v14-link::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
+}

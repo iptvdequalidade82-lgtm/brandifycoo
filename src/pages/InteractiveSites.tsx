@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import { useState } from "react";
 import { ArrowUpRight, ArrowRight, MousePointer2 } from "lucide-react";
 import BrandifyHalftoneFooter from "@/components/BrandifyHalftoneFooter";
@@ -7,9 +8,7 @@ import "./InteractiveSites.css";
 type Experience = "two-d" | "three-d" | "motion";
 
 const contact = (topic: string) =>
-  "https://wa.me/5543991065129?text=" + encodeURIComponent(
-    "Olá! Vi a página de Sites Interativos da Brandify. Gostaria de uma proposta para um site com " + topic + "."
-  );
+  whatsappUrl("Olá! Vi a página de Sites Interativos da Brandify. Gostaria de uma proposta para um site com " + topic + ".");
 
 const modes: { key: Experience; title: string; subtitle: string; description: string }[] = [
   {

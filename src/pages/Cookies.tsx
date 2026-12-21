@@ -41,7 +41,7 @@ export default function Cookies() {
                   </div>
                   <div>
                     <h3>Marketing — Meta Pixel</h3>
-                    <dl><dt>Nome</dt><dd><code>_fbp</code> e <code>_fbc</code> (cookies)</dd><dt>Para quê</dt><dd>Medir se nossos anúncios no Instagram e no Facebook trazem visitas. Pode compartilhar dados de navegação com a Meta.</dd><dt>Duração</dt><dd>Definida pela Meta (em geral, alguns meses).</dd><dt>Aceite</dt><dd><strong>Sim.</strong> O Pixel só é carregado depois que você liga a categoria Marketing.</dd></dl>
+                    <dl><dt>Nome</dt><dd><code>_fbp</code> e <code>_fbc</code> (cookies)</dd><dt>Para quê</dt><dd>Medir se nossos anúncios no Instagram e no Facebook trazem visitas e contatos pelo WhatsApp. Pode compartilhar dados de navegação com a Meta.</dd><dt>Duração</dt><dd>Definida pela Meta (em geral, alguns meses).</dd><dt>Aceite</dt><dd><strong>Sim.</strong> O Pixel só é carregado depois que você liga a categoria Marketing.</dd></dl>
                   </div>
                 </div>
                 <p>Hoje não usamos ferramentas de análise (como o Google Analytics). Se passarmos a usar, elas entram nesta lista e pedimos a sua escolha de novo. As fontes do site são servidas pelo próprio site, sem cookies de terceiros.</p>

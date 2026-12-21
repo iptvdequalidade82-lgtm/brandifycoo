@@ -117,7 +117,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                 <h3>Brandify {plan.name}</h3>
                 <p className="v14-plan-audience">{plan.audience}</p>
                 <ul>{plan.features.map((f) => <li key={f}><Check size={16} aria-hidden="true" /> {f}</li>)}</ul>
-                <PillArrowButton href={wa("Olá! Quero receber uma proposta para o pacote Brandify " + plan.name + ".")} variant="dark" size="sm" target="_blank" rel="noopener noreferrer" aria-label={"Pedir proposta do pacote Brandify " + plan.name} className="v14-plan-cta">Pedir proposta</PillArrowButton>
+                <PillArrowButton href={wa(plan.name.toLowerCase())} data-wa={"pacote-" + plan.name.toLowerCase()} variant="dark" size="sm" target="_blank" rel="noopener noreferrer" aria-label={"Pedir proposta do pacote Brandify " + plan.name} className="v14-plan-cta">Pedir proposta</PillArrowButton>
               </Reveal>
             ))}
           </ul>
@@ -134,7 +134,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
                 <h3><button type="button" aria-expanded={activeFaq === i} aria-controls={"faq-" + i} onClick={() => setActiveFaq(activeFaq === i ? null : i)}><span>{q}</span><Plus size={18} aria-hidden="true" /></button></h3>
                 <p id={"faq-" + i} hidden={activeFaq !== i}>
                   {a}
-                  {i === 0 && <> <a className="v14-link" href={wa("Olá! Vim pelo site da Brandify e quero pedir uma proposta.")} target="_blank" rel="noopener noreferrer">Pedir proposta <ArrowUpRight size={15} aria-hidden="true" /></a></>}
+                  {i === 0 && <> <a className="v14-link" href={wa("faq")} data-wa="faq" target="_blank" rel="noopener noreferrer">Pedir proposta <ArrowUpRight size={15} aria-hidden="true" /></a></>}
                 </p>
               </div>
             ))}
@@ -149,7 +149,7 @@ export default function HomeBelowFold({ onReady }: { onReady?: () => void }) {
               <p className="v16-label">Contato</p>
               <h2>Pronto para sair do comum?</h2>
               <p>A sua próxima grande impressão pode começar com uma conversa.</p>
-              <PillArrowButton href={generalContact} variant="light" target="_blank" rel="noopener noreferrer">Começar meu projeto</PillArrowButton>
+              <PillArrowButton href={wa("contato")} data-wa="contato" variant="light" target="_blank" rel="noopener noreferrer">Começar meu projeto</PillArrowButton>
             </div>
           </div>
         </div>
